@@ -205,6 +205,44 @@
     });
   }
 
+  /** Grams of ice in an iced drink of `total` (water and ice together). */
+  const iceFor = total => round5(total * 0.37);
+
+  /** Brew time range in seconds: [lo, hi]. */
+  function brewTime(pours, flow) {
+    const sum = key => pours.reduce((a, x) => a + x[key], 0);
+    const seconds = sum("ml") / flow + sum("pause_s");
+    return [round5(seconds + 30), round5(seconds + 60)];
+  }
+
+  /**
+   * Scale pours to a new water total. Count, pauses, shakes and temperatures stay.
+   * A pour that would pass 160 ml becomes two.
+   */
+  function rescale(pours, total) {
+    const old = pours.reduce((a, x) => a + x.ml, 0);
+    const out = pours.map(x => ({ ...x, ml: clamp(round5(x.ml * total / old), 5, total) }));
+    const last = out[out.length - 1];
+    const extreme = fn => out.find(x => x.ml === fn(...out.map(y => y.ml)));
+    last.ml += total - out.reduce((a, x) => a + x.ml, 0);
+    while (last.ml < 5) {
+      extreme(Math.max).ml -= 5;
+      last.ml += 5;
+    }
+    for (let i; (i = out.findIndex(x => x.ml > 160)) >= 0;) {
+      const x = out[i], half = round5(x.ml / 2);
+      if (out.length > 8) { // the machine takes nine pours
+        extreme(Math.min).ml += x.ml - 160;
+        x.ml = 160;
+        continue;
+      }
+      out.splice(i, 1, { ...x, ml: half, pause_s: Math.max(15, x.pause_s) },
+        { ...x, label: "Pour 0", ml: x.ml - half, shake_before: false, shake_after: false });
+      out.forEach((y, n) => { if (/^Pour \d+$/.test(y.label)) y.label = "Pour " + (n + 1); });
+    }
+    return out;
+  }
+
   /**
    * Build a recipe. Any missing or malformed field takes its default (spec 3.1).
    * @param {object} p {model, coffee, roast, process, cups, strength, goal, serve, roasted,
@@ -262,7 +300,7 @@
 
     // Pours, 3.6
     const ratio = (iced ? ICED_RATIOS : RATIOS)[strength];
-    const ice = iced ? round5(dose * ratio * 0.37) : 0;
+    const ice = iced ? iceFor(dose * ratio) : 0;
     const total = dose * ratio - ice;
     const count = iced ? 3 : clamp(goal.pours + (veryFresh ? -1 : old ? 1 : 0), 3, 5);
     const pours = buildPours({
@@ -272,8 +310,6 @@
       bloomPause: iced ? 30 : veryFresh ? 45 : fresh ? 40 : 30,
       shape: process === "experimental" ? FALLING : roast.shape
     });
-    const seconds = total / 3 + pours.reduce((sum, x) => sum + x.pause_s, 0);
-
     // Factors, 3.7. Effects name a direction, never a number of steps.
     const factors = [];
     const factor = (label, dGrind, dTemp, ...more) => {
@@ -325,7 +361,7 @@
       dose_g: dose, ratio, total_ml: total,
       grind, rpm: original ? null : goal.rpm, temp_c: temp, flow_ml_s: 3.0,
       pattern: "spiral", cup: "omni", pours,
-      time_s: [round5(seconds + 30), round5(seconds + 60)],
+      time_s: brewTime(pours, 3),
       factors, tips, base, why,
       tasting_notes: notes(p.coffee, roastName, process, { iced }),
       roast: roastName, process
@@ -334,7 +370,7 @@
     return out;
   }
 
-  const XENG = { read, recipe, notes, BAND };
+  const XENG = { read, recipe, notes, iceFor, brewTime, rescale, BAND };
   if (typeof window !== "undefined") window.XENG = XENG;
   if (typeof module !== "undefined") module.exports = XENG;
 })();
