@@ -6,7 +6,7 @@ Keep `recipe.html` beside `xbloom_api.py` or one directory above it. The server 
 
 The server picks one upstream at startup and keeps it until restart:
 
-1. Anthropic Messages API, model `claude-opus-5-5`, when `ANTHROPIC_API_KEY` is set.
+1. Anthropic Messages API, model `claude-opus-5-6`, when `ANTHROPIC_API_KEY` is set.
 2. Claude Code CLI, when `CLAUDE_BIN` points at an executable. The server runs `claude -p --model opus --output-format json --restricted --tools "" --strict-mcp-config --setting-sources ""`. These flags turn off tools, MCP servers, hooks and settings, because the prompt carries text from strangers. The CLI gets only `PATH`, `HOME`, `CLAUDE_CODE_OAUTH_TOKEN`, `LANG` and `LC_ALL` from the environment.
 3. The openclaw gateway otherwise.
 

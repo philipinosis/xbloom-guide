@@ -336,7 +336,7 @@ four paths in the order below and uses the first one that answers.
 | Order | Path | Needs | Card label |
 | --- | --- | --- | --- |
 | 1 | Claude on claude.ai | nothing from you, but only in the Artifact copy | "Written by Claude on claude.ai." |
-| 2 | Claude Opus 5.5 with your key | an Anthropic API key in "Connect Claude" | "Written by Claude Opus 5.5." |
+| 2 | Claude Opus 5.6 with your key | an Anthropic API key in "Connect Claude" | "Written by Claude Opus 5.6." |
 | 3 | The recipe server | an address in "Server URL" | "Written by the recipe server." |
 | 4 | Rules in the page | nothing | starts "Built from xBloom's rules." |
 
@@ -346,7 +346,7 @@ This path works only in the Artifact copy of the page at
 https://claude.ai/code/artifact/3eef3cf4-15f6-479e-9149-8fa8983eb65f. The page calls the
 Artifact `sample` capability with `modelTier: "complex"`. You supply nothing.
 
-### 2. Claude Opus 5.5 with your key
+### 2. Claude Opus 5.6 with your key
 
 The "Connect Claude" disclosure stores an Anthropic API key in this browser's localStorage,
 under `xbloom.anthropic`. It works only in a secure context: https or localhost. A local file
@@ -358,7 +358,7 @@ The page sends the request straight from the browser.
 | --- | --- |
 | Endpoint | `POST https://api.anthropic.com/v1/messages` |
 | Headers | `x-api-key`, `anthropic-version: 2023-06-01`, `anthropic-dangerous-direct-browser-access: true` |
-| Model | `claude-opus-5-5` |
+| Model | `claude-opus-5-6` |
 | `max_tokens` | 8000 |
 | Timeout | 60 s |
 | Prompt | the same TEMPLATE the server uses |
@@ -384,7 +384,7 @@ The server (`server/xbloom_api.py`) picks its upstream once, at startup:
 
 | Condition | Upstream |
 | --- | --- |
-| `ANTHROPIC_API_KEY` set | Anthropic Messages API, `claude-opus-5-5` |
+| `ANTHROPIC_API_KEY` set | Anthropic Messages API, `claude-opus-5-6` |
 | else `CLAUDE_BIN` is an executable | Claude Code CLI, `claude -p --model opus --output-format json` |
 | else | the openclaw gateway (a GPT-5-family model) |
 

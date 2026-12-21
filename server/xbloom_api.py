@@ -325,7 +325,7 @@ def ask_anthropic(prompt):
         raise ValueError("ANTHROPIC_URL must be https, or http to localhost")
     req = urllib.request.Request(
         url,
-        data=json.dumps({"model": "claude-opus-5-5", "max_tokens": 8000,
+        data=json.dumps({"model": "claude-opus-5-6", "max_tokens": 8000,
                          "messages": [{"role": "user", "content": prompt}]}).encode("utf-8"),
         headers={"content-type": "application/json",
                  "x-api-key": (os.environ.get("ANTHROPIC_API_KEY") or "").strip(),

@@ -56,7 +56,7 @@
 <div id="out"></div>
 
 <section id="recent" hidden><h2>Recent</h2><div id="recentList"></div></section>
-<details id="claude"><summary>Connect Claude</summary><p class="quiet">Paste an Anthropic API key. It stays in this browser and goes only to api.anthropic.com. Recipes then come from Claude Opus 5.5. Use a spend-capped key.</p><div class="tin"><input class="tinp" id="akeyIn" type="password" autocomplete="off" placeholder="sk-ant-…" aria-label="Anthropic API key"><button class="fix" id="akeySave">Save</button></div><p class="quiet" id="akeySt" role="status"></p><button id="akeyClear" class="chip" hidden>Clear</button><p class="quiet">Running the recipe server yourself? Paste its https address.</p><div class="tin"><input class="tinp" id="apiIn" type="url" placeholder="https://…/recipe" aria-label="Server URL"><button class="fix" id="apiSave">Save</button></div><p class="quiet" id="apiSt" role="status"></p><button id="apiClear" class="chip" hidden>Clear</button><p class="quiet">If your server sets XBLOOM_API_KEY, paste it here.</p><div class="tin"><input class="tinp" id="skIn" type="password" autocomplete="off" placeholder="Server key" aria-label="Server key"><button class="fix" id="skSave">Save</button></div><p class="quiet" id="skSt" role="status"></p><button id="skClear" class="chip" hidden>Clear</button></details>
+<details id="claude"><summary>Connect Claude</summary><p class="quiet">Paste an Anthropic API key. It stays in this browser and goes only to api.anthropic.com. Recipes then come from Claude Opus 5.6. Use a spend-capped key.</p><div class="tin"><input class="tinp" id="akeyIn" type="password" autocomplete="off" placeholder="sk-ant-…" aria-label="Anthropic API key"><button class="fix" id="akeySave">Save</button></div><p class="quiet" id="akeySt" role="status"></p><button id="akeyClear" class="chip" hidden>Clear</button><p class="quiet">Running the recipe server yourself? Paste its https address.</p><div class="tin"><input class="tinp" id="apiIn" type="url" placeholder="https://…/recipe" aria-label="Server URL"><button class="fix" id="apiSave">Save</button></div><p class="quiet" id="apiSt" role="status"></p><button id="apiClear" class="chip" hidden>Clear</button><p class="quiet">If your server sets XBLOOM_API_KEY, paste it here.</p><div class="tin"><input class="tinp" id="skIn" type="password" autocomplete="off" placeholder="Server key" aria-label="Server key"><button class="fix" id="skSave">Save</button></div><p class="quiet" id="skSt" role="status"></p><button id="skClear" class="chip" hidden>Clear</button></details>
 <details id="cloud"><summary>Connect the xBloom app</summary><p class="quiet">Paste the login response you captured with Proxyman, or memberId:token. It stays on this device. <a href="https://github.com/philipinosis/xbloom-guide/blob/main/FACTS.md#cloud-api-community-sources">How to capture it</a></p><div class="tin"><input class="tinp" id="skeyIn" type="password" autocomplete="off" placeholder="Paste here"><button class="fix" id="skeySave">Save</button></div><p class="quiet" id="skeySt" role="status"></p><button id="skeyForget" class="chip" hidden>Forget</button></details>
 <section id="slots" hidden><h2>Auto Mode slots</h2><div class="rows" id="slotRows"></div>
 <p class="quiet">Writes all three slots at once. The machine keeps them until you, or the app, write again.</p>
@@ -488,7 +488,7 @@ signal.addEventListener("abort",()=>{clearTimeout(t);c.abort();});return c.signa
 async function askClaude(prompt,key,signal){
 const r=await (AMOCK||window).fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"content-type":"application/json",
 "x-api-key":key,"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"},
-body:JSON.stringify({model:"claude-opus-5-5",max_tokens:8000,messages:[{role:"user",content:prompt}]}),signal:tsig(signal,60000)});
+body:JSON.stringify({model:"claude-opus-5-6",max_tokens:8000,messages:[{role:"user",content:prompt}]}),signal:tsig(signal,60000)});
 if(!r.ok) throw Object.assign(new Error("Anthropic HTTP "+r.status),{status:r.status});
 const j=await r.json(),t=(j.content||[]).filter(b=>b.type==="text").map(b=>b.text).join("");
 if(j.stop_reason==="refusal"||!t) throw new Error("Claude sent no recipe");
@@ -502,7 +502,7 @@ new Promise((_,rej)=>{setTimeout(()=>rej(new Error("sample timed out")),100000);
 if(j&&typeof j==="object"&&!Array.isArray(j)) return Object.assign(j,{src:"artifact"});}
 } catch(e){console.warn(e);}
 const k=akeyRead();
-if(k) try {onStatus("Asking Claude Opus 5.5…");return Object.assign(await askClaude(prompt,k,signal),{src:"claude"});}
+if(k) try {onStatus("Asking Claude Opus 5.6…");return Object.assign(await askClaude(prompt,k,signal),{src:"claude"});}
 catch(e){if(e.status===401||e.status===403){const t="Anthropic rejected this key.";akeyDraw(t);$("#claude").open=true;onStatus(t);}
 console.warn(e);}
 return null;
@@ -711,7 +711,7 @@ const srcOf=x=>x&&x.src||(x&&x.local?"rules":null);
 // ?mock=claude uses a fake key, never the stored one
 const akeyRead=()=>{try{return CL!==null?"sk-ant-mock":NOKEY||SV!==null?null:localStorage.getItem(AKEY);}catch(e){return null;}}
 const akeyDraw=m=>{const k=akeyRead(),s=$("#akeySt");
-s.textContent=m||(k?"Connected. Recipes come from Claude Opus 5.5.":"");
+s.textContent=m||(k?"Connected. Recipes come from Claude Opus 5.6.":"");
 s.classList.toggle("st",!!k&&!m);$("#akeyClear").hidden=!k;}
 // Browsers block an http fetch from an https page
 const apiBlocked=(u,protocol)=>protocol==="https:"&&/^http:/i.test(u);
@@ -793,7 +793,7 @@ else if (r.ratio >=18) card.append(el("p","quiet max","This is the most one brew
 else if (payload.model!=="original"&&r.dose_g >=18)
 card.append(el("p","quiet max","18 g is all the dripper holds."
 + (r.locked?"":" The taste panel below can stretch the water.")));
-const lbl=el("p","quiet lbl",{claude:"Written by Claude Opus 5.5.",server:"Written by the recipe server.",artifact:"Written by Claude on claude.ai."}[src]);
+const lbl=el("p","quiet lbl",{claude:"Written by Claude Opus 5.6.",server:"Written by the recipe server.",artifact:"Written by Claude on claude.ai."}[src]);
 if(src==="rules"){
 lbl.append("Built from xBloom's rules. For notes on this exact coffee, open the ");
 const a=el("a",null,"Claude version");
