@@ -1,0 +1,340 @@
+/* xBloom recipe engine. Pure logic: no DOM, no storage, no network.
+   Spec: BRIEF_v8_factor_engine.md section 3. Test: qa-evidence/engine_test.js.
+   Grind numbers are Studio steps. "+" is coarser. */
+(function () {
+  "use strict";
+
+  const ORIGINS=[
+    [/\b(ethiopia|ethiopian|yirgacheffe|guji|sidamo|sidama)\b/, "Floral and bright up front, with peach and lemon. The body is light and tea-like."],
+    [/\bkenya\b/, "Blackcurrant and tomato-leaf brightness with a juicy body."],
+    [/\bcolombia[n]?\b/, "Red apple and caramel, with a soft nutty finish."],
+    [/\bbrazil(ian)?\b/, "Peanut and cocoa, with heavy sweetness. Low acidity."],
+    [/\bguatemala[n]?\b/, "Cocoa and orange over a firm body. It finishes dry."],
+    [/\bcosta\s*rica[n]?\b/, "Apricot and cane sugar, with a crisp finish."],
+    [/\bhondura[ns]\b/, "Milk chocolate and dried apricot. Mild acidity."],
+    [/\bel\s*salvador\b/, "Almond and red apple, with soft caramel."],
+    [/\bnicaragua[n]?\b/, "Toffee and walnut with a gentle citrus edge."],
+    [/\bmexic(o|an)\b/, "Brown sugar and cocoa, with a light nutty edge. Easy body."],
+    [/\bperu(vian)?\b/, "Mild cocoa and hazelnut with soft citrus."],
+    [/\b(rwanda[n]?|burundi)\b/, "Red berry and orange peel over a silky body."],
+    [/\b(sumatra[n]?|indonesia[n]?|sulawesi)\b/, "Earthy cedar and dark chocolate. Heavy body, low acidity."],
+    [/\b(panama|gei?sha)\b/,"Jasmine and bergamot with papaya. The body is very light."],
+    [/\byemen(i)?\b/, "Dried fruit and spice over cocoa. Wild and heavy."],
+    [/\bindia[n]?\b/, "Spice and cocoa over a thick, low-acid body."],
+    [/\buganda[n]?\b/, "Dark fruit and cocoa with a dense body."],
+    [/\becuador(ian)?\b/, "Cane sugar and stone fruit, with a round body."],
+    [/\bbolivia[n]?\b/, "Caramel and orange over a clean, light body."],
+    [/\btanzania[n]?\b/, "Black tea and citrus with a crisp finish."],
+    [/\b(papua|png)\b/, "Sweet tobacco and cocoa. Heavy body."],
+    [/\bvietnam(ese)?\b/, "Dark cocoa and roasted nut. Very low acidity."],
+    [/\b(yunnan|chin(a|ese))\b/, "Dried longan and cocoa, with gentle acidity."],
+    [/\b(congo|drc)\b/, "Plum and cocoa over a syrupy body."],
+    [/\bblend\b/, "Built for balance: chocolate sweetness and a steady body."]
+  ];
+  const PROCESS=[
+    [/\b(anaerobic|co-?ferment(ed)?|coferment(ed)?)\b/, "Anaerobic ferment pushes bold fruit and spice. Back off if it turns boozy."],
+    [/\bnatural\b/, "Natural process brings berry and winey sweetness. Look for fruit, not ferment funk."],
+    [/\bhoney\b/, "Honey process adds syrupy sweetness, halfway between clean and fruity."],
+    [/\bwashed\b/, "Washed process keeps it clean. Acidity and clarity lead."]
+  ];
+  const ROAST_NOTE={
+    light:"Bright and juicy, with the sweetness arriving late.",
+    medium:"Sweetness sits in the middle with a clean finish.",
+    dark:"Toast and molasses, with the roast sitting on top."
+  };
+  const ROAST_LOOK={
+    light:"Brightness should read as juice, not as sourness.",
+    medium:"The body should come out round, with no bitter edge.",
+    dark:"Smoke should show without ash. Harshness means you pulled too much."
+  };
+  // Chip labels, in the order of ORIGINS.
+  const ORIGIN_LABEL = ["Ethiopia", "Kenya", "Colombia", "Brazil", "Guatemala", "Costa Rica",
+    "Honduras", "El Salvador", "Nicaragua", "Mexico", "Peru", "Rwanda or Burundi", "Indonesia",
+    "Panama or Gesha", "Yemen", "India", "Uganda", "Ecuador", "Bolivia", "Tanzania",
+    "Papua New Guinea", "Vietnam", "China", "Congo", "Blend"];
+  const NOTE_EXPERIMENTAL = "Experimental process brings loud fruit and some funk. Cooler water keeps it in check.";
+  const NOTE_WET_HULLED = "Wet hulling adds earth and spice over a heavy body.";
+  const NOTE_ICED = "Over ice it tastes crisp, and the sweetness shows as the ice melts.";
+
+  const RATIOS = { lighter: 17, standard: 16, stronger: 15 };
+  const ICED_RATIOS = { lighter: 16, standard: 15, stronger: 14 };
+  const SAY = { lighter: "A lighter cup is", standard: "Standard strength is", stronger: "A stronger cup is" };
+  const BAND = { studio: [30, 75], original: [10, 30] };
+
+  // shape: offsets from T for the bloom, the second pour and the last pour.
+  const BRIGHT = [-1, 1, -1], STEADY = [1, 0, -1], FALLING = [2, 1, -1];
+  const ROASTS = {
+    light: { temp: 3, grind: -2, shape: BRIGHT, note: "light" },
+    "medium-light": { temp: 2, grind: -1, shape: BRIGHT, note: "light" },
+    medium: { temp: 0, grind: 0, shape: STEADY, note: "medium" },
+    "medium-dark": { temp: -1, grind: 2, shape: BRIGHT, note: "dark" },
+    dark: { temp: -2, grind: 3, shape: BRIGHT, note: "dark" }
+  };
+  const PROCS = {
+    washed: { temp: 0, grind: 0 },
+    natural: { temp: -1, grind: 0 },
+    honey: { temp: -1, grind: 0 },
+    experimental: { temp: -2, grind: 1 },
+    unsure: { temp: 0, grind: 0 }
+  };
+  // slope: how much each later pour shrinks, in percent of the first one.
+  const GOALS = {
+    clean: { rpm: 120, rpmGrind: 0, pours: 4, bloom: 3.7, slope: 18 },
+    balanced: { rpm: 100, rpmGrind: -1, pours: 4, bloom: 3.3, slope: 8 },
+    full: { rpm: 80, rpmGrind: -2, pours: 5, bloom: 3, slope: 0 }
+  };
+
+  const clamp = (x, lo, hi) => Math.min(hi, Math.max(lo, x));
+  const round5 = x => Math.round(x / 5) * 5;
+  const awayFromZero = x => Math.sign(x) * Math.round(Math.abs(x));
+  const pick = (table, v, dflt) => typeof v === "string" && Object.hasOwn(table, v) ? v : dflt;
+  const whole = x => Number.isFinite(x) ? Math.round(x) : 0;
+  const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+  const lower = text => typeof text === "string" ? text.slice(0, 200).toLowerCase() : "";
+
+  /** Whole UTC days since 1970 for a real "YYYY-MM-DD" date, else null. */
+  function dayNumber(v) {
+    if (typeof v !== "string" || !/^\d{4}-\d\d-\d\d$/.test(v)) return null;
+    const d = new Date(v);
+    // The round trip rejects dates such as February 30.
+    return isNaN(d) || d.toISOString().slice(0, 10) !== v ? null : d / 864e5;
+  }
+
+  function readRoast(low) {
+    const two = /\b(light|medium|med|dark)[-–\s/]+(?:to[-–\s]+)?(light|medium|med|dark)\b/g;
+    for (const m of low.matchAll(two)) {
+      const pair = [m[1], m[2]];
+      if (pair.some(w => w.startsWith("med"))) {
+        if (pair.includes("light")) return "medium-light";
+        if (pair.includes("dark")) return "medium-dark";
+      }
+    }
+    const one = /\b(light|medium|dark)[- ]?roast(?:ed)?\b/.exec(low)
+      || /\broast(?:ed)?\s*:?\s*(light|medium|dark)\b/.exec(low);
+    return one ? one[1] : "";
+  }
+
+  function readAltitude(low) {
+    const unit = "(masl|m|met(?:er|re)s?|ft|feet)\\b";
+    const num = "(\\d{1,2},\\d{3}|\\d{3,4})";
+    const re = new RegExp("(?:^|[^\\d.,])" + num + "(?:\\s*(?:" + unit + ")?\\s*(?:-|–|to)\\s*" + num + ")?\\s*" + unit, "g");
+    const n = s => Number(s.replace(",", ""));
+    for (const m of low.matchAll(re)) {
+      const mean = m[3] ? (n(m[1]) + n(m[3])) / 2 : n(m[1]);
+      const metres = Math.round(/^f/.test(m[4]) ? mean * 0.3048 : mean);
+      if (metres >= 300 && metres <= 3000) return metres;
+    }
+    return null;
+  }
+
+  /**
+   * Find brewing facts in the coffee text. Only keys that were found are present.
+   * @param {string} text
+   * @returns {{roast?:string, process?:string, wet_hulled?:true, decaf?:true,
+   *   altitude_m?:number, ethiopian?:true, origin?:string}}
+   */
+  function read(text) {
+    const low = lower(text), out = {};
+    const roast = readRoast(low);
+    if (roast) out.roast = roast;
+    const process = /\b(anaerobic|carbonic|co[- ]?ferment(ed|ation)?|infused|thermal[- ]shock(ed)?)\b/.test(low)
+      ? "experimental"
+      : ["natural", "honey", "washed"].find(x => new RegExp("\\b" + x + "\\b").test(low));
+    if (process) out.process = process;
+    if (/\b(wet[- ]hulled|giling basah)\b/.test(low)) out.wet_hulled = true;
+    if (/\bdecaf(f?einated)?\b/.test(low)) out.decaf = true;
+    const altitude = readAltitude(low);
+    if (altitude !== null) out.altitude_m = altitude;
+    const at = ORIGINS.findIndex(x => x[0].test(low));
+    if (at >= 0) out.origin = ORIGIN_LABEL[at];
+    if (ORIGINS[0][0].test(low) || /\b(heirloom|landrace|74110|74112)\b/.test(low)) out.ethiopian = true;
+    return out;
+  }
+
+  /**
+   * Tasting note, two to four lines.
+   * @param {string} text coffee text
+   * @param {string} roast one of the five roasts
+   * @param {string} [process]
+   * @param {{iced?:boolean}} [extra]
+   * @returns {string}
+   */
+  function notes(text, roast, process, extra) {
+    const low = lower(text);
+    const r = pick(ROASTS, roast, "medium"), key = ROASTS[r].note;
+    const hit = s => (PROCESS.find(x => x[0].test(s)) || ["", ""])[1];
+    const origin = (ORIGINS.find(x => x[0].test(low)) || ["", ""])[1];
+    const found = read(low);
+    const special = found.wet_hulled ? NOTE_WET_HULLED
+      : (process === "experimental" || (!hit(String(process || "")) && found.process === "experimental"))
+        ? (PROCESS[0][0].test(low) ? PROCESS[0][1] : NOTE_EXPERIMENTAL) : "";
+    const proc = special || hit(String(process || "")) || hit(low);
+    const bright = /bright|floral|jasmine|blackcurrant|citrus|berry|juicy|tea-like|acidity/i;
+    const lines = r === "dark" && bright.test(origin + " " + proc)
+      ? [ROAST_NOTE.dark,
+        "The roast covers most of the origin here. Expect cocoa and toast ahead of fruit.",
+        ROAST_LOOK.dark]
+      : origin ? [origin, proc, ROAST_LOOK[key]] : [ROAST_NOTE[key], special, ROAST_LOOK[key]];
+    if (extra && extra.iced) lines.push(NOTE_ICED);
+    return lines.filter(Boolean).join("\n");
+  }
+
+  /** Split the water into pours: the bloom first, then shrinking shares of the rest. */
+  function buildPours(o) {
+    const rest = o.total - o.bloom;
+    const split = later => {
+      const weights = Array.from({ length: later }, (_, i) => 100 - o.slope * i);
+      const sum = weights.reduce((a, b) => a + b, 0);
+      const mls = weights.map(w => Math.ceil(rest * w / (sum * 5)) * 5);
+      mls[later - 1] = rest - mls.slice(0, -1).reduce((a, b) => a + b, 0);
+      return mls;
+    };
+    let count = o.count;
+    while (count < 9 && Math.max(...split(count - 1)) > 160) count++;
+    const [first, second, last] = o.shape;
+    return [o.bloom, ...split(count - 1)].map((ml, i) => {
+      const offset = i === 0 ? first : second + (last - second) * (i - 1) / (count - 2);
+      return {
+        label: i === 0 ? "Bloom" : "Pour " + (i + 1),
+        ml,
+        pause_s: i === 0 ? o.bloomPause : i === count - 1 ? 0 : 15,
+        shake_before: false,
+        shake_after: i === 0,
+        temp_c: clamp(o.temp + awayFromZero(offset), 85, 95)
+      };
+    });
+  }
+
+  /**
+   * Build a recipe. Any missing or malformed field takes its default (spec 3.1).
+   * @param {object} p {model, coffee, roast, process, cups, strength, goal, serve, roasted,
+   *   altitude_m, touched, tune, today}
+   * @returns {object} the recipe, without `name` and `adjust`, which the page adds
+   */
+  function recipe(p) {
+    p = p && typeof p === "object" ? p : {};
+    const text = read(p.coffee);
+    const touched = name => Array.isArray(p.touched) && p.touched.includes(name);
+    const original = p.model === "original";
+    const iced = p.serve === "iced";
+    const strength = pick(RATIOS, p.strength, "standard");
+    const goalName = pick(GOALS, p.goal, "balanced"), goal = GOALS[goalName];
+
+    const roastName = (!touched("roast") && text.roast) || pick(ROASTS, p.roast, "medium");
+    const roast = ROASTS[roastName];
+    const formProcess = pick(PROCS, p.process, "unsure");
+    const process = formProcess === "unsure" && !touched("process") && text.process || formProcess;
+    const proc = PROCS[process];
+
+    const formAltitude = Number.isInteger(p.altitude_m) && p.altitude_m >= 0 && p.altitude_m <= 3000;
+    const altitude = formAltitude ? p.altitude_m
+      : !touched("altitude") && text.altitude_m !== undefined ? text.altitude_m : null;
+    const dense = altitude !== null && !["medium-dark", "dark"].includes(roastName);
+    const high = dense && altitude >= 1700, low = dense && altitude < 1200;
+
+    let today = dayNumber(p.today);
+    if (today === null) today = Math.floor(Date.now() / 864e5);
+    const roastedDay = dayNumber(p.roasted);
+    const age = roastedDay === null || roastedDay > today ? null : today - roastedDay;
+    const veryFresh = age !== null && age < 7, fresh = age !== null && age < 14, old = age > 42;
+
+    // Temperature, 3.4
+    const altitudeTemp = high && !fresh ? 1 : low ? -1 : 0;
+    const ageTemp = veryFresh ? -2 : fresh ? -1 : 0;
+    const heat = roast.temp + proc.temp + (text.decaf ? -2 : 0) + altitudeTemp + ageTemp + (iced ? 2 : 0);
+    const baseTemp = clamp(91 + clamp(heat, -5, 4), 86, 95);
+
+    // Grind, 3.5
+    const fines = text.ethiopian || text.decaf;
+    const altitudeGrind = high ? -1 : low ? 1 : 0;
+    const bean = clamp(roast.grind + (fines ? 2 : 0) + proc.grind + (text.wet_hulled ? 1 : 0) + altitudeGrind, -6, 6);
+    const dose = !original && Number(p.cups) === 2 ? 18 : 15;
+    const doseGrind = Math.round((dose - 15) * 2 / 3);
+    const core = 56 + bean + (iced ? -4 : 0);
+    const grindFor = tune => original
+      ? clamp(Math.round(26 + (core - 59.5) / 2.7) + tune, 10, 30)
+      : clamp(core + doseGrind + goal.rpmGrind + tune, 30, 75);
+
+    const tune = p.tune && typeof p.tune === "object" ? p.tune : {};
+    const base = { grind: grindFor(0), temp_c: baseTemp };
+    const grind = grindFor(whole(tune.grind));
+    const temp = clamp(baseTemp + whole(tune.temp), 86, 95);
+
+    // Pours, 3.6
+    const ratio = (iced ? ICED_RATIOS : RATIOS)[strength];
+    const ice = iced ? round5(dose * ratio * 0.37) : 0;
+    const total = dose * ratio - ice;
+    const count = iced ? 3 : clamp(goal.pours + (veryFresh ? -1 : old ? 1 : 0), 3, 5);
+    const pours = buildPours({
+      total, count, temp,
+      bloom: iced ? 2 * dose : round5(dose * goal.bloom),
+      slope: iced ? GOALS.balanced.slope : goal.slope,
+      bloomPause: iced ? 30 : veryFresh ? 45 : fresh ? 40 : 30,
+      shape: process === "experimental" ? FALLING : roast.shape
+    });
+    const seconds = total / 3 + pours.reduce((sum, x) => sum + x.pause_s, 0);
+
+    // Factors, 3.7. Effects name a direction, never a number of steps.
+    const factors = [];
+    const factor = (label, dGrind, dTemp, ...more) => {
+      const effect = [
+        dGrind ? (dGrind < 0 ? "finer grind" : "coarser grind") : "",
+        dTemp ? Math.abs(dTemp) + " °C " + (dTemp > 0 ? "hotter" : "cooler") : "",
+        ...more
+      ].filter(Boolean).join(", ");
+      if (effect) factors.push({ label, effect });
+    };
+    const onHot = s => iced ? "" : s;
+    const pourChange = iced ? 0 : count - goal.pours;
+    factor(cap(roastName) + " roast", roast.grind, roast.temp);
+    factor(cap(process) + " process", proc.grind, proc.temp);
+    factor("Decaf", 0, text.decaf ? -2 : 0);
+    factor("Beans that shed fine dust", fines ? 2 : 0, 0);
+    factor("Wet-hulled", text.wet_hulled ? 1 : 0, 0);
+    factor((high ? "High" : "Low") + " altitude", altitudeGrind, altitudeTemp);
+    factor(age + (age === 1 ? " day" : " days") + " off roast", 0, ageTemp,
+      pourChange < 0 ? "one pour fewer" : pourChange > 0 ? "one pour more" : "",
+      fresh ? onHot("longer bloom") : "");
+    factor("Bigger dose", doseGrind, 0);
+    // A goal is measured against balanced, the default.
+    if (goalName !== "balanced") {
+      const clean = goalName === "clean";
+      factor(clean ? "Clean cup" : "Full body", original ? 0 : goal.rpmGrind - GOALS.balanced.rpmGrind, 0,
+        original ? "" : clean ? "faster grinder" : "slower grinder",
+        onHot(clean ? "bigger bloom" : "one pour more"));
+    }
+    if (iced) factor("Iced", -4, 2, "less water");
+    factor("Your past corrections", grind - base.grind, temp - base.temp_c);
+
+    const tips = [];
+    if (veryFresh) tips.push("This coffee is very fresh. It will taste better after about 10 days of rest.");
+    if (age > 84) tips.push("This coffee is past its best. It may taste flat.");
+    if (iced) tips.push("Put " + ice + " g of ice in the cup before the brew.");
+
+    const reasons = [cap(roastName) + " roast"];
+    if (proc.temp) reasons.push((process === "experimental" ? "an " : "a ") + process + " process");
+    if (text.decaf) reasons.push("decaf");
+    if (text.wet_hulled) reasons.push("wet hulling");
+    const lastReason = reasons.length > 1 ? " and " + reasons.pop() : "";
+    const why = reasons.join(", ") + lastReason + ", so grind " + grind + " at " + temp + " °C.\n"
+      + SAY[strength] + " 1:" + ratio + ", so " + dose + " g "
+      + (iced ? "takes " + total + " ml of water and " + ice + " g of ice." : "makes " + total + " ml.");
+
+    const out = {
+      model: original ? "original" : "studio",
+      dose_g: dose, ratio, total_ml: total,
+      grind, rpm: original ? null : goal.rpm, temp_c: temp, flow_ml_s: 3.0,
+      pattern: "spiral", cup: "omni", pours,
+      time_s: [round5(seconds + 30), round5(seconds + 60)],
+      factors, tips, base, why,
+      tasting_notes: notes(p.coffee, roastName, process, { iced }),
+      roast: roastName, process
+    };
+    if (iced) out.ice_g = ice;
+    return out;
+  }
+
+  const XENG = { read, recipe, notes, BAND };
+  if (typeof window !== "undefined") window.XENG = XENG;
+  if (typeof module !== "undefined") module.exports = XENG;
+})();
