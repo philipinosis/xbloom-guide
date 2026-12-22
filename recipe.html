@@ -5,24 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#eef1ef">
 <title>xBloom Recipe Advisor</title>
-<meta name="claude:search" content="xBloom Recipe Advisor builds a pour-over recipe for the xBloom Studio or Original coffee machine. Type what is on the coffee bag, pick roast, process, amount and strength, and get grind, temperature and pours in app order with tasting notes. A taste panel rewrites the recipe after you brew. It is a single-column form with a recipe card, in a porcelain and teal palette. Also called a coffee recipe calculator or brew guide.">
+<meta name="claude:search" content="xBloom Recipe Advisor builds a pour-over recipe for the xBloom Studio coffee machine. Type what is on the coffee bag, pick roast, process, amount and strength, and get grind, temperature and pours in app order with tasting notes. A taste panel rewrites the recipe after you brew. It is a single-column form with a recipe card, in a porcelain and teal palette. Also called a coffee recipe calculator or brew guide.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
-:root{--bg:#eef1ef;--panel:#fafcfb;--ink:#121816;--dim:#566360;--line:#d3dad7;--line2:#c3ccc9;--accent:#121816;--accent-ink:#f4f7f5;--copper:#0c7361;--copper-ink:#f2fbf8;--focus:#0c7361;--disp:"Bricolage Grotesque","Helvetica Neue",Helvetica,Arial,sans-serif;--body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0d1211;--panel:#151b1a;--ink:#e6edea;--dim:#94a6a1;--line:#28322f;--line2:#33403c;--accent:#e6edea;--accent-ink:#0d1211;--copper:#2ea88c;--copper-ink:#04100d;--focus:#3fbf9f;}}:root[data-theme="dark"]{color-scheme:dark;--bg:#0d1211;--panel:#151b1a;--ink:#e6edea;--dim:#94a6a1;--line:#28322f;--line2:#33403c;--accent:#e6edea;--accent-ink:#0d1211;--copper:#2ea88c;--copper-ink:#04100d;--focus:#3fbf9f;}*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--body);padding:20px 18px 40px}main{max-width:560px;margin:0 auto}h1{font:600 1.5rem/1.2 var(--disp);margin:0 0 16px;letter-spacing:-.01em}label.f,fieldset legend,#port h2,#slots h2,#claude summary,#more>summary,#fine summary,.mach,h3{font-size:.8rem;font-weight:600;color:var(--dim);letter-spacing:.04em;text-transform:uppercase}label.f{display:block;margin:0 0 6px}fieldset legend{padding:0;margin-bottom:6px}#port h2,#slots h2{margin:0 0 6px}.mach{margin:0 0 4px}h3{margin:18px 0 6px}#coffee,.tinp,.acts button,.acts .btn,#slotRows button,.chip{color:var(--ink);background:var(--panel);border:1px solid var(--line2)}#coffee,.tinp{width:100%;min-height:46px;padding:10px 12px;font:inherit;border-radius:10px}#coffee::placeholder,.tinp::placeholder{color:var(--dim)}fieldset{border:0;padding:0;margin:0 0 12px}.seg{display:flex;border:1px solid var(--line2);border-radius:10px;overflow:hidden;background:var(--panel)}.seg label{flex:1 1 0;display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 6px;font-size:.94rem;cursor:pointer;border-left:1px solid var(--line)}.seg label:first-child{border-left:0}.seg input{position:absolute;opacity:0;width:1px;height:1px;margin:0}.seg input:checked+span{color:inherit;font-weight:600;text-decoration:underline}.seg label:has(input:checked){background:var(--accent);color:var(--accent-ink);font-weight:600}.seg label:has(input:checked) span{text-decoration:none}.seg label:has(input:focus-visible){outline:2px solid var(--focus);outline-offset:-3px}.five label{flex:6 1 0;padding:0;font-size:clamp(.82rem,3vw,.94rem)}.five label:nth-child(even){flex-grow:7}.field{margin:0 0 12px}.tin .field{flex:1 1 0;min-width:0}#read{font-size:.85rem;min-height:1.5em;margin:4px 0 -6px}#roasted{appearance:none;height:46px}#go,.fix{width:100%;min-height:52px;margin-top:4px;font:600 1.05rem var(--body);color:var(--copper-ink);background:var(--copper);border:1px solid var(--copper);border-radius:10px;cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,.card h2:focus-visible{outline:2px solid var(--focus);outline-offset:2px}#slots,#claude{margin-top:20px}#more{margin-top:24px}#claude summary,#more>summary,#fine summary{padding:13px 0}#fineSt{font-weight:400;letter-spacing:0;text-transform:none}#fineSt.set{color:var(--ink)}#tuneReset,#savedBtn,#undo{min-height:44px}#tuneRow{margin-bottom:12px}[hidden]{display:none!important}button[disabled],.acts .primary[disabled]{background:var(--line2);border-color:var(--line2);color:var(--dim)}#slotRows b{color:var(--ink)}.top{display:flex;align-items:center;gap:8px;margin:0 0 16px}.top h1{flex:1;margin:0}#undoRow{position:sticky;top:0;z-index:1;align-items:center;margin:0 0 8px;padding:4px 0;background:var(--bg)}#undoSt{margin:0}#saved{margin:0 0 24px;border-bottom:1px solid var(--line)}.srow{display:flex;align-items:center;min-height:64px;border-top:1px solid var(--line)}.srow button{min-height:44px;padding:8px 0;background:none;border:0;color:var(--ink);font:inherit;cursor:pointer}.srow .open{flex:1;min-width:0;text-align:left}.open span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.open small{display:block;color:var(--dim);font-size:.86rem}.srow .more{padding-left:16px;color:var(--dim);font-size:.94rem}#undoSt,.card h2{overflow-wrap:anywhere}#saved .acts,#port .acts{margin:0 0 8px}#out{margin-top:22px;min-height:3.5rem}.quiet{color:var(--dim);font-size:.94rem;margin:0}.st{color:var(--ink);font-weight:500}pre.plain{font:12px/1.4 var(--mono);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:10px 0 0;white-space:pre-wrap;word-break:break-word;user-select:text}.card{border-top:2px solid var(--line2);padding-top:16px}.card h2,#sheet h2{font:600 1.35rem/1.25 var(--disp);margin:0 0 14px}.lbl,.tip{margin:-8px 0 14px}.time{margin:8px 0 0}.twice,.max{color:var(--ink);font-weight:500;margin:-8px 0 14px}.err{border-top:2px solid var(--line2);padding-top:16px}.err > p{color:var(--ink);font-size:1rem}.lbl a{color:var(--copper)}.rows{margin:0 0 16px}.rows div{display:flex;justify-content:space-between;gap:16px;padding:7px 0;border-bottom:1px solid var(--line)}.rows b{font-weight:500;color:var(--dim);font-size:.94rem}.rows i{font-style:normal;font-size:1.2rem;font-weight:600;font-variant-numeric:tabular-nums;text-align:right;line-height:1.2}ul.pours{list-style:none;margin:0;padding:0}ul.pours li{padding:6px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;display:flex;justify-content:space-between;gap:12px}ul.pours em{font-style:normal;color:var(--ink);font-size:.9rem}p.notes{margin:0;white-space:pre-line}table.adj{width:100%;border-collapse:collapse;font-size:.94rem}table.adj td{padding:6px 0;border-bottom:1px solid var(--line);vertical-align:top}table.adj:last-of-type tr:last-child td{border-bottom:0}table.adj td:first-child{color:var(--ink);font-weight:500;width:40%;padding-right:14px}p.why{margin:0;color:var(--dim);font-size:.94rem;white-space:pre-line}.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.acts+.acts{margin-top:8px}#save~.primary{flex:2 1 0}.acts .primary{flex:1 1 100%;background:var(--copper);color:var(--copper-ink);border-color:var(--copper)}.acts button,.acts .btn,#slotRows button{flex:1 1 0;min-height:46px;font:500 .96rem var(--body);border-radius:10px;cursor:pointer;display:flex;align-items:center;justify-content:center;text-decoration:none;text-align:center}#slotRows button{flex:0 0 auto;padding:0 14px}#sheet{width:calc(100% - 24px);max-width:400px;padding:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line2);border-radius:10px}#sheet::backdrop{background:#0008}#sheet .acts,.help .acts{margin-top:12px}.help{margin-top:4px}.notice{margin:12px 0 0;font-size:.86rem;color:var(--dim)}ul.changed{list-style:none;margin:0;padding-left:10px;border-left:2px solid var(--copper)}ul.changed li{color:var(--ink);font-size:.94rem;padding:3px 0}section.taste{margin-top:14px;padding-top:10px;border-top:1px solid var(--line)}section.taste h3{margin-top:0}.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{min-height:36px;padding:0 10px;font:500 .9rem var(--body);border-radius:18px;cursor:pointer}.chip[data-k="right"]{color:var(--copper)}.chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}.tin{display:flex;gap:8px;margin-top:10px}.tinp{flex:1 1 0;min-width:0}.fix{width:auto;min-height:44px;margin-top:0;padding:0 14px;font-size:.94rem;font-weight:500}.miss{margin:8px 0 0}footer{max-width:560px;margin:36px auto 0;padding-top:14px;border-top:1px solid var(--line);font-size:.9rem}footer a{color:var(--copper);display:inline-block;padding:12px 0}@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+:root{--bg:#eef1ef;--panel:#fafcfb;--ink:#121816;--dim:#566360;--line:#d3dad7;--line2:#c3ccc9;--accent:#121816;--accent-ink:#f4f7f5;--copper:#0c7361;--copper-ink:#f2fbf8;--focus:#0c7361;--disp:"Bricolage Grotesque","Helvetica Neue",Helvetica,Arial,sans-serif;--body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0d1211;--panel:#151b1a;--ink:#e6edea;--dim:#94a6a1;--line:#28322f;--line2:#33403c;--accent:#e6edea;--accent-ink:#0d1211;--copper:#2ea88c;--copper-ink:#04100d;--focus:#3fbf9f;}}:root[data-theme="dark"]{color-scheme:dark;--bg:#0d1211;--panel:#151b1a;--ink:#e6edea;--dim:#94a6a1;--line:#28322f;--line2:#33403c;--accent:#e6edea;--accent-ink:#0d1211;--copper:#2ea88c;--copper-ink:#04100d;--focus:#3fbf9f;}*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;overflow-anchor:none}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--body);padding:20px 18px 40px}main{max-width:560px;margin:0 auto}h1{font:600 1.5rem/1.2 var(--disp);margin:0 0 16px;letter-spacing:-.01em}label.f,fieldset legend,#newH,#port h2,#slots h2,#claude summary,#more>summary,#fine summary,#why summary,#allSaved summary,h3{font-size:.8rem;font-weight:600;color:var(--dim);letter-spacing:.04em;text-transform:uppercase}label.f{display:block;margin:0 0 6px}fieldset legend{padding:0;margin-bottom:6px}#newH,#port h2,#slots h2{margin:0 0 8px}h3{margin:18px 0 6px}#coffee,.tinp,.acts button,.acts .btn,#slotRows button,.chip{color:var(--ink);background:var(--panel);border:1px solid var(--line2)}#coffee,.tinp{width:100%;min-height:46px;padding:10px 12px;font:inherit;border-radius:10px}#coffee::placeholder,.tinp::placeholder{color:var(--dim)}fieldset{border:0;padding:0;margin:0 0 12px}.seg{display:flex;border:1px solid var(--line2);border-radius:10px;overflow:hidden;background:var(--panel)}.seg label{flex:1 1 0;display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 6px;font-size:.94rem;cursor:pointer;border-left:1px solid var(--line)}.seg label:first-child{border-left:0}.seg input{position:absolute;opacity:0;width:1px;height:1px;margin:0}.seg input:checked+span{color:inherit;font-weight:600;text-decoration:underline}.seg label:has(input:checked){background:var(--accent);color:var(--accent-ink);font-weight:600}.seg label:has(input:checked) span{text-decoration:none}.seg label:has(input:focus-visible){outline:2px solid var(--focus);outline-offset:-3px}.five label{flex:6 1 0;padding:0;font-size:clamp(.82rem,3vw,.94rem)}.five label:nth-child(even){flex-grow:7}.field{margin:0 0 12px}.tin .field{flex:1 1 0;min-width:0}#read{font-size:.85rem;min-height:1.5em;margin:4px 0 -6px}#roasted{appearance:none;height:46px}#go,.fix{width:100%;min-height:52px;margin-top:4px;font:600 1.05rem var(--body);color:var(--copper-ink);background:var(--copper);border:1px solid var(--copper);border-radius:10px;cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,.card h2:focus-visible{outline:2px solid var(--focus);outline-offset:2px}#slots,#claude{margin-top:20px}#more{margin-top:24px}#claude summary,#more>summary,#fine summary,#why summary,#allSaved summary{padding:13px 0}#fineSt{font-weight:400;letter-spacing:0;text-transform:none}#fineSt.set{color:var(--ink)}#tuneReset,#undo{min-height:44px}#tuneRow{margin-bottom:12px}[hidden]{display:none!important}button[disabled],.acts .primary[disabled]{background:var(--line2);border-color:var(--line2);color:var(--dim)}#slotRows b{color:var(--ink)}#undoRow{position:sticky;top:0;z-index:1;align-items:center;margin:0 0 8px;padding:4px 0;background:var(--bg)}#undoSt{margin:0}#saved{margin:0 0 24px;border-bottom:1px solid var(--line)}.srow,#allSaved{border-top:1px solid var(--line)}.srow{display:flex;align-items:center;min-height:56px}.srow button{min-height:44px;padding:4px 0;background:none;border:0;color:var(--ink);font:inherit;cursor:pointer}.srow .open{flex:1;min-width:0;text-align:left}.open span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.open small{display:block;color:var(--dim);font-size:.86rem}.srow .more{padding-left:16px;color:var(--dim);font-size:.94rem}#undoSt,.card h2{overflow-wrap:anywhere}#saved .acts,#port .acts{margin:0 0 8px}#out{margin-top:22px;min-height:3.5rem}.quiet{color:var(--dim);font-size:.94rem;margin:0}.st{color:var(--ink);font-weight:500}pre.plain{font:12px/1.4 var(--mono);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:10px 0 0;white-space:pre-wrap;word-break:break-word;user-select:text}.card{border-top:2px solid var(--line2);padding-top:16px}.card h2,#sheet h2{font:600 1.35rem/1.25 var(--disp);margin:0 0 14px}.time,.tip,.max{margin:8px 0 0}.lbl{margin:16px 0 0}.max{color:var(--ink);font-weight:500}.card .rows{margin-top:16px}#why{margin-top:16px}.err{border-top:2px solid var(--line2);padding-top:16px}.err > p{color:var(--ink);font-size:1rem}.lbl a{color:var(--copper)}.rows{margin:0 0 16px}.rows div{display:flex;justify-content:space-between;gap:16px;padding:7px 0;border-bottom:1px solid var(--line)}.rows b{font-weight:500;color:var(--dim);font-size:.94rem}.rows i{font-style:normal;font-size:1.2rem;font-weight:600;font-variant-numeric:tabular-nums;text-align:right;line-height:1.2}ul.pours{list-style:none;margin:0;padding:0}ul.pours li{padding:6px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;display:flex;justify-content:space-between;gap:12px}ul.pours em{font-style:normal;color:var(--ink);font-size:.9rem}p.notes{margin:0;white-space:pre-line}table.adj{width:100%;border-collapse:collapse;font-size:.94rem}table.adj td{padding:6px 0;border-bottom:1px solid var(--line);vertical-align:top}table.adj:last-of-type tr:last-child td{border-bottom:0}table.adj td:first-child{color:var(--ink);font-weight:500;width:40%;padding-right:14px}p.why{margin:0;color:var(--dim);font-size:.94rem;white-space:pre-line}.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.acts+.acts{margin-top:8px}.acts .primary{flex:1 1 100%;background:var(--copper);color:var(--copper-ink);border-color:var(--copper)}.acts button,.acts .btn,#slotRows button{flex:1 1 0;min-height:46px;font:500 .96rem var(--body);border-radius:10px;cursor:pointer;display:flex;align-items:center;justify-content:center;text-decoration:none;text-align:center}.acts.send{margin:0 0 8px}.send .primary{flex:2 1 0}#slotRows button{flex:0 0 auto;padding:0 14px}#sheet{width:calc(100% - 24px);max-width:400px;padding:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line2);border-radius:10px}#sheet::backdrop{background:#0008}#sheet .acts,.help .acts{margin-top:12px}.help{margin-top:4px}ul.changed{list-style:none;margin:0;padding-left:10px;border-left:2px solid var(--copper)}ul.changed li{color:var(--ink);font-size:.94rem;padding:3px 0}section.taste{margin-top:14px;padding-top:10px;border-top:1px solid var(--line)}section.taste h3{margin-top:0}.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{min-height:36px;padding:0 10px;font:500 .9rem var(--body);border-radius:18px;cursor:pointer}.chip[data-k="right"]{color:var(--copper)}.chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}.tin{display:flex;gap:8px;margin-top:10px}.tinp{flex:1 1 0;min-width:0}.fix{width:auto;min-height:44px;margin-top:0;padding:0 14px;font-size:.94rem;font-weight:500}.miss{margin:8px 0 0}footer{max-width:560px;margin:36px auto 0;padding-top:14px;border-top:1px solid var(--line);font-size:.9rem}footer a,.cup{color:var(--copper);display:inline-block;padding:12px 0}@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <main>
-<div class="top"><h1>xBloom Recipe Advisor</h1><button class="chip" id="savedBtn" type="button" aria-expanded="false" aria-controls="saved" hidden></button></div>
+<h1>xBloom Recipe Advisor</h1>
 <div class="tin" id="undoRow" hidden><p class="quiet field" id="undoSt" role="status"></p><button class="chip" id="undo" type="button">Undo</button></div>
-<div id="saved" hidden></div>
+<section id="saved" aria-label="Saved recipes" hidden></section>
+<h2 id="newH" hidden>New recipe</h2>
 
 <form id="form" autocomplete="off" novalidate>
-  <fieldset><legend>Machine</legend><div class="seg">
-<label><input type="radio" name="model" value="studio"><span>Studio</span></label>
-<label><input type="radio" name="model" value="original" checked><span>Original</span></label>
-  </div></fieldset>
-
   <div class="field">
     <label class="f" for="coffee">Coffee</label>
     <input id="coffee" name="coffee" type="text" maxlength="200"
@@ -47,8 +43,8 @@
   </div></fieldset>
 
   <fieldset><legend>Amount</legend><div class="seg">
-<label><input type="radio" name="cups" value="1" checked><span>1 cup · 15 g</span></label>
-<label><input type="radio" name="cups" value="2"><span id="cups2">2 cups · brew twice</span></label>
+<label><input type="radio" name="cups" value="1"><span>1 cup · 15 g</span></label>
+<label><input type="radio" name="cups" value="2" checked><span>Max · 18 g</span></label>
   </div></fieldset>
 
   <fieldset><legend>Strength</legend><div class="seg">
@@ -81,10 +77,11 @@
 </details>
 </main>
 
-<footer><a href="index.html">Settings explained</a> · <a href="index.html#sync">Put it on your machine</a></footer>
+<footer><a href="index.html#settings">Settings explained</a> · <a href="index.html#fix">Fix the cup</a></footer>
 
 <script src="ble.js"></script>
 <script src="engine.js"></script>
+<script src="saved.js"></script>
 <script>
 "use strict";
 // PROMPT: keep identical to server/xbloom_api.py
@@ -105,12 +102,12 @@ MACHINE LIMITS
 
 BASELINE
 15 g, ratio 1:16, 240 ml, 91 C, spiral.
-Grind on Studio: 56 at 120 RPM, 55 at the default 100 RPM. Grind on Original: 25.
+Grind: 56 at 120 RPM, 55 at the default 100 RPM.
 Pours: 50, 70, 65, 55 ml at 92, 91, 90, 90 C. Pause 30 s after the bloom, then 15 s, 15 s, 0 s.
 
 {start}
 
-ROAST (Studio grind steps; one Original step is about 2.7 of them)
+ROAST (grind steps on the Studio)
 - light: 2 finer, 3 C hotter. medium-light: 1 finer, 2 C hotter.
 - medium-dark: 2 coarser, 1 C cooler. dark: 3 coarser, 2 C cooler.
 - Pour heat against temp_c: medium starts 1 C above and ends 1 C below. Other roasts bloom 1 C below, rise to 1 C above at pour 2, and end 1 C below.
@@ -133,8 +130,7 @@ ICED (only when served iced)
 
 DOSE AND CUPS
 - 1 cup: 15 g.
-- 2 cups on Studio: 18 g.
-- 2 cups on Original: the dose stays at 15 g. Give one brew. Tell the user to brew it twice in "why".
+- 2 cups: 18 g.
 - Hot: total_ml = dose_g x ratio. Round to the nearest 5 ml. Never pass 500 ml.
 
 POURS
@@ -157,18 +153,17 @@ Use exactly these five rows:
 - Sour or sharp: grind 3-5 steps finer, or raise the temperature 2 C.
 - Bitter or harsh: grind 3-5 steps coarser, or drop the temperature 2-3 C.
 - Weak or flat: move the ratio to 1:15.
-- Muddy or heavy: grind coarser, cut agitation, raise the RPM toward 120 on Studio.
-- Thin body: on Studio drop the RPM toward 60. On Original grind 2 steps finer.
+- Muddy or heavy: grind coarser, cut agitation, raise the RPM toward 120.
+- Thin body: drop the RPM toward 60.
 
 OUTPUT
 Reply with this JSON shape and no other text:
-{"name":"","model":"studio|original","dose_g":15,"ratio":16,"total_ml":240,"grind":55,"rpm":100,"temp_c":91,"flow_ml_s":3.0,"pattern":"spiral|centered|circular","cup":"omni",
+{"name":"","model":"studio","dose_g":15,"ratio":16,"total_ml":240,"grind":55,"rpm":100,"temp_c":91,"flow_ml_s":3.0,"pattern":"spiral|centered|circular","cup":"omni",
  "pours":[{"label":"Bloom","ml":50,"temp_c":92,"pause_s":30,"agitate_before":false,"agitate_after":true}],
  "tasting_notes":"","why":"",
  "adjust":[{"taste":"Sour or sharp","do":"..."}]}
 
 - name: a short label, 40 characters or less. Example: "Ethiopia Guji natural, light".
-- rpm: null on Original.
 - ice_g: grams of ice, a whole number, beside total_ml. Iced only. Leave it out of a hot recipe.
 - pours[].label: "Bloom", then "Pour 2", "Pour 3", and so on.`;
 const STUDIO_RULES=`- model: "studio"
@@ -180,15 +175,6 @@ const STUDIO_RULES=`- model: "studio"
 - pours: 9 or fewer
 - pattern: centered, spiral or circular
 - total_ml: 500 or less. Each pour 160 ml or less.`;
-const ORIGINAL_RULES=`- model: "original"
-- dose_g: fixed at 15
-- grind: integer 1 to 30. 1 is fine, 30 is coarse. Pour-over sits at 10 to 30.
-- rpm: no control here. Set rpm to null.
-- temp_c: integer, 95 or less
-- flow_ml_s: 3.0 to 3.5
-- pours: 9 or fewer
-- pattern: centered, spiral or circular
-- total_ml: 500 or less. Each pour 160 ml or less (Omni Dripper 2 headroom).`;
 
 const CTRL=/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f‪-‮]/g;
 const cleanCoffee=s => String(s == null ? "" : s).replace(/<[^>]*>/g, " ").replace(/[<>]/g, "").replace(CTRL, "").replace(/\s+/g, " ").trim().slice(0, 200);
@@ -208,8 +194,8 @@ const startBlock=s=>"STARTING POINT (computed for this coffee)\nGrind "+s.grind+
 function buildPrompt(p){
 const coffee=cleanCoffee(p.coffee);
 return TEMPLATE
-.split("{machine}").join(p.model==="original"?"Original":"Studio")
-.split("{machine_rules}").join(p.model==="original"?ORIGINAL_RULES:STUDIO_RULES)
+.split("{machine}").join("Studio")
+.split("{machine_rules}").join(STUDIO_RULES)
 .split("{roast}").join(p.roast)
 .split("{cups}").join(String(p.cups))
 .split("{strength}").join(p.strength)
@@ -530,14 +516,12 @@ if(bg!==null&&bt!==null) o.base={grind:bg,temp_c:bt};
 o.adjust=adjustFor(orig,o.ratio,o.temp_c,o.grind,o.rpm);
 return {recipe:o,fixes:fixes};
 }
-function copyText(r,payload){
-const model=payload&&payload.model;
+function copyText(r){
 const cap=s=>s.charAt(0).toUpperCase() + s.slice(1);
 const line3=["Grind " + r.grind];
-if (r.rpm !=null) line3.push("RPM " + r.rpm);
-line3.push(deg(r.temp_c)+(ownT(r)?", set per pour":""), "Flow " + r.flow_ml_s.toFixed(1) + " ml/s", cap(r.pattern));
+line3.push("RPM " + r.rpm, deg(r.temp_c)+(ownT(r)?", set per pour":""), "Flow " + r.flow_ml_s.toFixed(1) + " ml/s", cap(r.pattern));
 const L=[
-r.name + " · xBloom " + (model==="original"?"Original":"Studio"),
+r.name + " · xBloom Studio",
 "Dose " + r.dose_g + " g · Ratio 1:" + r.ratio + " · Water " + r.total_ml + " ml" + (r.ice_g?" · Ice " + r.ice_g + " g in the cup":""),
 line3.join(" · ")
 ];
@@ -548,8 +532,6 @@ if (p.shake_before) s +=", shake before";
 if (p.shake_after) s +=", shake after";
 L.push(s);
 });
-if (model==="original"&&Number(payload.cups)===2)
-L.push("15 g makes one cup. Brew this twice for two.");
 (r.tips||[]).forEach(x=>L.push(x));
 const tn=String(r.tasting_notes||"").split("\n").map(s=>s.trim()).filter(Boolean).join(" ");
 if (tn) L.push("Tasting notes: " + tn);
@@ -561,31 +543,24 @@ L.push("Adjust: " + r.adjust.map(a=>a.taste + ": " + a.do).join(" | "));
 if (hy.length) L.push("Changed: " + hy.join(" "));
 return L.join("\n").replace(/‑/g, "-").replace(/ /g, " ");
 }
-const SAVED="xbloom.saved.v1",CAP=100;
-function savedRead(){try{const v=JSON.parse(localStorage.getItem(SAVED));
-return Array.isArray(v)?v.filter(e=>e&&e.recipe&&e.payload):[];}catch(e){return [];}}
-function savedWrite(l){try{localStorage.setItem(SAVED,JSON.stringify(l));return true;}catch(e){return false;}}
+const CAP=100;
+function savedWrite(l){try{localStorage.setItem(XSAVED.KEY,JSON.stringify(l));return true;}catch(e){return false;}}
 const newId=()=>Math.random().toString(36).slice(2,10);
-// Runs once: the old Recent list seeds Saved and stays in storage
-function migrate(){try{if(localStorage.getItem(SAVED)!==null) return;
-const v=JSON.parse(localStorage.getItem("xbloom.recent"));
-savedWrite((Array.isArray(v)?v:[]).filter(e=>e&&typeof e.recipe==="object"&&e.recipe&&typeof e.payload==="object"&&e.payload)
-.map((e,i)=>({id:newId(),name:String(e.recipe.name||"Recipe").slice(0,60),payload:e.payload,recipe:e.recipe,src:srcOf(e),t:Date.now()-i})));}
-catch(e){/* storage blocked */}}
 // The saved entry on the card, if any
 let onCard=null;
 // Updates that entry, or adds one on top. Returns what went wrong, or "".
 function keep(r,payload,src){
-const l=savedRead();let e=l.find(x=>x.id===onCard);
+const l=XSAVED.read(),t=Date.now();let e=l.find(x=>x.id===onCard);
 // ponytail: 100 recipes, then Save refuses so none is lost; raise CAP if someone gets there
 if(!e){if(l.length>=CAP) return "The list holds "+CAP+" recipes. Delete one, then save again.";
 l.unshift(e={id:newId(),name:r.name});}
 r.name=e.name;
-Object.assign(e,{payload,recipe:r,src:src||null,t:Date.now()});
+Object.assign(e,{payload,recipe:r,src:src||null,t,u:t});
 if(!savedWrite(l)) return "This browser did not save the recipe. Copy it instead.";
 onCard=e.id;return "";
 }
-const fresh=e=>{const n=normalize(e.recipe,e.payload.model);n.recipe.name=e.name;return n;};
+// Always Studio limits. A recipe made for the Original has rpm null, which is no fault
+const fresh=e=>{const n=normalize(Object.assign({},e.recipe,e.recipe.rpm===null&&{rpm:100}),"studio");n.recipe.name=e.name;return n;};
 // ponytail: hot and iced share one memory; add a serve field if their fixes differ
 const TKEY="xbloom.tune";
 function tuneRead(){try{return XENG.corrections(JSON.parse(localStorage.getItem(TKEY)));}catch(e){return [];}}
@@ -602,15 +577,10 @@ let touched=new Set(),said={};
 function inputs(){
 const g=n=>form.elements[n].value,a=g("altitude"),m=Math.round(a);
 return {coffee:cleanCoffee($("#coffee").value),roast:g("roast"),process:g("process"),
-cups:Number(g("cups")),strength:g("strength"),model:g("model"),
+cups:Number(g("cups")),strength:g("strength"),model:"studio",
 goal:g("goal"),serve:g("serve"),roasted:g("roasted"),
 altitude_m:a!==""&&m>=0&&m<=3000?m:null,touched:Object.keys(FROM_TEXT).filter(n=>touched.has(n))};
 }
-function setCups2(){
-$("#cups2").textContent=form.elements.model.value==="original"
-?"2 cups · brew twice":"Max · 18 g";
-}
-const MKEY="xbloom.machine";
 const pick=(n,v)=>{form.elements[n].value=v;};
 // restored: a saved recipe was just loaded
 function sync(restored){
@@ -634,55 +604,56 @@ const s=[{clean:"Clean",full:"Full"}[p.goal],p.serve==="iced"&&"Iced",
 days>=0&&"roasted "+(days?days+(days>1?" days ago":" day ago"):"today"),
 touched.has("altitude")&&p.altitude_m!==null&&metres(p.altitude_m)].filter(Boolean).map(x=>" · "+x).join("");
 $("#fineSt").textContent=s||" · iced, roast date, cup style";$("#fineSt").className=s&&"set";
-$("#tuneRow").hidden=!($("#tuneSt").textContent=XENG.tuneNote(tuneRead(),p.model));
+$("#tuneRow").hidden=!($("#tuneSt").textContent=XENG.tuneNote(tuneRead().filter(x=>x.m==="studio"),"studio"));
 }
 form.addEventListener("input",ev=>{const n=ev.target.name;
 if(n==="coffee") sync();else if(n in FROM_TEXT) touched.add(n);
 drawFine();});
-form.addEventListener("change",ev=>{if (ev.target.name!=="model") return;
-setCups2(); drawSlots(); pick("cups",ev.target.value==="studio"?2:1);
-try {localStorage.setItem(MKEY,ev.target.value);} catch(e){}});
-function restoreMachine(){let m=null;
-try {m=localStorage.getItem(MKEY);} catch(e){}
-if (m!=="studio"&&m!=="original") return;
-pick("model",m); pick("cups",m==="studio"?2:1);}
 const P0={coffee:"",process:"unsure",goal:"balanced",serve:"hot",roasted:""};
 function setInputs(p){
 const v=Object.assign({},P0,p,{altitude:p.altitude_m??""});
-["coffee","roast","process","cups","strength","model","goal","serve","roasted","altitude"].forEach(n=>pick(n,v[n]));
+["coffee","roast","process","cups","strength","goal","serve","roasted","altitude"].forEach(n=>pick(n,v[n]));
 touched=new Set([].concat(p.touched||[]));
-sync(true); setCups2(); drawFine();
+sync(true); drawFine();
 }
 function openCard(e,id){
-const n=fresh(e);setInputs(e.payload);show(n.recipe,e.payload,n.fixes,e.src,id);
-out.querySelector(".card h2").focus({preventScroll:true});
+const p=Object.assign({},e.payload,{model:"studio"});
+setInputs(p);show(fresh(e).recipe,p,e.src,id);
 }
-const openList=o=>{$("#saved").hidden=!o;$("#savedBtn").setAttribute("aria-expanded",o);};
+function openSaved(id){
+const l=XSAVED.read(),e=l.find(x=>x.id===id);
+if(!e) return fail("That recipe is no longer saved.");
+e.u=Date.now();savedWrite(l);openCard(e,id);
+}
 // The undo line; any other tap clears it
 let undo;
 const gone=(t,f)=>{undo=f;$("#undoSt").textContent=t||"";$("#undoRow").hidden=!t;};
 function drawSaved(){
-const l=savedRead(),b=$("#save"),n=$("#savedBtn"),box=$("#saved");
+const l=XSAVED.read(),b=$("#save"),box=$("#saved"),was=!!$("#allSaved")?.open,y=form.getBoundingClientRect().top;
 if(b){b.disabled=l.some(e=>e.id===onCard);b.textContent=b.disabled?"Saved":"Save";}
-n.textContent="Saved "+l.length;n.hidden=$("#exportBtn").disabled=!l.length;
-if(!l.length) openList(false);
+box.hidden=$("#newH").hidden=$("#exportBtn").disabled=!l.length;
 box.textContent="";
-l.forEach(e=>box.append(...savedRow(e)));
+box.append(...l.slice(0,5).flatMap(savedRow));
+if(l.length>5){const d=el("details");d.id="allSaved";d.open=was;
+d.append(el("summary",null,"All saved ("+l.length+")"),...l.slice(5).flatMap(savedRow));box.append(d);}
+// Below the form, the page holds still while the list above it grows
+if(y<0) scrollBy(0,form.getBoundingClientRect().top-y);
 }
 function savedRow(e){
-const orig=e.payload.model==="original",row=el("div","srow"),b=el("button","open"),nm=el("span"),more=el("button","more","More"),
+const row=el("div","srow"),b=el("button","open"),nm=el("span"),more=el("button","more","More"),
 pan=el("div"),acts=el("div","acts"),pre=el("pre","plain"),
 btn=(to,t,f)=>{const x=el("button",null,t);on(x,()=>f(x));to.append(x);},
 label=()=>{nm.textContent=e.name;more.setAttribute("aria-label","More for "+e.name);};
 label();pan.hidden=pre.hidden=true;more.setAttribute("aria-expanded",false);
-b.append(nm,el("small",null,e.recipe.dose_g+" g · 1:"+e.recipe.ratio+" · "+(orig?"Original":"Studio")));
-on(b,()=>{openList(false);openCard(e,e.id);});
+b.append(nm,el("small",null,XSAVED.line(e)));
+if(e.payload.model==="original") b.append(el("small",null,(fresh(e).fixes?"Adjusted for Studio.":"Made for the Original.")+" Check the grind."));
+on(b,()=>openSaved(e.id));
 on(more,()=>{pan.hidden=!pan.hidden;more.setAttribute("aria-expanded",!pan.hidden);});
 btn(acts,"Rename",()=>{if(!b.isConnected) return;
 const i=el("input","tinp");let live=true;
 i.maxLength=60;i.value=e.name;i.setAttribute("aria-label","Recipe name");
 const end=save=>{if(!live) return;live=false;
-const v=i.value.trim(),l=savedRead(),x=l.find(y=>y.id===e.id);
+const v=i.value.trim(),l=XSAVED.read(),x=l.find(y=>y.id===e.id);
 if(save&&v&&x&&v!==x.name){x.name=x.recipe.name=v;x.t=Date.now();
 if(savedWrite(l)){e.name=v;label();
 if(onCard===e.id&&$(".card h2")) $(".card h2").textContent=current.name=v;}}
@@ -691,16 +662,15 @@ i.addEventListener("blur",()=>end(true));
 i.addEventListener("keydown",ev=>{if(ev.key==="Enter"||ev.key==="Escape"){ev.preventDefault();end(ev.key==="Enter");b.focus();}});
 b.replaceWith(i);i.focus();i.select();});
 btn(acts,"Copy link",x=>toClip(x,linkTo(e),pre));
-btn(acts,"Delete",()=>{const l=savedRead(),i=l.findIndex(y=>y.id===e.id),x=l[i];
+btn(acts,"Delete",()=>{const l=XSAVED.read(),i=l.findIndex(y=>y.id===e.id),x=l[i];
 if(i<0) return drawSaved();
 l.splice(i,1);if(!savedWrite(l)) return;
 drawSaved();
-gone("Deleted "+x.name+".",()=>{const m=savedRead();m.splice(i,0,x);savedWrite(m);drawSaved();openList(true);});
+gone("Deleted "+x.name+".",()=>{const m=XSAVED.read();m.splice(i,0,x);savedWrite(m);drawSaved();});
 $("#undo").focus({preventScroll:true});});
-pan.append(acts);
-if(!orig){const sl=el("div","acts");
-["A","B","C"].forEach((c,i)=>btn(sl,"Slot "+c,x=>flash(x,setSlot(i,fresh(e).recipe)?"Set":"Not set")));pan.append(sl);}
-row.append(b,more);pan.append(pre);
+const sl=el("div","acts");
+["A","B","C"].forEach((c,i)=>btn(sl,"Slot "+c,x=>flash(x,setSlot(i,fresh(e).recipe)?"Set":"Not set")));
+row.append(b,more);pan.append(acts,sl,pre);
 return [row,pan];
 }
 // A link or a file is untrusted: only form values pass, and only a recipe normalize leaves alone
@@ -709,7 +679,7 @@ const no=()=>{throw new Error("not a recipe");},str=(v,n)=>typeof v==="string"&&
 p=Object.assign({},P0,e.payload),r=e.recipe,a=p.altitude_m??null,
 of=n=>([...form.elements[n]].find(i=>i.value===String(p[n]))||no()).value,
 x={name:str(e.name,60).trim()||no(),recipe:r,payload:{coffee:cleanCoffee(str(p.coffee,200)),roast:of("roast"),process:of("process"),
-cups:Number(of("cups")),strength:of("strength"),model:of("model"),goal:of("goal"),serve:of("serve"),
+cups:Number(of("cups")),strength:of("strength"),model:"studio",goal:of("goal"),serve:of("serve"),
 roasted:/^(\d{4}-\d\d-\d\d)?$/.test(str(p.roasted,10))?p.roasted:no(),
 altitude_m:a===null||(Number.isInteger(a)&&a>=0&&a<=3000)?a:no(),
 touched:Object.keys(FROM_TEXT).filter(n=>[].concat(p.touched).includes(n))}},n=fresh(x),q=n.recipe;
@@ -723,15 +693,16 @@ function linkTo(e){
 const r=fresh(e).recipe;let h;
 delete r.adjust;
 // Past the length openLink takes, the oldest taste rounds go first
-do h=btoa(Array.from(new TextEncoder().encode(JSON.stringify({v:1,name:e.name,payload:e.payload,recipe:r})),c=>String.fromCharCode(c)).join(""))
+do h=btoa(Array.from(new TextEncoder().encode(JSON.stringify({v:1,name:e.name,payload:Object.assign({},e.payload,{model:undefined}),recipe:r})),c=>String.fromCharCode(c)).join(""))
 .replace(/\+/g,"-").replace(/\//g,"_").replace(/=/g,"");
 while(h.length>LINK&&(r.history?.length?r.history.shift():r.factors?.pop()));
 return HERE+"#r="+h;
 }
 function openLink(){
 const h=location.hash;let e=null;
-if(!h.startsWith("#r=")) return;
+if(!/^#[rs]=/.test(h)) return;
 try{history.replaceState(null,"",location.pathname+location.search);
+if(h[1]==="s") return openSaved(h.slice(3));
 if(h.length<=LINK+3){const j=JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(
 Uint8Array.from(atob(h.slice(3).replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0))));
 if(j.v===1) e=vet(j);}}catch(err){/* e stays null */}
@@ -794,7 +765,7 @@ acts.append(c);end.append(x);d.append(acts,pre,end);document.body.append(d);
 // Safari before 15.4 has no showModal: the sheet sits at the end of the page
 if(d.showModal)d.showModal();else bring(d);};
 let sending;
-function sender(btn,st,sq,done,orig){let rt=null,help;
+function sender(btn,st,sq,done){let rt=null,help;
 const fin=t=>{sending=false;btn.disabled=false;drawSlots();
 st.textContent=t;st.classList.toggle("st",!!t);};
 const go=wide=>{if(sending){st.textContent="Another send is running. Wait for it to finish.";return;}
@@ -813,11 +784,11 @@ on(c,()=>toClip(c,[location.pathname,UA,"Failed at: "+(f.step?"step "+f.step+", 
 "Frames sent: "+f.frames.length,...f.frames].join("\n"),pre));
 if(f.closed){const w=el("button",null,"Show all devices");on(w,()=>go(true));acts.append(w);}
 acts.append(c);
-help.append(el("p","quiet","Close the xBloom app on your phone"+(orig?"":", or press the right knob three times")+", then retry."),acts,pre);
+help.append(el("p","quiet","Close the xBloom app on your phone, or press the right knob three times, then retry."),acts,pre);
 st.after(help);});};
 on(btn,()=>go());}
 function drawSlots(){const rows=$("#slotRows"),s=slotsRead(),
-off=inputs().model!=="studio"||!(current||s.some(Boolean));
+off=!(current||s.some(Boolean));
 $("#slots").hidden=off;
 const g=$("#slotGo");
 // Retry, if there, owns the button and status
@@ -835,26 +806,16 @@ pairs.forEach(([k,v])=>{const r=el("div");
 r.append(el("b",null,k),el("i",null,v));d.append(r);});
 return d;
 }
-function show(r,payload,fixes,src,id){
+function show(r,payload,src,id){
 current=r;onCard=id||null;
 const card=el("div","card");
-card.append(el("p","mach","xBloom " + (payload.model==="original"?"Original":"Studio")));
-const h2=el("h2",null,r.name); h2.setAttribute("tabindex","-1"); card.append(h2);
-if (payload.model==="original"&&Number(payload.cups)===2)
-card.append(el("p","quiet twice","15 g makes one cup. Brew this twice for two."));
-else if (r.ratio >=18) card.append(el("p","quiet max","This is the most one brew makes." + AGAIN));
-else if (payload.model!=="original"&&r.dose_g >=18)
-card.append(el("p","quiet max","18 g is all the dripper holds."
-+ (r.locked?"":" The taste panel below can stretch the water.")));
-const lbl=el("p","quiet lbl",{claude:"Written by Claude Opus 5.6.",artifact:"Written by Claude on claude.ai."}[src]);
-if(src==="rules"){
-lbl.append("Built from xBloom's rules. For notes on this exact coffee, open the ");
-const a=el("a",null,"Claude version");
-a.href=CLAUDE_URL; a.target="_blank"; a.rel="noopener";
-lbl.append(a,".");
-}
-if(lbl.textContent) card.append(lbl);
-(r.tips||[]).forEach(x=>card.append(el("p","quiet tip",x)));
+const h2=el("h2",null,r.name); h2.setAttribute("tabindex","-1");
+const bst=el("p","quiet"),sb=el("button","primary","Send to machine");bst.setAttribute("role","status");
+const row=el("div","acts send"),save=el("button",null,"Save");save.id="save";
+on(save,()=>{const bad=keep(r,payload,src);if(bad) bst.textContent=bad;drawSaved();});
+row.append(sb,save);
+sender(sb,bst,()=>XBLE.loadSequence(r),"Armed. Press the right knob on the machine to brew.");
+card.append(h2,row,bst);
 const pairs=[
 ["Dose",r.dose_g + " g"],
 ["Ratio","1:" + r.ratio],
@@ -862,8 +823,7 @@ const pairs=[
 ["Grind",String(r.grind)]
 ];
 if (r.ice_g) pairs.splice(3,0,["Ice",r.ice_g + " g in the cup"]);
-if (r.rpm !=null) pairs.push(["RPM",String(r.rpm)]);
-pairs.push(["Temperature", deg(r.temp_c)+(ownT(r)?", set per pour":"")], ["Flow", r.flow_ml_s.toFixed(1) + " ml/s"],
+pairs.push(["RPM",String(r.rpm)], ["Temperature", deg(r.temp_c)+(ownT(r)?", set per pour":"")], ["Flow", r.flow_ml_s.toFixed(1) + " ml/s"],
 ["Pattern",r.pattern.charAt(0).toUpperCase() + r.pattern.slice(1)]);
 card.append(rowsBox(pairs));
 card.append(el("h3",null,"Pours"));
@@ -881,36 +841,43 @@ ul.append(li);
 card.append(ul);
 const clock=n=>Math.floor(n / 60) + ":" + String(n % 60).padStart(2,"0");
 if(r.time_s) card.append(el("p","quiet time","About " + r.time_s.map(clock).join(" to ") + " from first water to last drip."));
+(r.tips||[]).forEach(x=>card.append(el("p","quiet tip",x)));
+if (r.ratio >=18) card.append(el("p","quiet max","This is the most one brew makes." + AGAIN));
+else if (r.dose_g >=18)
+card.append(el("p","quiet max","18 g is all the dripper holds."
++ (r.locked?"":" The taste panel below can stretch the water.")));
+if(r.tasting_notes){
+card.append(el("h3",null,"Tasting notes"));
+card.append(el("p","notes",r.tasting_notes));
+}
 const hist=Array.isArray(r.history)?r.history:[];
 if (hist.length){card.append(el("h3","changedH","Changed"));
 const cl=el("ul","changed");
 hist[hist.length - 1].changes.forEach(t=>cl.append(el("li",null,t)));
 card.append(cl);}
-if(r.tasting_notes){
-card.append(el("h3",null,"Tasting notes"));
-card.append(el("p","notes",r.tasting_notes));
-}
-card.append(el("h3",null,"Adjust to taste"));
-const table=rows=>{const tb=el("table","adj"),tbody=el("tbody");
-rows.forEach(([k,v])=>{const tr=el("tr");
-tr.append(el("td",null,k),el("td",null,v));tbody.append(tr);});
-tb.append(tbody);card.append(tb);};
-table(r.adjust.map(a=>[a.taste,a.do]));
-const v1=realRound(hist)?" (first version)":"";
-if(r.why){
-card.append(el("h3",null,"Why"+v1));
-card.append(el("p","why",r.why));
-}
+if(r.locked){const a=el("a","cup","Fix the cup");a.href="index.html#fix";card.append(a);}
+else card.append(tastePanel(r,payload,src));
+const why=el("details"),v1=realRound(hist)?" (first version)":"";
+why.id="why";why.append(el("summary",null,"Why and more"));
+if(r.why) why.append(el("h3",null,"Why"+v1),el("p","why",r.why));
 if(r.factors?.length){
-card.append(el("h3",null,"What shaped this recipe"+v1));
-table(r.factors.map(x=>[x.label,x.effect]));
+const tb=el("table","adj");
+r.factors.forEach(x=>{const tr=el("tr");tr.append(el("td",null,x.label),el("td",null,x.effect));tb.append(tr);});
+why.append(el("h3",null,"What shaped this recipe"+v1),tb);
 }
-if(!r.locked) card.append(tastePanel(r,payload,src));
+const lbl=el("p","quiet lbl",{claude:"Written by Claude Opus 5.6.",artifact:"Written by Claude on claude.ai."}[src]);
+if(src==="rules"){
+lbl.append("Built from xBloom's rules. For notes on this exact coffee, open the ");
+const a=el("a",null,"Claude version");
+a.href=CLAUDE_URL; a.target="_blank"; a.rel="noopener";
+lbl.append(a,".");
+}
+if(lbl.textContent) why.append(lbl);
 const acts=el("div","acts");
-const copyBtn=el("button",null,"Copy"); copyBtn.type="button";
+const copyBtn=el("button",null,"Copy text"); copyBtn.type="button";
 const shareBtn=el("button",null,"Share"); shareBtn.type="button";
 const againBtn=el("button",null,"Again"); againBtn.type="button";
-const text=()=>copyText(r,payload);
+const text=()=>copyText(r);
 const plain=el("pre","plain"); plain.hidden=true;
 on(copyBtn,()=>toClip(copyBtn,text(),plain));
 on(shareBtn,()=>{
@@ -920,20 +887,14 @@ else toClip(shareBtn,text(),plain);
 });
 on(againBtn,()=>run(payload));
 acts.append(copyBtn); acts.append(shareBtn); acts.append(againBtn);
-const bst=el("p","quiet"),sb=el("button","primary","Send to machine");bst.setAttribute("role","status");
-const row=el("div","acts"),save=el("button",null,"Save");save.id="save";
-on(save,()=>{const bad=keep(r,payload,src);if(bad) bst.textContent=bad;drawSaved();});
-row.append(save,sb);
-sender(sb,bst,()=>XBLE.loadSequence(r),"Armed. Press the right knob on the machine to brew.",payload.model==="original");
-card.append(acts,row,bst);
-if(payload.model==="original") card.append(el("p","quiet","Untested on the Original."));
+why.append(acts);
 if(DBG){const L=[],d=q=>q.forEach(x=>L.push(x.label+" "+XBLE.hex(x.frame)));
 try{d(XBLE.loadSequence(r));const sl=slotsRead();
 if(sl.every(Boolean)){L.push("");d(XBLE.slotSequence(sl));}}catch(e){L.push(e.message);}
 plain.textContent=L.join("\n");plain.hidden=false;}
-card.append(plain);
-if (fixes > 0) card.append(el("p","notice","Adjusted " + fixes + " value" + (fixes===1?"":"s") + " to the machine's limits."));
-out.textContent=""; out.append(card); bring(card); drawSlots(); drawSaved();
+card.append(why,plain);
+out.textContent=""; out.append(card); drawSlots(); drawSaved(); bring(card);
+h2.focus({preventScroll:true});
 }
 const TD=[["dose_g","Dose",""," g"],["ratio","Ratio","1:",""],["total_ml","Water",""," ml"],["grind","Grind","",""],["rpm","RPM","",""],["temp_c","Temperature",""," °C"],["flow_ml_s","Flow","",""],["pattern","Pattern","",""]];
 function tastePanel(r,payload,src){
@@ -980,13 +941,12 @@ else if(JSON.stringify(r.pours)!==JSON.stringify(q.pours)) ch.push("Pours change
 q.why=q.why||r.why;q.tasting_notes=q.tasting_notes||r.tasting_notes;
 if(ch.length){q.history=(r.history||[]).concat({symptoms:keys,changes:ch.map(x=>x.slice(0,120))}).slice(-20);n=m;s=j.src;}}
 }
-if(!n) n=normalize(applyTaste(r,keys,payload.model==="original").recipe,payload.model);
+if(!n) n=normalize(applyTaste(r,keys).recipe,payload.model);
 if(keys.includes("right")&&src==="rules"&&r.base&&realRound(r.history||[])){
 try{localStorage.setItem(TKEY,JSON.stringify(XENG.corrections(tuneRead().concat({m:payload.model,g:r.grind-r.base.grind,t:r.temp_c-r.base.temp_c}))));}catch(e){}
 drawFine();}
-const kept=(keys.includes("right")||savedRead().some(e=>e.id===onCard))&&!keep(n.recipe,payload,s);
-show(n.recipe,payload,n.fixes,s,kept&&onCard);
-const h=out.querySelector(".card h2"); if(h) h.focus();
+const kept=(keys.includes("right")||XSAVED.read().some(e=>e.id===onCard))&&!keep(n.recipe,payload,s);
+show(n.recipe,payload,s,kept&&onCard);
 };
 on(fix,apply);
 inp.addEventListener("keydown",ev=>{if(ev.key==="Enter"){ev.preventDefault();apply();}});
@@ -1004,8 +964,7 @@ const box=fail("Something went wrong with that recipe.");
 const acts=el("div","acts");
 const loc=el("button","primary","Use xBloom's rules"); loc.type="button";
 on(loc,()=>{
-const n=normalize(localResult(payload),payload.model);
-show(n.recipe,payload,n.fixes,"rules");
+show(normalize(localResult(payload),payload.model).recipe,payload,"rules");
 });
 acts.append(loc);
 const retry=el("button",null,"Retry"); retry.type="button";
@@ -1045,9 +1004,9 @@ paint();
 const src=srcOf(raw);
 let n=normalize(raw,payload.model);
 if (mockRound){
-n=normalize(applyTaste(n.recipe,mockRound,payload.model==="original").recipe,payload.model);
+n=normalize(applyTaste(n.recipe,mockRound).recipe,payload.model);
 mockRound=null;}
-show(n.recipe,payload,n.fixes,src);
+show(n.recipe,payload,src);
 } catch (e){
 console.warn(e);
 showError(payload);
@@ -1075,10 +1034,9 @@ const gt={connect:()=>P(gt),disconnect(){},getPrimaryService:()=>
 P({getCharacteristic:u=>P(u===XBLE.WRITE?wr:nt)})};
 Object.defineProperty(navigator,"bluetooth",
 {configurable:true,value:{requestDevice:()=>wait(800).then(()=>({gatt:gt}))}});}
-on($("#savedBtn"),()=>openList($("#saved").hidden));
 document.addEventListener("click",ev=>{if(ev.target.id!=="undo"&&ev.target.closest("button,a,input,summary")) gone();},true);
-on($("#undo"),()=>{undo();gone();$("#savedBtn").focus();});
-on($("#exportBtn"),()=>{const s=JSON.stringify(savedRead().map(e=>Object.assign({},e,{recipe:fresh(e).recipe})),null,1);
+on($("#undo"),()=>{undo();gone();$("#saved .open").focus();});
+on($("#exportBtn"),()=>{const s=JSON.stringify(XSAVED.read().map(e=>Object.assign({},e,{recipe:fresh(e).recipe})),null,1);
 // Bluefy may drop a download without an error, so it copies
 try{if(BFY) throw 0;
 const a=el("a");a.href=URL.createObjectURL(new Blob([s],{type:"application/json"}));a.download="xbloom-recipes.json";a.click();
@@ -1090,10 +1048,11 @@ if(!f) return;
 try{v=JSON.parse(await f.text());}catch(e){}
 ev.target.value="";
 if(!Array.isArray(v)){st.textContent="That file does not hold saved recipes.";return;}
-const l=savedRead();
+const l=XSAVED.read();
 v.forEach(x=>{try{
-const e=Object.assign({id:typeof x.id==="string"&&/^\w{1,40}$/.test(x.id)?x.id:newId()},vet(x),{src:["claude","artifact","rules"].includes(x.src)?x.src:null,t:Number.isFinite(x.t)?x.t:Date.now()}),
+const e=Object.assign({id:typeof x.id==="string"&&/^\w{1,40}$/.test(x.id)?x.id:newId()},vet(x),{src:["claude","artifact","rules"].includes(x.src)?x.src:null,t:Number.isFinite(x.t)?x.t:Date.now()},Number.isFinite(x.u)&&{u:x.u}),
 i=l.findIndex(y=>y.id===e.id);
+if(x.payload.model==="original") e.payload.model="original";
 if(i<0?l.length>=CAP:l[i].t>=e.t) return;
 if(i<0) l.push(e);else{l[i]=e;if(onCard===e.id) onCard=null;}
 n++;}catch(e){/* skipped */}});
@@ -1106,7 +1065,7 @@ if(ok){try{localStorage.setItem(AKEY,v);}catch(e){}i.value="";}
 akeyDraw(ok?0:"That does not look like an Anthropic key.");});
 on($("#akeyClear"),()=>{try{localStorage.removeItem(AKEY);}catch(e){}akeyDraw();});
 form.querySelectorAll("[type=radio]").forEach(i=>{i.id=i.name+"-"+i.value;});
-migrate(); restoreMachine(); drawSaved(); setCups2(); drawFine(); drawSlots(); akeyDraw();
+drawSaved(); drawFine(); drawSlots(); akeyDraw();
 $("#claude").hidden=NOKEY;if(NOKEY)try{localStorage.removeItem(AKEY);}catch(e){}
 addEventListener("hashchange",openLink); openLink();
 window.normalize=normalize; window.copyText=copyText; window.BASE=BASE;

@@ -58,10 +58,10 @@ label>input{margin-top:4px}
 .head{font-weight:600;margin-bottom:8px}
 .saved{border-bottom:1px solid var(--line);padding:8px 0}
 .saved>span:last-child{display:flex;gap:8px}
+a.saved{min-height:48px;text-decoration:none;overflow-wrap:anywhere}
 .checks{display:flex;gap:0 24px;flex-wrap:wrap}
 .checks label{display:flex;align-items:center;gap:8px;min-height:44px;margin:0}
 .checks input{width:20px;height:20px;min-height:0;margin:0;accent-color:var(--copper)}
-#modelNote{margin-top:-8px}
 #total{margin:0}
 .flag{font-weight:600}
 #status{white-space:pre-line}
@@ -73,12 +73,16 @@ footer p{margin:16px 0 0}
 
 <h1>xBloom, plainly</h1>
 <p>A short guide for a new machine. The xBloom grinds your beans, then pours hot water over them in a paper filter.</p>
-<a class="cta" href="recipe.html">Get a recipe for your coffee</a>
+<section id="yours" hidden>
+<h2>Your recipes</h2>
+<div id="yourList"></div>
+</section>
+<a class="cta" href="recipe.html">New recipe</a>
 
 <section id="start">
 <h2>Start here</h2>
 <ol>
-  <li>Weigh 15 g of beans, roasted in the last few weeks. The Studio has a scale built in. The Original does not.</li>
+  <li>Weigh 15 g of beans, roasted in the last few weeks. The machine has a scale built in.</li>
   <li>Get a recipe, and <a href="#sync">put it on your machine</a>.</li>
   <li>Brew and taste. If something is off, <a href="#fix">fix the cup</a>.</li>
 </ol>
@@ -87,18 +91,18 @@ footer p{margin:16px 0 0}
 <section id="sync">
 <h2>Put a recipe on your machine</h2>
 <div class="card" id="sync-send">
-<p><strong>Send to machine.</strong> Chrome on a Mac or an Android phone works as is. On an iPhone, install <a href="https://apps.apple.com/us/app/bluefy-web-ble-browser/id1492822055">Bluefy</a> (free) and open the recipe page in it. Make a recipe, tap Send to machine, then press the right knob to brew. Nobody has tried this on an Original.</p>
+<p><strong>Send to machine.</strong> Chrome on a Mac or an Android phone works as is. On an iPhone, install <a href="https://apps.apple.com/us/app/bluefy-web-ble-browser/id1492822055">Bluefy</a> (free) and open the recipe page in it. Make a recipe, tap Send to machine, then press the right knob to brew.</p>
 </div>
 <h3>Or type it into the xBloom app</h3>
 <ol>
-  <li>Tap Copy on your recipe.</li>
+  <li>On your recipe, open Why and more, then tap Copy text.</li>
   <li>In the app, make a new recipe. Set the grind, ratio and dose first.</li>
   <li>Add each pour with its own temperature, then save.</li>
   <li>Stand near the machine. Tap the recipe, then tap Start.</li>
 </ol>
 <details><summary>Brew without a phone</summary>
 <ul>
-  <li><strong>Auto Mode, Studio only.</strong> Slots A, B and C each hold a recipe that brews with one press. To change a slot in the app, go to Settings, Auto Mode, Auto Mode Recipe. Replace the slot, then tap Sync. Press the middle knob three times to switch between Auto Mode and Pro Mode.</li>
+  <li><strong>Auto Mode.</strong> Slots A, B and C each hold a recipe that brews with one press. To change a slot in the app, go to Settings, Auto Mode, Auto Mode Recipe. Replace the slot, then tap Sync. Press the middle knob three times to switch between Auto Mode and Pro Mode.</li>
   <li><strong>Recipe card.</strong> Tap an NFC card on top of the machine.</li>
   <li><strong>Knobs.</strong> They change the grind size and the ratio only.</li>
 </ul></details>
@@ -136,11 +140,10 @@ footer p{margin:16px 0 0}
 
 <section id="settings">
 <h2>Settings explained</h2>
-<details><summary>Model <span class="note">Studio or Original</span></summary><p>Pick the right model in the app first. The other ranges depend on it. The Studio tank holds 946 ml and the Original 700 ml.</p></details>
-<details><summary>Dose <span class="note">5-18 g</span></summary><p>The weight of coffee you grind. Stay at 15 g while you learn. The Original has been reported as locked at 15 g.</p></details>
-<details><summary>Grind size <span class="note">1-80, Original 1-30</span></summary><p>Your main control over taste. A finer grind slows the water and extracts more. A coarser grind drains faster and extracts less. xBloom's own Studio recipes sit mostly at 51-70.</p></details>
-<details><summary>Grinder RPM <span class="note">60-120, Studio only</span></summary><p>How fast the burrs turn. Low speed gives more body. High speed gives a cleaner cup. Start at 100.</p></details>
-<details><summary>Water temperature <span class="note">40-98 &deg;C</span></summary><p>Hotter water extracts more. Start at 91 &deg;C for a medium roast. Each pour can have its own temperature. The Studio also has RT (room temperature) and BP (boiling point). The Original stops at 95 &deg;C.</p></details>
+<details><summary>Dose <span class="note">5-18 g</span></summary><p>The weight of coffee you grind. Stay at 15 g while you learn.</p></details>
+<details><summary>Grind size <span class="note">1-80</span></summary><p>Your main control over taste. A finer grind slows the water and extracts more. A coarser grind drains faster and extracts less. xBloom's own recipes sit mostly at 51-70.</p></details>
+<details><summary>Grinder RPM <span class="note">60-120</span></summary><p>How fast the burrs turn. Low speed gives more body. High speed gives a cleaner cup. Start at 100.</p></details>
+<details><summary>Water temperature <span class="note">40-98 &deg;C</span></summary><p>Hotter water extracts more. Start at 91 &deg;C for a medium roast. Each pour can have its own temperature. The machine also has RT (room temperature) and BP (boiling point).</p></details>
 <details><summary>Ratio <span class="note">1:14 to 1:18</span></summary><p>Coffee to water. It sets strength. 1:16 is standard, so 15 g of coffee takes 240 ml. A lower second number makes a stronger cup.</p></details>
 <details><summary>Pours <span class="note">Up to 9</span></summary><p>The first pour is the bloom. It wets the coffee and lets gas escape, so later water soaks in evenly. Four pours suit most coffees.</p></details>
 <details><summary>Volume per pour <span class="note">30-120 ml</span></summary><p>xBloom publishes no limit. This is the range in real recipes. Bloom with 50 ml for a 15 g dose. The dripper holds about 160 ml, and the Studio brews up to about 500 ml in total.</p></details>
@@ -161,13 +164,6 @@ footer p{margin:16px 0 0}
   <option value="medium">Medium roast starting point</option>
   <option value="dark">Dark roast starting point</option>
 </select>
-
-<label for="model">Model</label>
-<select id="model">
-  <option value="studio">xBloom Studio</option>
-  <option value="original">xBloom Original</option>
-</select>
-<p class="note" id="modelNote" hidden>On the Original, the app has been reported to lock the dose at 15 g. You can still edit it here.</p>
 
 <label for="name">Recipe name</label>
 <input id="name" type="text" placeholder="Morning cup">
@@ -199,10 +195,10 @@ footer p{margin:16px 0 0}
 
 <div class="row">
   <div>
-    <label for="grind">Grind (<span id="grindMax">1-80</span>)</label>
+    <label for="grind">Grind (1-80)</label>
     <input id="grind" type="number" inputmode="decimal" step="1" min="1" max="80" value="55">
   </div>
-  <div id="rpmBox">
+  <div>
     <label for="rpm">Grinder RPM</label>
     <select id="rpm"></select>
   </div>
@@ -269,6 +265,7 @@ footer p{margin:16px 0 0}
 <p class="note">Not affiliated with xBloom.</p>
 </footer>
 
+<script src="saved.js"></script>
 <script>
 var $ = function(id){ return document.getElementById(id); };
 var KEY = 'xbloom-recipes';
@@ -290,16 +287,21 @@ var pours = [];
   $('flow').innerHTML = f;
 })();
 
-function isStudio(){ return $('model').value === 'studio'; }
-
-function applyModel(){
-  var max = isStudio() ? 80 : 30;
-  $('grind').max = max;
-  $('grindMax').textContent = '1-' + max;
-  if (+$('grind').value > max) $('grind').value = max;
-  $('rpmBox').hidden = !isStudio();
-  $('modelNote').hidden = isStudio();
+// The recipes saved on the recipe page, last used first.
+function drawYours(){
+  var list = XSAVED.read().slice(0, 5);
+  $('yours').hidden = !list.length;
+  $('yourList').textContent = '';
+  list.forEach(function(e){
+    var a = document.createElement('a'), name = document.createElement('span'), line = document.createElement('span');
+    a.className = 'saved'; a.href = 'recipe.html#s=' + e.id;
+    name.textContent = e.name; line.className = 'note'; line.textContent = XSAVED.line(e);
+    a.append(name, line); $('yourList').append(a);
+  });
 }
+// Also runs when the Back button brings the page back.
+addEventListener('pageshow', drawYours);
+drawYours();
 
 function num(el){ var v = parseFloat(el.value); return isNaN(v) ? 0 : v; }
 
@@ -368,14 +370,13 @@ var PRESETS = {
 function loadPreset(k){
   var p = PRESETS[k]; if (!p) return;
   $('dose').value = p.dose; $('ratio').value = p.ratio; $('roast').value = p.roast;
-  applyModel();
-  $('grind').value = Math.min(p.grind, +$('grind').max);
+  $('grind').value = p.grind;
   $('rpm').value = p.rpm; $('temp').value = p.temp;
   setPours(p.pours); fromRatio();
 }
 
 function recipe(){
-  return { name: $('name').value || 'Untitled', bean: $('bean').value, model: $('model').value,
+  return { name: $('name').value || 'Untitled', bean: $('bean').value, model: 'studio',
     roast: $('roast').value, dose: $('dose').value, ratio: $('ratio').value, water: $('water').value,
     grind: $('grind').value, rpm: $('rpm').value, temp: $('temp').value, flow: $('flow').value,
     pattern: $('pattern').value, cup: $('cup').value, pours: pours };
@@ -383,8 +384,8 @@ function recipe(){
 
 function asText(){
   var r = recipe();
-  var L = [r.name, r.bean ? 'Beans: ' + r.bean : '', 'Machine: ' + (r.model === 'studio' ? 'xBloom Studio' : 'xBloom Original'),
-    'Roast: ' + r.roast, 'Grind: ' + r.grind, r.model === 'studio' ? 'Grinder: ' + r.rpm + ' RPM' : '',
+  var L = [r.name, r.bean ? 'Beans: ' + r.bean : '', 'Machine: xBloom Studio',
+    'Roast: ' + r.roast, 'Grind: ' + r.grind, 'Grinder: ' + r.rpm + ' RPM',
     'Ratio: 1:' + r.ratio, 'Dose: ' + r.dose + ' g', 'Total water: ' + r.water + ' ml',
     'Temperature: ' + (r.temp === 'RT' || r.temp === 'BP' ? r.temp : r.temp + ' C'),
     'Flow rate: ' + r.flow + ' ml/s', 'Pattern: ' + r.pattern, 'Cup: ' + r.cup,
@@ -414,8 +415,7 @@ function renderSaved(){
 }
 
 function loadRecipe(r){
-  $('name').value = r.name; $('bean').value = r.bean || ''; $('model').value = r.model;
-  applyModel();
+  $('name').value = r.name; $('bean').value = r.bean || '';
   $('roast').value = r.roast; $('dose').value = r.dose; $('ratio').value = r.ratio; $('water').value = r.water;
   $('grind').value = r.grind; $('rpm').value = r.rpm; $('temp').value = r.temp; $('flow').value = r.flow;
   $('pattern').value = r.pattern; $('cup').value = r.cup;
@@ -423,7 +423,6 @@ function loadRecipe(r){
 }
 
 // Wiring.
-$('model').addEventListener('change', applyModel);
 $('dose').addEventListener('input', fromRatio);
 $('ratio').addEventListener('input', fromRatio);
 $('water').addEventListener('input', fromWater);
@@ -469,7 +468,6 @@ $('share').addEventListener('click', function(){
   else copyText();
 });
 
-applyModel();
 loadPreset('baseline');
 renderSaved();
 

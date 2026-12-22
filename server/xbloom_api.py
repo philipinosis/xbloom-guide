@@ -49,12 +49,12 @@ MACHINE LIMITS
 
 BASELINE
 15 g, ratio 1:16, 240 ml, 91 C, spiral.
-Grind on Studio: 56 at 120 RPM, 55 at the default 100 RPM. Grind on Original: 25.
+Grind: 56 at 120 RPM, 55 at the default 100 RPM.
 Pours: 50, 70, 65, 55 ml at 92, 91, 90, 90 C. Pause 30 s after the bloom, then 15 s, 15 s, 0 s.
 
 {start}
 
-ROAST (Studio grind steps; one Original step is about 2.7 of them)
+ROAST (grind steps on the Studio)
 - light: 2 finer, 3 C hotter. medium-light: 1 finer, 2 C hotter.
 - medium-dark: 2 coarser, 1 C cooler. dark: 3 coarser, 2 C cooler.
 - Pour heat against temp_c: medium starts 1 C above and ends 1 C below. Other roasts bloom 1 C below, rise to 1 C above at pour 2, and end 1 C below.
@@ -77,8 +77,7 @@ ICED (only when served iced)
 
 DOSE AND CUPS
 - 1 cup: 15 g.
-- 2 cups on Studio: 18 g.
-- 2 cups on Original: the dose stays at 15 g. Give one brew. Tell the user to brew it twice in "why".
+- 2 cups: 18 g.
 - Hot: total_ml = dose_g x ratio. Round to the nearest 5 ml. Never pass 500 ml.
 
 POURS
@@ -101,18 +100,17 @@ Use exactly these five rows:
 - Sour or sharp: grind 3-5 steps finer, or raise the temperature 2 C.
 - Bitter or harsh: grind 3-5 steps coarser, or drop the temperature 2-3 C.
 - Weak or flat: move the ratio to 1:15.
-- Muddy or heavy: grind coarser, cut agitation, raise the RPM toward 120 on Studio.
-- Thin body: on Studio drop the RPM toward 60. On Original grind 2 steps finer.
+- Muddy or heavy: grind coarser, cut agitation, raise the RPM toward 120.
+- Thin body: drop the RPM toward 60.
 
 OUTPUT
 Reply with this JSON shape and no other text:
-{"name":"","model":"studio|original","dose_g":15,"ratio":16,"total_ml":240,"grind":55,"rpm":100,"temp_c":91,"flow_ml_s":3.0,"pattern":"spiral|centered|circular","cup":"omni",
+{"name":"","model":"studio","dose_g":15,"ratio":16,"total_ml":240,"grind":55,"rpm":100,"temp_c":91,"flow_ml_s":3.0,"pattern":"spiral|centered|circular","cup":"omni",
  "pours":[{"label":"Bloom","ml":50,"temp_c":92,"pause_s":30,"agitate_before":false,"agitate_after":true}],
  "tasting_notes":"","why":"",
  "adjust":[{"taste":"Sour or sharp","do":"..."}]}
 
 - name: a short label, 40 characters or less. Example: "Ethiopia Guji natural, light".
-- rpm: null on Original.
 - ice_g: grams of ice, a whole number, beside total_ml. Iced only. Leave it out of a hot recipe.
 - pours[].label: "Bloom", then "Pour 2", "Pour 3", and so on."""
 

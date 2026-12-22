@@ -87,8 +87,8 @@ Recipe-builder cautions for the developer:
   `BP`. Model it as an enum with a numeric middle, not as an integer input [2].
 - Flow rate has a very narrow real range (3.0-3.5 ml/s). A slider from 1 to 10 would be
   wrong [2].
-- Grind scale differs by model: 1-30 on the Original, 1-80 on the Studio. The form must
-  branch on model [28][1].
+- Grind scale differs by model: 1-30 on the Original, 1-80 on the Studio [28][1]. Since
+  2026-12-22 the pages offer the Studio only.
 - Dose may be locked at 15 g on the Original [7].
 - Order matters: xBloom's own instructions are set global specs first (grind, ratio,
   dose), then add pours one at a time until the water is fully distributed, then save [4].
@@ -116,7 +116,7 @@ Five routes. The first four are documented [2]:
    [2][5].
 5. **Bluetooth from this site.** See the Bluetooth protocol section.
 
-- **Cloud push from this site.** The page can also put a recipe in your app library through
+- **Cloud push from this site.** `cloud.js` can put a recipe in your app library through
   xBloom's own API. See the Cloud API (community sources) section.
 
 **Sharing.** Yes, recipes are shareable between users. The app has "How do I share
@@ -238,6 +238,7 @@ the Studio and 10-30 on the Original. The caps are our choice (C).
 
 **Original.** Original grind = 26 + (Studio grind - 59.5) / 2.7, rounded. The formula ties the two
 machines' xPod medians together [33]. The 2.7 is our inference (C). The dose and RPM offsets do not apply.
+`engine.js` keeps this formula, but the page no longer offers the Original.
 
 **Pours.**
 
@@ -255,7 +256,7 @@ the dose.
 **Strength.** 1:17 lighter, 1:16 standard, 1:15 stronger. Iced uses 1:16, 1:15 and 1:14, ice included.
 
 **Taste memory.** When you press "Just right" after a taste correction, the page stores how far you
-moved grind and heat. The next recipe for that machine starts from the median of your last five
+moved grind and heat. The next recipe starts from the median of your last five
 corrections, or half of the only one.
 
 ---
@@ -448,7 +449,7 @@ The page sends the request straight from the browser.
 | Reply | clamped by the page's `normalize()` |
 
 The key goes to api.anthropic.com and nowhere else. The page never writes it into a URL or a
-Recent entry. Clear removes it. If the API rejects the key (401 or 403), the page shows
+saved recipe. Clear removes it. If the API rejects the key (401 or 403), the page shows
 "Anthropic rejected this key." and moves on to the next path.
 
 The taste panel uses this path too. It sends Claude the previous recipe and your feedback. If
@@ -476,8 +477,8 @@ The server (`server/xbloom_api.py`) picks its upstream once, at startup:
 
 ### Honesty
 
-Every card names the backend that wrote it. A rules recipe never claims to come from a model.
-Recent entries saved before v7, or written by the recipe server, carry no backend line.
+Every card names the backend that wrote it, under "Why and more". A rules recipe never claims to come from a model.
+Recipes saved before v7, or written by the recipe server, carry no backend line.
 
 ### UNVERIFIED
 

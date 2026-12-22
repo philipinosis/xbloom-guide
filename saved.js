@@ -1,0 +1,31 @@
+// Saved recipes, read by recipe.html and index.html. recipe.html alone edits them.
+(function () {
+  "use strict";
+  const KEY = "xbloom.saved.v1";
+
+  // Runs once: the old Recent list seeds Saved and stays in storage
+  function migrate() {
+    if (localStorage.getItem(KEY) !== null) return;
+    const v = JSON.parse(localStorage.getItem("xbloom.recent"));
+    localStorage.setItem(KEY, JSON.stringify((Array.isArray(v) ? v : [])
+      .filter(e => e && typeof e.recipe === "object" && e.recipe && typeof e.payload === "object" && e.payload)
+      .map((e, i) => ({ id: Math.random().toString(36).slice(2, 10), name: String(e.recipe.name || "Recipe").slice(0, 60),
+        payload: e.payload, recipe: e.recipe, src: e.src || (e.local ? "rules" : null), t: Date.now() - i }))));
+  }
+
+  /** Every saved recipe, last used first. u is the last use, t the last edit. @returns {object[]} */
+  function read() {
+    try { migrate(); } catch (e) { /* storage blocked or full */ }
+    try {
+      const v = JSON.parse(localStorage.getItem(KEY)), at = e => e.u || e.t || 0;
+      return Array.isArray(v) ? v.filter(e => e && e.recipe && e.payload).sort((a, b) => at(b) - at(a)) : [];
+    } catch (e) { return []; }
+  }
+
+  /** The text beside a saved name, such as "18 g · 1:16". @param {object} e @returns {string} */
+  const line = e => e.recipe.dose_g + " g · 1:" + e.recipe.ratio;
+
+  const XSAVED = { KEY, read, line };
+  if (typeof window !== "undefined") window.XSAVED = XSAVED;
+  if (typeof module !== "undefined") module.exports = XSAVED;
+})();
