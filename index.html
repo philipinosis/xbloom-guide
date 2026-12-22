@@ -53,8 +53,9 @@ label>input{margin-top:4px}
 .head,.saved{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
 .head{font-weight:600;margin-bottom:8px}
 .saved{border-bottom:1px solid var(--line);padding:8px 0}
-.saved>span:last-child{display:flex;gap:8px}
-.under{display:block}
+div.saved>span:last-child{display:flex;gap:8px}
+a.saved,a.saved span{display:block}
+a.saved .note{font-size:.86rem}
 a.saved{min-height:48px;text-decoration:none;overflow-wrap:anywhere}
 .checks{display:flex;gap:0 24px;flex-wrap:wrap}
 .checks label{display:flex;align-items:center;gap:8px;min-height:44px;margin:0}
@@ -81,8 +82,8 @@ footer li a{display:inline-block;padding:10px 0}
 <section id="start">
 <h2>Start here</h2>
 <ol>
-  <li>Weigh the dose your recipe shows. The machine has a scale built in.</li>
   <li>Get a recipe, and <a href="#sync">put it on your machine</a>.</li>
+  <li>Weigh the dose your recipe shows. The machine has a scale built in.</li>
   <li>Brew and taste. If something is off, <a href="#fix">fix the cup</a>.</li>
 </ol>
 </section>
@@ -295,11 +296,12 @@ function drawYours(){
     var a = document.createElement('a'), name = document.createElement('span'), line = document.createElement('span');
     a.className = 'saved'; a.href = 'recipe.html#s=' + e.id;
     name.textContent = e.name; line.className = 'note'; line.textContent = XSAVED.line(e);
+    a.append(name, line);
     if (XSAVED.orig(e)) {
       var o = document.createElement('span');
-      o.className = 'note under'; o.textContent = XSAVED.ORIG; name.append(o);
+      o.className = 'note'; o.textContent = XSAVED.ORIG; a.append(o);
     }
-    a.append(name, line); $('yourList').append(a);
+    $('yourList').append(a);
   });
   $('intro').hidden = list.length > 0;
   document.querySelector('.cta').classList.toggle('ghost', list.length > 0);

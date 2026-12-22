@@ -27,7 +27,7 @@
 
   /** Was this entry made for the Original machine? @param {object} e @returns {boolean} */
   const orig = e => e.payload.model === "original";
-  const ORIG = "Made for the Original. Make it again for your Studio.";
+  const ORIG = "Made for the Original.";
 
   const XSAVED = { KEY, read, line, orig, ORIG };
   if (typeof window !== "undefined") window.XSAVED = XSAVED;

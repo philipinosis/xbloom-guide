@@ -194,7 +194,7 @@
       var deadline = Date.now() + timeoutMs;
       while (!states[s.expectState]) {
         if (Date.now() > deadline)
-          throw new Error("The machine stopped answering. Check it is awake and in range, then retry." + (s.after || ""));
+          throw new Error("The machine stopped answering. Check it is awake and in range." + (s.after || ""));
         await wait(25);
       }
     }
@@ -271,10 +271,10 @@
       var lost = ["check", "picker", "connect"].indexOf(label) < 0 && (name === "NetworkError" || /disconnect/i.test(raw));
       var err = new Error(
         closed ? (real ? "You closed the picker." : "No machine was picked.") + " Nothing was sent."
-          : label === "service" && name === "NotFoundError" ? "That device is not an xBloom, so pick another and retry."
-            : lost ? "The machine disconnected. Check it is awake and in range, then retry." + after
+          : label === "service" && name === "NotFoundError" ? "That device is not an xBloom. Pick another."
+            : lost ? "The machine disconnected. Check it is awake and in range." + after
               : e && e.message ? raw
-                : "Bluetooth failed. Check the machine is awake and in range, then retry." + after);
+                : "Bluetooth failed. Check the machine is awake and in range." + after);
       err.name = name;
       err.detail = { step: step, label: label, name: name, message: raw, closed: closed, frames: sent };
       throw err;
