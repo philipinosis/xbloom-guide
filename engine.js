@@ -102,28 +102,51 @@
   }
 
   // A roast in the coffee text. "Light to medium body" and "medium dark chocolate" are tasting words.
-  const ROAST_IN = /\b(?:(?:roast(?:ed)?(?:\s+level)?\s*:?\s*)?(?:med(?:ium)?[-–\s/]+(?:to[-–\s]+)?(?:light|dark)|(?:light|dark)[-–\s/]+(?:to[-–\s]+)?med(?:ium)?)\b(?![-–\s]+(?:body|bodied|acidity|chocolate|cocoa)\b)(?:[- ]?roast(?:ed)?)?|(?:light|medium|dark)[- ]?roast(?:ed)?|roast(?:ed)?(?:\s+level)?\s*:?\s*(?:light|medium|dark))\b/i;
+  const ROAST_IN = (() => {
+    const to = "[-–\\s/]+(?:to[-–\\s]+)?", level = "roast(?:ed)?(?:\\s+level)?\\s*:?\\s*";
+    const taste = "(?![-–\\s]+(?:body|bodied|acidity|chocolate|cocoa|sweetness|fruits?|cherr(?:y|ies)|finish|mouthfeel)\\b)";
+    return new RegExp("\\b(?:(?:" + level + ")?(?:med(?:ium)?" + to + "(?:light|dark)|(?:light|dark)" + to + "med(?:ium)?)\\b" + taste + "(?:[- ]?roast(?:ed)?)?"
+      + "|(?:light(?:ly)?|medium|dark|french|italian|nordic|blonde?)[- ]?roast(?:ed)?|full[- ]city(?:[- ]roast(?:ed)?)?"
+      + "|" + level + "(?:light|medium|dark)\\b" + taste + "(?!" + to + "(?:med(?:ium)?|light|dark)\\b))\\b", "i");
+  })();
 
   function readRoast(low) {
     const words = (ROAST_IN.exec(low) || [""])[0];
-    const side = (/light|dark/.exec(words) || [""])[0];
-    return /med/.test(words) ? "medium" + (side && "-" + side) : side;
+    const side = /light|nordic|blond/.test(words) ? "light" : /dark|french|italian|full/.test(words) ? "dark" : "";
+    return /med|full/.test(words) ? "medium" + (side && "-" + side) : side;
   }
 
+  // "1,900 masl", "1 900 m", "1.700-1.900 msnm", "6,200 ft", "altitude 1800".
+  const METRES = "[1-9][,. ]\\d{3}|\\d{3,4}";
   const ALTITUDE_IN = (() => {
-    const unit = "(masl|m|met(?:er|re)s?|ft|feet)\\b";
-    const num = "(\\d{1,2},\\d{3}|\\d{3,4})";
-    return new RegExp("(?:^|[^\\d.,])" + num + "(?:\\s*(?:" + unit + ")?\\s*(?:[-–—~/]|to)\\s*" + num + ")?\\s*" + unit, "gi");
+    const unit = "(?:m(?:ts|et(?:er|re)s?|\\.?s\\.?n\\.?m)?|ft|feet)(?:\\.?\\s*a\\.?s\\.?l|\\s+above\\s+sea\\s+level)?\\b\\.?";
+    const num = "(?:" + METRES + ")\\+?", word = "\\b(?:altitude|elevation)\\W{0,3}(?:of\\s+)?";
+    const range = num + "(?:\\s*(?:" + unit + ")?\\s*(?:[-–—~/]|to)\\s*" + num + ")?";
+    return new RegExp("(?:^|[^\\d.,])(?:(?:" + word + ")?" + range + "\\s*" + unit + "|" + word + range + "(?!\\d))", "gi");
   })();
 
   function readAltitude(low) {
-    const n = s => Number(s.replace(",", ""));
-    for (const m of low.matchAll(ALTITUDE_IN)) {
-      const mean = m[3] ? (n(m[1]) + n(m[3])) / 2 : n(m[1]);
-      const metres = Math.round(/^f/.test(m[4]) ? mean * 0.3048 : mean);
+    for (const [m] of low.matchAll(ALTITUDE_IN)) {
+      const all = m.match(new RegExp(METRES, "g")).map(x => Number(x.replace(/\D/, "")));
+      const mean = all.reduce((a, b) => a + b) / all.length;
+      const metres = Math.round(/\d\+?\s*f/.test(m) ? mean * 0.3048 : mean);
       if (metres >= 300 && metres <= 3000) return metres;
     }
     return null;
+  }
+
+  // The process in the coffee text. "Notes of honey" and "natural sweetness" are tasting words.
+  function readProcess(low) {
+    if (/\b(anaerobic|carbonic|co[- ]?ferment(ed|ation)?|infused(?![- ]notes?\b)|thermal[- ]shock(ed)?)\b/.test(low)) return "experimental";
+    const text = low.replace(/\b(semi|non)[- ](washed|dry|wet)\b|\bnatural (?=sweet|sugar)/g, " ")
+      .replace(/\bpulped[- ]natural\b/g, "honey process")
+      .replace(/\bdry[- ]process/g, "natural process").replace(/\bwet[- ]process(ed)?\b/g, "washed")
+      .replace(/\b(black|red|yellow)[- ]honey\b/g, "$1_honey")
+      .replace(/\b(notes?|hints?|tastes?|flavou?rs?)\b[^.;|]*/g, x => x.replace(/\bhoney\b(?![- ]process)/g, " "))
+      .replace(/\bhoney (and|&) (?!washed|natural|dry|wet)|\b(?!washed|natural|process)[^\s,]+ (and|&) honey\b(?![- ]process)/g, " ");
+    // A stated process beats a bare word.
+    return (/(natural|honey)[- ]process(ed)?\b/.exec(text) || [])[1]
+      || ["washed", "natural", "honey"].find(x => new RegExp("(\\b|_)" + x + "\\b").test(text));
   }
 
   /**
@@ -136,14 +159,10 @@
     const low = lower(text), out = {};
     const roast = readRoast(low);
     if (roast) out.roast = roast;
-    const process = /\b(anaerobic|carbonic|co[- ]?ferment(ed|ation)?|infused|thermal[- ]shock(ed)?)\b/.test(low)
-      ? "experimental"
-      // A stated process beats a bare word, which may be a tasting note.
-      : (/\b(natural|honey)[- ]process(ed)?\b/.exec(low) || [])[1]
-        || ["washed", "natural", "honey"].find(x => new RegExp("\\b" + x + "\\b").test(low));
+    const process = readProcess(low);
     if (process) out.process = process;
     if (/\b(wet[- ]hulled|giling basah)\b/.test(low)) out.wet_hulled = true;
-    if (/\bdecaf(f?einated)?\b/.test(low)) out.decaf = true;
+    if (/\bde-?caf(f?einated)?\b/.test(low)) out.decaf = true;
     const altitude = readAltitude(low);
     if (altitude !== null) out.altitude_m = altitude;
     const at = ORIGINS.findIndex(x => x[0].test(low));
@@ -223,25 +242,30 @@
    * A pour that would pass 160 ml becomes two.
    */
   function rescale(pours, total) {
-    const old = pours.reduce((a, x) => a + x.ml, 0);
-    const out = pours.map(x => ({ ...x, ml: clamp(round5(x.ml * total / old), 5, total) }));
-    const last = out[out.length - 1];
-    const extreme = fn => out.find(x => x.ml === fn(...out.map(y => y.ml)));
-    last.ml += total - out.reduce((a, x) => a + x.ml, 0);
-    while (last.ml < 5) {
-      extreme(Math.max).ml -= 5;
-      last.ml += 5;
-    }
+    const old = pours.reduce((a, x) => a + x.ml, 0), later = pours.slice(1).map(x => x.ml);
+    const spread = a => Math.max(...a) - Math.min(...a);
+    // Even pours share alike, or they drift apart. The last one may have been short.
+    const even = later.length > 2 && (spread(later) <= 5 || !spread(later.slice(0, -1)));
+    const out = pours.map((x, i) => ({ ...x,
+      ml: Math.max(5, round5((even && i ? (old - pours[0].ml) / later.length : x.ml) * total / old)) }));
+    // Add from pour 2 on, or take from the last pour back. The odd ml go on the last pour or the
+    // bloom. So no pour outgrows the one before it.
+    const n = out.length, odd = total % 5;
+    let d = total - odd - out.reduce((a, x) => a + x.ml, 0);
+    for (let i = 1; d > 0; i++, d -= 5) out[i % n].ml += 5;
+    for (let i = n - 1; d < 0 && out.some(x => x.ml > 5); i = (i || n) - 1)
+      if (out[i].ml > 5) { out[i].ml -= 5; d += 5; }
+    out[out[n - 1].ml + odd <= out[n - 2]?.ml ? n - 1 : 0].ml += odd;
     for (let i; (i = out.findIndex(x => x.ml > 160)) >= 0;) {
-      const x = out[i], half = round5(x.ml / 2);
+      const x = out[i], half = Math.ceil(x.ml / 10) * 5;
       if (out.length > 8) { // the machine takes nine pours
-        extreme(Math.min).ml += x.ml - 160;
+        out.reduce((a, y) => y.ml < a.ml ? y : a).ml += x.ml - 160;
         x.ml = 160;
         continue;
       }
       out.splice(i, 1, { ...x, ml: half, pause_s: Math.max(15, x.pause_s) },
         { ...x, label: "Pour 0", ml: x.ml - half, shake_before: false, shake_after: false });
-      out.forEach((y, n) => { if (/^Pour \d+$/.test(y.label)) y.label = "Pour " + (n + 1); });
+      out.forEach((y, k) => { if (/^Pour \d+$/.test(y.label)) y.label = "Pour " + (k + 1); });
     }
     return out;
   }

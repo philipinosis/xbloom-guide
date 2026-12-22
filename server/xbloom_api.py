@@ -257,7 +257,7 @@ def validate(body):
     # One space, no newlines, inside the <coffee> tag. Same steps as cleanCoffee in recipe.html.
     coffee = " ".join(CTRL.sub("", coffee).split())[:200]
     cups = body.get("cups")
-    if isinstance(cups, str) and cups.strip().isdigit():
+    if isinstance(cups, str) and cups.strip().isdecimal():
         cups = int(cups.strip())
     if isinstance(cups, bool) or cups not in (1, 2):
         return None, "cups must be 1 or 2"
