@@ -188,16 +188,7 @@
     hooks = hooks || {};
     var timeoutMs = opts && opts.timeoutMs !== undefined ? opts.timeoutMs : 15000;
     var acks = {}, states = {}, server = null, off = null;
-
-    // One well-formed frame per step. Two frames concatenated into one value would hide a
-    // commit behind a benign first one, so the declared length must be the whole array.
-    sequence.forEach(function (s) {
-      var f = s && s.frame;
-      if (!f || f.length < 12 || f[0] !== 0x58 ||
-        (f[5] | (f[6] << 8) | (f[7] << 16) | (f[8] << 24)) !== f.length ||
-        banned(s.cmd) || banned(f[3] | (f[4] << 8)))
-        throw new Error("This library cannot send that command.");
-    });
+    var step = null, label = "check", sent = [];
 
     async function untilState(s, n) {
       var deadline = Date.now() + timeoutMs;
@@ -210,24 +201,41 @@
     }
 
     try {
+      // One well-formed frame per step. Two frames concatenated into one value would hide a
+      // commit behind a benign first one, so the declared length must be the whole array.
+      sequence.forEach(function (s) {
+        var f = s && s.frame;
+        if (!f || f.length < 12 || f[0] !== 0x58 ||
+          (f[5] | (f[6] << 8) | (f[7] << 16) | (f[8] << 24)) !== f.length ||
+          banned(s.cmd) || banned(f[3] | (f[4] << 8)))
+          throw new Error("This library cannot send that command.");
+      });
+
+      label = "picker";
       if (!navigator.bluetooth)
-        throw new Error("This browser cannot talk to the machine over Bluetooth. "
-          + "Use Chrome on a Mac or Android phone.");
+        throw new Error("This browser cannot reach the machine over Bluetooth, "
+          + "so use Chrome or Edge, or Bluefy on an iPhone.");
       if (hooks.onStatus) hooks.onStatus("Choose your xBloom in the picker");
-      var device;
-      try {
-        device = await navigator.bluetooth.requestDevice({ filters: [{ services: [XBLE.SERVICE] }] });
-      } catch (e) {
-        throw e && e.name === "NotFoundError" ? new Error("You closed the picker. Nothing was sent.") : e;
-      }
+      // wide: for a machine that does not advertise the service, so the filtered list is empty.
+      var device = await navigator.bluetooth.requestDevice(opts && opts.wide
+        ? { acceptAllDevices: true, optionalServices: [XBLE.SERVICE] }
+        : { filters: [{ services: [XBLE.SERVICE] }] });
+      label = "connect";
       server = device.gatt;
       if (!server) throw new Error("This device has no Bluetooth service.");
-      var svc = await (await server.connect()).getPrimaryService(XBLE.SERVICE);
+      var gatt = await server.connect();
+      label = "service";
+      var svc = await gatt.getPrimaryService(XBLE.SERVICE);
       var write = await svc.getCharacteristic(XBLE.WRITE);
       var notify = await svc.getCharacteristic(XBLE.NOTIFY);
-      // Write-with-response is rejected with CBATTError 14, so there is no fallback.
-      if (!write.writeValueWithoutResponse)
+      // Write-with-response is rejected with CBATTError 14, so plain writeValue
+      // runs only where the characteristic leaves it no other type to pick.
+      var can = write.properties || {};
+      var put = write.writeValueWithoutResponse ? "writeValueWithoutResponse"
+        : write.writeValue && can.writeWithoutResponse === true && can.write === false ? "writeValue" : "";
+      if (!put)
         throw new Error("This browser cannot write to the machine.");
+      label = "notify";
       var onValue = function (e) {
         XBLE.parse(e.target.value).forEach(function (n) {
           acks[n.cmd & 0xff] = true;
@@ -239,20 +247,39 @@
       await notify.startNotifications();
       for (var i = 0; i < sequence.length; i++) {
         var s = sequence[i];
+        step = i + 1;
+        label = s.label;
         if (hooks.onStep) hooks.onStep(i + 1, sequence.length, s.label);
         if (hooks.onFrame) hooks.onFrame(XBLE.hex(s.frame));
         delete acks[s.cmd & 0xff];
         if (s.expectState !== undefined) delete states[s.expectState];
-        await write.writeValueWithoutResponse(s.frame);
+        // Bluefy may never settle a write, and it sends a view's whole buffer: cap the wait,
+        // never resend, and pass a copy that owns its buffer.
+        await Promise.race([write[put](Uint8Array.from(s.frame)), wait(1500)]);
+        sent.push(XBLE.hex(s.frame));
         // Pace the writes, do not round-trip acks (jan client.py, mn load-sequence.md).
         // Whether every command echoes is unverified, so acks are advisory.
         await wait(s.waitMs);
         if (hooks.onAck) hooks.onAck(i + 1, !!acks[s.cmd & 0xff]);
         if (s.expectState !== undefined) await untilState(s, i + 1);
       }
+    } catch (e) {
+      // Bluefy rejects with bare numbers, so nothing here may assume an Error.
+      var name = e && e.name || typeof e, real = e instanceof Error;
+      var raw = e && e.message || (Object(e) === e || e === undefined ? "no reason given" : String(e));
+      var closed = label === "picker" && (name === "NotFoundError" || !real);
+      var err = new Error(
+        closed ? (real ? "You closed the picker." : "No machine was picked (" + raw + ").") + " Nothing was sent."
+          : label === "service" && name === "NotFoundError" ? "That device is not an xBloom, so pick another and retry."
+            : e && e.message ? raw
+              : "Bluetooth failed at " + (step ? "step " + step + " (" + label + ")" : label) + " (" + raw
+                + "). Check the machine is awake and in range, then retry." + (step && sequence[step - 1].after || ""));
+      err.name = name;
+      err.detail = { step: step, label: label, name: name, message: raw, closed: closed, frames: sent };
+      throw err;
     } finally {
       if (off) off();
-      if (server) server.disconnect();
+      try { if (server) server.disconnect(); } catch (e) { /* the result above stands */ }
     }
   };
 

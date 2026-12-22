@@ -1,5 +1,5 @@
 # xBloom guide
-Updated 2026-12-21
+Updated 2026-12-22
 
 **Status:** ACTIVE. The Recipe Advisor v8 factor engine was built 2026-12-21. Its commits are local on `main` and not pushed. The lead pushes them. GitHub Pages hosts the site from `main`, so the live page is still v7. The server on Jeeves also runs the v7 code until someone deploys `server/xbloom_api.py`, `recipe.html`, `engine.js`, `ble.js` and `cloud.js`.
 **What it is:** A beginner site for the xBloom coffee maker plus the Recipe Advisor (`recipe.html`), with an optional recipe server.
@@ -23,8 +23,8 @@ the numbers you enter in the xBloom app.
   Details in [`FACTS.md`](FACTS.md#recipe-backends).
   The page needs `engine.js` beside it. Without it no recipe is built.
   The Artifact copy on claude.ai is one file, so paste `engine.js` into it before you publish.
-  In Chrome on a Mac or an Android phone the page can send the recipe straight to a Studio
-  over Bluetooth (`ble.js`).
+  The page can send the recipe straight to a Studio over Bluetooth (`ble.js`). Use Chrome on a
+  Mac or an Android phone, or the free Bluefy browser on an iPhone.
   `server/` and `cloud.js` remain in the repo, but the page no longer uses them.
 - `engine.js` — the rules engine. A pure function from the form's inputs to a recipe. `recipe.html`
   uses it, and node can test it.

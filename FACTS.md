@@ -1,6 +1,6 @@
 # xBloom fact sheet
 
-Updated 2026-12-21. First compiled 2026-09-01. Every number below carries the URL it came from. Numbering in
+Updated 2026-12-22. First compiled 2026-09-01. Every number below carries the URL it came from. Numbering in
 brackets points to the Sources list at the end. Anything I could not confirm from a
 fetched page is marked UNVERIFIED.
 
@@ -392,6 +392,17 @@ Help Center API (item 32) because the HTML pages return 403.
 41. https://honestcoffeeguide.com/xbloom-studio-grind-settings/ (repeats the 180-1050 µm range)
 42. https://honestcoffeeguide.com/brew-recipes/tetsu-kasuya-4-6-method/ (pour count and strength, second-hand)
 43. https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4834475/fullTextXML (Uman et al. 2016, particle size of four coffees)
+44. https://apps.apple.com/us/app/bluefy-web-ble-browser/id1492822055 (Bluefy: price, version, iOS floor)
+45. https://github.com/WebKit/standards-positions/issues/570 (WebKit opposes Web Bluetooth)
+46. https://stackoverflow.com/questions/77009493 (the `bluefy://open?url=` form)
+47. https://help.vcc.healthdirect.org.au/en_US/remote-physiological-monitoring/real-time-monitoring (the same form in public use)
+48. https://github.com/lorbachmaximilian-bit/MLTRI-APP/pull/18 (Bluefy writes that never settle)
+49. https://github.com/boardhang/boardhang-app/pull/192 (writes from an iPhone in Bluefy, and errors that are bare numbers)
+50. https://github.com/SmartParksOrg/ble-settings-app (says Bluefy lacks `writeValueWithoutResponse`)
+51. https://github.com/daphtdazz/WebBLE/blob/master/WBCore/WBDevice.swift (how another iOS browser picks a write type)
+52. https://github.com/PhotomancerArt/lightplayer/blob/main/docs/defects/2026-10-02-bluefy-writes-a-views-whole-buffer.ai.md (Bluefy sends a view's whole buffer)
+53. https://github.com/khromov/supvan-katasymbol-printer-web-ui (a printer with the same service id, used from Bluefy)
+54. https://github.com/HandHeldLegend/hhl-gamepad-config (link encoding is undocumented)
 
 Blocked, for the record. `manuals.plus/xbloom/fw-01a-coffee-machine-manual` and
 `device.report/manuals/xBloom-coffee-machine-user-manual` both return 403 to fetchers.
@@ -483,7 +494,7 @@ Recent entries saved before v7, or written by the recipe server, carry no backen
 Not from xBloom. Six community repos, three of them with independent encoders, are listed at
 the end of this section. Where they differ, the split is recorded below. The protocol was
 captured and tested on Studio firmware V12.0D.500. `ble.js` in this repo implements it for
-Chrome. It can load a recipe and write the Auto Mode slots. It cannot commit, start or cancel a
+Chrome and Bluefy. It can load a recipe and write the Auto Mode slots. It cannot commit, start or cancel a
 brew, and it cannot start or stop the grinder: those opcodes throw.
 
 ### GATT
@@ -698,6 +709,34 @@ Every file is mirrored under `research/fetched/ble/` at the commit listed.
   minimum gap between type 2 writes.
 - fhenwood/PyBloom @ a4438abe2b2f428a397ff6150dd43d0a420a3555. Cross-check only.
 
+### iPhone: Bluefy
+
+Updated 2026-12-22. Safari has no Web Bluetooth, and WebKit opposes it [45]. Bluefy is a free iPhone browser
+that has it: https://apps.apple.com/us/app/bluefy-web-ble-browser/id1492822055 [44]. The recipe
+page links to it with `bluefy://open?url=` plus the host and path, without `https://` [46][47].
+
+`ble.js` makes three allowances for Bluefy:
+
+1. **Write time limit.** A write may never settle [48]. `ble.js` waits at most 1500 ms, then goes on.
+   It never sends a frame twice.
+2. **Errors.** Bluefy can reject with a bare number such as `2` [49]. `ble.js` turns any thrown value
+   into an `Error` with readable text.
+3. **Write call.** One project says Bluefy has no `writeValueWithoutResponse` [50]; another
+   uses it from an iPhone [49]. If it is missing, `ble.js` calls `writeValue` only when the
+   characteristic allows write without response and nothing else. Another iOS browser picks the
+   write type from those same properties [51].
+
+Bluefy sends the whole buffer behind a typed array [52], so `ble.js` passes a copy of each frame.
+
+UNVERIFIED:
+
+- That Bluefy can drive an xBloom. No report says so. The nearest is a label printer with the
+  same service id [53].
+- That the machine advertises the `e0ff` service, which the filtered list needs. "Show all
+  devices" covers the case where it does not.
+- Which write type Bluefy's `writeValue` uses.
+- Whether the address in the `bluefy://` link needs percent-encoding [54].
+- Whether saved recipes survive a Bluefy relaunch.
 
 ## Cloud API (community sources)
 
