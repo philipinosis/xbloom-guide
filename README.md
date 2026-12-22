@@ -22,6 +22,8 @@ the numbers you enter in the xBloom app.
   with the key you paste under "Connect Claude", the recipe server set in "Server URL",
   and last the rules engine in the browser. Each card says which one wrote it.
   Details in [`FACTS.md`](FACTS.md#recipe-backends).
+  The page needs `engine.js` beside it. Without it no recipe is built.
+  The Artifact copy on claude.ai is one file, so paste `engine.js` into it before you publish.
   In Chrome on a Mac or an Android phone the page can send the recipe straight to a Studio
   over Bluetooth (`ble.js`).
   Send to my app pushes the recipe into the xBloom app library through the cloud API

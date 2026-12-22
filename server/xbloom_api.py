@@ -238,7 +238,7 @@ def _real_date(v):
     try:
         if isinstance(v, str) and re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", v):
             date.fromisoformat(v)  # on its own it also takes 20261221 and week dates
-            return v
+            return v if v >= "2000" else ""  # as dayNumber in engine.js
     except ValueError:
         pass
     return ""
