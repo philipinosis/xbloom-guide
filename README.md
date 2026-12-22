@@ -1,13 +1,13 @@
 # xBloom guide
 Updated 2026-12-22
 
-**Status:** ACTIVE. The Recipe Advisor v8 factor engine was built 2026-12-21. Its commits are local on `main` and not pushed. The lead pushes them. GitHub Pages hosts the site from `main`, so the live page is still v7. The server on Jeeves also runs the v7 code until someone deploys `server/xbloom_api.py`, `recipe.html`, `engine.js`, `saved.js`, `ble.js` and `cloud.js`.
+**Status:** ACTIVE. GitHub Pages hosts the site from `main`. The 2026-12-22 cleanup made the site Studio only, put Send to machine on every device (Bluefy on iPhone), and added saved recipes on both pages. The page needs `engine.js`, `ble.js` and `saved.js` beside it. `server/` and `cloud.js` are unused by the pages; the Jeeves server still runs older code that no page can reach.
 **What it is:** A beginner site for the xBloom coffee maker plus the Recipe Advisor (`recipe.html`), with an optional recipe server.
 **Start here:** `recipe.html`, `engine.js`, `index.html`, `FACTS.md`, `server/README.md`.
 **Layout:** `engine.js` holds the rules engine. `server/` holds the recipe backend deployed to Jeeves J3. `qa-evidence/` is gitignored. It holds the tests, about 420 QA screenshots and `AUDIT_LOG.md`. Run the engine test with `node qa-evidence/engine_test.js`.
 **Depends on / cited by:** Git repo, remote `philipinosis/xbloom-guide` (public). Cited by DEPENDENCY_MAP J3 and memory `project_xbloom_guide.md`.
 **Superseded or archived:** none.
-**Open items for Philip:** Test the API key, test Bluetooth send, capture with Proxyman (memory `project_xbloom_guide.md`). Keep or trash the `qa-evidence/` PNGs?
+**Open items for Philip:** Send one recipe from Bluefy on the iPhone and one from Chrome on the Mac. Test the API key under Settings. Keep or trash the `qa-evidence/` PNGs?
 
 ---
 
