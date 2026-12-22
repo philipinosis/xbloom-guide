@@ -789,12 +789,12 @@ XBLE.send(q,{onStatus:t=>st.textContent=BFY?"Pick your xBloom in the list":t,onS
 if(e.name==="SecurityError"&&/permissions policy/i.test(e.message)){fin("");return sheet("full",btn);}
 shut=f.closed?shut+1:0;
 fin(shut>1&&!wide?"Still no machine picked. Try Show all devices.":e.message);armed(null);btn.hidden=true;
-rt=el("button","primary","Retry");on(rt,()=>go());btn.after(rt);
+const again=shut>1&&!wide;rt=el("button",again?null:"primary","Retry");on(rt,()=>go());btn.after(rt);
 help=el("div","help");const acts=el("div","acts"),c=el("button","link","Copy error details"),pre=el("pre","plain");pre.hidden=true;
 on(c,()=>toClip(c,[location.pathname,UA,"Failed at: "+(f.step?"step "+f.step+", ":"")+f.label,f.name+": "+f.message,
 "Frames sent: "+f.frames.length,...f.frames].join("\n"),pre));
-if(f.closed){const w=el("button",null,"Show all devices");on(w,()=>go(true));acts.append(w);}
-help.append(el("p","quiet",f.closed?"Close the xBloom app, then tap Retry. Still not listed? Press the right knob three times to drop the phone that holds the machine.":"Do not brew yet. Tap Retry."),acts,c,pre);
+if(f.closed){const w=el("button",again?"primary":null,"Show all devices");on(w,()=>go(true));acts.append(w);}
+help.append(el("p","quiet",f.closed?(again?"":"Close the xBloom app, then tap Retry. ")+"Still not listed? Press the right knob three times to drop the phone that holds the machine.":"Do not brew yet. Tap Retry."),acts,c,pre);
 st.after(help);});};
 on(btn,()=>go());}
 function drawSlots(){const rows=$("#slotRows"),s=slotsRead(),
