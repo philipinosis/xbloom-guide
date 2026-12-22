@@ -5,50 +5,61 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#eef1ef">
 <title>xBloom Recipe Advisor</title>
+<meta name="claude:search" content="xBloom Recipe Advisor builds a pour-over recipe for the xBloom Studio or Original coffee machine. Type what is on the coffee bag, pick roast, process, amount and strength, and get grind, temperature and pours in app order with tasting notes. A taste panel rewrites the recipe after you brew. It is a single-column form with a recipe card, in a porcelain and teal palette. Also called a coffee recipe calculator or brew guide.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
-:root{--bg:#eef1ef; --panel:#fafcfb; --ink:#121816; --dim:#566360;--line:#d3dad7; --line2:#c3ccc9; --accent:#121816; --accent-ink:#f4f7f5;--copper:#0c7361; --copper-ink:#f2fbf8; --focus:#0c7361;--disp:"Bricolage Grotesque","Helvetica Neue",Helvetica,Arial,sans-serif;--body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1211; --panel:#151b1a; --ink:#e6edea; --dim:#94a6a1;--line:#28322f; --line2:#33403c; --accent:#e6edea; --accent-ink:#0d1211;--copper:#2ea88c; --copper-ink:#04100d; --focus:#3fbf9f;}}:root[data-theme="dark"]{--bg:#0d1211; --panel:#151b1a; --ink:#e6edea; --dim:#94a6a1;--line:#28322f; --line2:#33403c; --accent:#e6edea; --accent-ink:#0d1211;--copper:#2ea88c; --copper-ink:#04100d; --focus:#3fbf9f;}*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--body);padding:20px 18px 40px}main{max-width:560px;margin:0 auto}h1{font:600 1.5rem/1.2 var(--disp);margin:0 0 16px;letter-spacing:-.01em}label.f,fieldset legend,#recent h2,#slots h2,#cloud summary,#claude summary,.mach,h3{font-size:.8rem;font-weight:600;color:var(--dim);letter-spacing:.04em;text-transform:uppercase}label.f{display:block;margin:0 0 6px}fieldset legend{padding:0;margin-bottom:6px}#recent h2,#slots h2{margin:0 0 6px}.mach{margin:0 0 4px}h3{margin:18px 0 6px}#coffee,.tinp,.acts button,.acts .btn,#slotRows button,.chip{color:var(--ink);background:var(--panel);border:1px solid var(--line2)}#coffee,.tinp{width:100%;min-height:46px;padding:10px 12px;font:inherit;border-radius:10px}#coffee::placeholder,.tinp::placeholder{color:var(--dim)}fieldset{border:0;padding:0;margin:0 0 12px}.seg{display:flex;border:1px solid var(--line2);border-radius:10px;overflow:hidden;background:var(--panel)}.seg label{flex:1 1 0;display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 6px;font-size:.94rem;cursor:pointer;border-left:1px solid var(--line)}.seg label:first-child{border-left:0}.seg input{position:absolute;opacity:0;width:1px;height:1px;margin:0}.seg input:checked + span{color:inherit;font-weight:600;text-decoration:underline}.seg label:has(input:checked){background:var(--accent);color:var(--accent-ink);font-weight:600}.seg label:has(input:checked) span{text-decoration:none}.seg label:has(input:focus-visible){outline:2px solid var(--focus);outline-offset:-3px}.field{margin:0 0 12px}#go,.fix{width:100%;min-height:52px;margin-top:4px;font:600 1.05rem var(--body);color:var(--copper-ink);background:var(--copper);border:1px solid var(--copper);border-radius:10px;cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,.card h2:focus-visible{outline:2px solid var(--focus);outline-offset:2px}#recent,#slots,#cloud,#claude{margin-top:20px}#cloud summary,#claude summary{padding:12px 0}#skeyForget{min-height:44px}[hidden]{display:none!important}button[disabled],.acts .primary[disabled]{background:var(--line2);border-color:var(--line2);color:var(--dim)}#slotRows b{color:var(--ink)}#recent button{display:block;width:100%;text-align:left;min-height:44px;padding:8px 12px;background:none;border:0;border-top:1px solid var(--line);color:var(--ink);font:inherit;cursor:pointer}#recent button span{color:var(--dim);font-size:.86rem}#out{margin-top:22px;min-height:3.5rem}.quiet{color:var(--dim);font-size:.94rem;margin:0}.st{color:var(--ink);font-weight:500}pre.plain{font:12px/1.4 var(--mono);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:10px 0 0;white-space:pre-wrap;word-break:break-word;user-select:text}.card{border-top:2px solid var(--line2);padding-top:16px}.card h2{font:600 1.35rem/1.25 var(--disp);margin:0 0 14px}.lbl,.tip{margin:-8px 0 14px}.time{margin:8px 0 0}.twice,.max{color:var(--ink);font-weight:500;margin:-8px 0 14px}.err{border-top:2px solid var(--line2);padding-top:16px}.err > p{color:var(--ink);font-size:1rem}.lbl a,#cloud a{color:var(--copper)}.rows{margin:0 0 16px}.rows div{display:flex;justify-content:space-between;gap:16px;padding:7px 0;border-bottom:1px solid var(--line)}.rows b{font-weight:500;color:var(--dim);font-size:.94rem}.rows i{font-style:normal;font-size:1.2rem;font-weight:600;font-variant-numeric:tabular-nums;text-align:right;line-height:1.2}ul.pours{list-style:none;margin:0;padding:0}ul.pours li{padding:6px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;display:flex;justify-content:space-between;gap:12px}ul.pours em{font-style:normal;color:var(--ink);font-size:.9rem}p.notes{margin:0;white-space:pre-line}table.adj{width:100%;border-collapse:collapse;font-size:.94rem}table.adj td{padding:6px 0;border-bottom:1px solid var(--line);vertical-align:top}table.adj td:first-child{color:var(--ink);font-weight:500;width:40%;padding-right:14px}p.why{margin:0;color:var(--dim);font-size:.94rem;white-space:pre-line}.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.acts .primary{flex:1 1 100%;background:var(--copper);color:var(--copper-ink);border-color:var(--copper)}.acts button,.acts .btn,#slotRows button{flex:1 1 0;min-height:46px;font:500 .96rem var(--body);border-radius:10px;cursor:pointer;display:flex;align-items:center;justify-content:center;text-decoration:none;text-align:center}#slotRows button{flex:0 0 auto;padding:0 14px}.notice{margin:12px 0 0;font-size:.86rem;color:var(--dim)}ul.changed{list-style:none;margin:0;padding-left:10px;border-left:2px solid var(--copper)}ul.changed li{color:var(--ink);font-size:.94rem;padding:3px 0}section.taste{margin-top:14px;padding-top:10px;border-top:1px solid var(--line)}section.taste h3{margin-top:0}.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{min-height:36px;padding:0 10px;font:500 .9rem var(--body);border-radius:18px;cursor:pointer}.chip[data-k="right"]{color:var(--copper)}.chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}.tin{display:flex;gap:8px;margin-top:10px}.tinp{flex:1 1 0;min-width:0}.fix{width:auto;min-height:44px;margin-top:0;padding:0 14px;font-size:.94rem;font-weight:500}.miss{margin:8px 0 0}footer{max-width:560px;margin:36px auto 0;padding-top:14px;border-top:1px solid var(--line);font-size:.9rem}footer a{color:var(--copper);display:inline-block;padding:12px 0}@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+:root{--bg:#eef1ef;--panel:#fafcfb;--ink:#121816;--dim:#566360;--line:#d3dad7;--line2:#c3ccc9;--accent:#121816;--accent-ink:#f4f7f5;--copper:#0c7361;--copper-ink:#f2fbf8;--focus:#0c7361;--disp:"Bricolage Grotesque","Helvetica Neue",Helvetica,Arial,sans-serif;--body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0d1211;--panel:#151b1a;--ink:#e6edea;--dim:#94a6a1;--line:#28322f;--line2:#33403c;--accent:#e6edea;--accent-ink:#0d1211;--copper:#2ea88c;--copper-ink:#04100d;--focus:#3fbf9f;}}:root[data-theme="dark"]{color-scheme:dark;--bg:#0d1211;--panel:#151b1a;--ink:#e6edea;--dim:#94a6a1;--line:#28322f;--line2:#33403c;--accent:#e6edea;--accent-ink:#0d1211;--copper:#2ea88c;--copper-ink:#04100d;--focus:#3fbf9f;}*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--body);padding:20px 18px 40px}main{max-width:560px;margin:0 auto}h1{font:600 1.5rem/1.2 var(--disp);margin:0 0 16px;letter-spacing:-.01em}label.f,fieldset legend,#recent h2,#slots h2,#cloud summary,#claude summary,#fine summary,.mach,h3{font-size:.8rem;font-weight:600;color:var(--dim);letter-spacing:.04em;text-transform:uppercase}label.f{display:block;margin:0 0 6px}fieldset legend{padding:0;margin-bottom:6px}#recent h2,#slots h2{margin:0 0 6px}.mach{margin:0 0 4px}h3{margin:18px 0 6px}#coffee,.tinp,.acts button,.acts .btn,#slotRows button,.chip{color:var(--ink);background:var(--panel);border:1px solid var(--line2)}#coffee,.tinp{width:100%;min-height:46px;padding:10px 12px;font:inherit;border-radius:10px}#coffee::placeholder,.tinp::placeholder{color:var(--dim)}fieldset{border:0;padding:0;margin:0 0 12px}.seg{display:flex;border:1px solid var(--line2);border-radius:10px;overflow:hidden;background:var(--panel)}.seg label{flex:1 1 0;display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 6px;font-size:.94rem;cursor:pointer;border-left:1px solid var(--line)}.seg label:first-child{border-left:0}.seg input{position:absolute;opacity:0;width:1px;height:1px;margin:0}.seg input:checked+span{color:inherit;font-weight:600;text-decoration:underline}.seg label:has(input:checked){background:var(--accent);color:var(--accent-ink);font-weight:600}.seg label:has(input:checked) span{text-decoration:none}.seg label:has(input:focus-visible){outline:2px solid var(--focus);outline-offset:-3px}.five label{flex:6 1 0;padding:0;font-size:clamp(.82rem,3vw,.94rem)}.five label:nth-child(even){flex-grow:7}.field{margin:0 0 12px}.tin .field{flex:1 1 0;min-width:0}#read{font-size:.85rem;min-height:1.5em;margin:4px 0 -6px}#roasted{appearance:none;height:46px}#go,.fix{width:100%;min-height:52px;margin-top:4px;font:600 1.05rem var(--body);color:var(--copper-ink);background:var(--copper);border:1px solid var(--copper);border-radius:10px;cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,.card h2:focus-visible{outline:2px solid var(--focus);outline-offset:2px}#recent,#slots,#cloud,#claude{margin-top:20px}#cloud summary,#claude summary,#fine summary{padding:13px 0}#fineSt{color:var(--ink);font-weight:400;letter-spacing:0;text-transform:none}#skeyForget{min-height:44px}[hidden]{display:none!important}button[disabled],.acts .primary[disabled]{background:var(--line2);border-color:var(--line2);color:var(--dim)}#slotRows b{color:var(--ink)}#recent button{display:block;width:100%;text-align:left;min-height:44px;padding:8px 12px;background:none;border:0;border-top:1px solid var(--line);color:var(--ink);font:inherit;cursor:pointer}#recent button span{color:var(--dim);font-size:.86rem}#out{margin-top:22px;min-height:3.5rem}.quiet{color:var(--dim);font-size:.94rem;margin:0}.st{color:var(--ink);font-weight:500}pre.plain{font:12px/1.4 var(--mono);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:10px 0 0;white-space:pre-wrap;word-break:break-word;user-select:text}.card{border-top:2px solid var(--line2);padding-top:16px}.card h2{font:600 1.35rem/1.25 var(--disp);margin:0 0 14px}.lbl,.tip{margin:-8px 0 14px}.time{margin:8px 0 0}.twice,.max{color:var(--ink);font-weight:500;margin:-8px 0 14px}.err{border-top:2px solid var(--line2);padding-top:16px}.err > p{color:var(--ink);font-size:1rem}.lbl a,#cloud a{color:var(--copper)}.rows{margin:0 0 16px}.rows div{display:flex;justify-content:space-between;gap:16px;padding:7px 0;border-bottom:1px solid var(--line)}.rows b{font-weight:500;color:var(--dim);font-size:.94rem}.rows i{font-style:normal;font-size:1.2rem;font-weight:600;font-variant-numeric:tabular-nums;text-align:right;line-height:1.2}ul.pours{list-style:none;margin:0;padding:0}ul.pours li{padding:6px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;display:flex;justify-content:space-between;gap:12px}ul.pours em{font-style:normal;color:var(--ink);font-size:.9rem}p.notes{margin:0;white-space:pre-line}table.adj{width:100%;border-collapse:collapse;font-size:.94rem}table.adj td{padding:6px 0;border-bottom:1px solid var(--line);vertical-align:top}table.adj td:first-child{color:var(--ink);font-weight:500;width:40%;padding-right:14px}p.why{margin:0;color:var(--dim);font-size:.94rem;white-space:pre-line}.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.acts .primary{flex:1 1 100%;background:var(--copper);color:var(--copper-ink);border-color:var(--copper)}.acts button,.acts .btn,#slotRows button{flex:1 1 0;min-height:46px;font:500 .96rem var(--body);border-radius:10px;cursor:pointer;display:flex;align-items:center;justify-content:center;text-decoration:none;text-align:center}#slotRows button{flex:0 0 auto;padding:0 14px}.notice{margin:12px 0 0;font-size:.86rem;color:var(--dim)}ul.changed{list-style:none;margin:0;padding-left:10px;border-left:2px solid var(--copper)}ul.changed li{color:var(--ink);font-size:.94rem;padding:3px 0}section.taste{margin-top:14px;padding-top:10px;border-top:1px solid var(--line)}section.taste h3{margin-top:0}.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{min-height:36px;padding:0 10px;font:500 .9rem var(--body);border-radius:18px;cursor:pointer}.chip[data-k="right"]{color:var(--copper)}.chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}.tin{display:flex;gap:8px;margin-top:10px}.tinp{flex:1 1 0;min-width:0}.fix{width:auto;min-height:44px;margin-top:0;padding:0 14px;font-size:.94rem;font-weight:500}.miss{margin:8px 0 0}footer{max-width:560px;margin:36px auto 0;padding-top:14px;border-top:1px solid var(--line);font-size:.9rem}footer a{color:var(--copper);display:inline-block;padding:12px 0}@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <main>
 <h1>xBloom Recipe Advisor</h1>
 
-<form id="form" autocomplete="off">
+<form id="form" autocomplete="off" novalidate>
   <fieldset><legend>Machine</legend><div class="seg">
-    <label><input type="radio" name="model" value="studio"><span>Studio</span></label>
-    <label><input type="radio" name="model" value="original" checked><span>Original</span></label>
+<label><input type="radio" name="model" value="studio"><span>Studio</span></label>
+<label><input type="radio" name="model" value="original" checked><span>Original</span></label>
   </div></fieldset>
 
   <div class="field">
     <label class="f" for="coffee">Coffee</label>
     <input id="coffee" name="coffee" type="text" maxlength="200"
       placeholder="e.g. Ethiopia Guji natural, from Onyx">
+    <p class="quiet" id="read" aria-live="polite"></p>
   </div>
 
-  <fieldset><legend>Roast</legend><div class="seg">
-    <label><input type="radio" name="roast" value="light"><span>Light</span></label>
-    <label><input type="radio" name="roast" value="medium" checked><span>Medium</span></label>
-    <label><input type="radio" name="roast" value="dark"><span>Dark</span></label>
+  <fieldset><legend>Roast</legend><div class="seg five">
+<label><input type="radio" name="roast" value="light"><span>Light</span></label>
+<label><input type="radio" name="roast" value="medium-light"><span>Med-light</span></label>
+<label><input type="radio" name="roast" value="medium" checked><span>Medium</span></label>
+<label><input type="radio" name="roast" value="medium-dark"><span>Med-dark</span></label>
+<label><input type="radio" name="roast" value="dark"><span>Dark</span></label>
   </div></fieldset>
 
-  <fieldset><legend>Process</legend><div class="seg">
-    <label><input type="radio" name="process" value="washed"><span>Washed</span></label>
-    <label><input type="radio" name="process" value="natural"><span>Natural</span></label>
-    <label><input type="radio" name="process" value="honey"><span>Honey</span></label>
-    <label><input type="radio" name="process" value="unsure" checked><span>Not sure</span></label>
+  <fieldset><legend>Process</legend><div class="seg five">
+<label><input type="radio" name="process" value="washed"><span>Washed</span></label>
+<label><input type="radio" name="process" value="natural"><span>Natural</span></label>
+<label><input type="radio" name="process" value="honey"><span>Honey</span></label>
+<label><input type="radio" name="process" value="experimental"><span>Anaerobic</span></label>
+<label><input type="radio" name="process" value="unsure" checked><span>Not sure</span></label>
   </div></fieldset>
 
   <fieldset><legend>Amount</legend><div class="seg">
-    <label><input type="radio" name="cups" value="1" checked><span>1 cup · 15 g</span></label>
-    <label><input type="radio" name="cups" value="2"><span id="cups2">2 cups · brew twice</span></label>
+<label><input type="radio" name="cups" value="1" checked><span>1 cup · 15 g</span></label>
+<label><input type="radio" name="cups" value="2"><span id="cups2">2 cups · brew twice</span></label>
   </div></fieldset>
 
   <fieldset><legend>Strength</legend><div class="seg">
-    <label><input type="radio" name="strength" value="lighter"><span>Lighter</span></label>
-    <label><input type="radio" name="strength" value="standard" checked><span>Standard</span></label>
-    <label><input type="radio" name="strength" value="stronger"><span>Stronger</span></label>
+<label><input type="radio" name="strength" value="lighter"><span>Lighter</span></label>
+<label><input type="radio" name="strength" value="standard" checked><span>Standard</span></label>
+<label><input type="radio" name="strength" value="stronger"><span>Stronger</span></label>
   </div></fieldset>
+
+  <details id="fine"><summary>Fine-tune<span id="fineSt"></span></summary>
+<fieldset><legend>Cup style</legend><div class="seg"><label><input type="radio" name="goal" value="clean"><span>Clean</span></label><label><input type="radio" name="goal" value="balanced" checked><span>Balanced</span></label><label><input type="radio" name="goal" value="full"><span>Full</span></label></div></fieldset>
+<fieldset><legend>Serve</legend><div class="seg"><label><input type="radio" name="serve" value="hot" checked><span>Hot</span></label><label><input type="radio" name="serve" value="iced"><span>Iced</span></label></div></fieldset>
+<div class="tin"><div class="field"><label class="f" for="roasted">Roast date</label><input class="tinp" id="roasted" name="roasted" type="date"></div>
+<div class="field"><label class="f" for="altitude">Altitude (metres)</label><input class="tinp" id="altitude" name="altitude" type="number" inputmode="numeric" min="0" max="3000" step="50" placeholder="e.g. 1800"></div></div></details>
 
   <button id="go" type="submit">Make my recipe</button>
 </form>
@@ -564,17 +575,47 @@ if(cls) n.className=cls;if(text !=null) n.textContent=text;return n;};
 const on=(n,f)=>n.addEventListener("click",f);
 const bring=n=>n.scrollIntoView({block:"start",
 behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});
+// Controls the coffee text can set, with their defaults
+const FROM_TEXT={roast:"medium",process:"unsure",altitude:""},metres=n=>n.toLocaleString("en-US")+" m";
+let touched=new Set(),said={};
 function inputs(){
-const g=n=>form.querySelector('input[name="'+n+'"]:checked').value;
+const g=n=>form.elements[n].value,a=g("altitude"),m=Math.round(a);
 return {coffee:cleanCoffee($("#coffee").value),roast:g("roast"),process:g("process"),
-cups:Number(g("cups")),strength:g("strength"),model:g("model")};
+cups:Number(g("cups")),strength:g("strength"),model:g("model"),
+goal:g("goal"),serve:g("serve"),roasted:g("roasted"),
+altitude_m:a!==""&&m>=0&&m<=3000?m:null,touched:Object.keys(FROM_TEXT).filter(n=>touched.has(n))};
 }
 function setCups2(){
-$("#cups2").textContent=form.querySelector('input[name="model"]:checked').value==="original"
+$("#cups2").textContent=form.elements.model.value==="original"
 ?"2 cups · brew twice":"Max · 18 g";
 }
 const MKEY="xbloom.machine";
-const pick=(n,v)=>{form.querySelector('input[name="'+n+'"][value="'+v+'"]').checked=true;};
+const pick=(n,v)=>{form.elements[n].value=v;};
+// restored: a recent was just loaded
+function sync(restored){
+const text=cleanCoffee($("#coffee").value),t=XENG.read(text),alt=t.altitude=t.altitude_m,
+line=[t.origin,t.roast,t.wet_hulled?"wet-hulled":t.process,alt&&metres(alt),t.decaf&&"decaf"].filter(Boolean).join(" · "),
+s=line&&"Read: "+line;
+if($("#read").textContent!==s) $("#read").textContent=s;
+for(const n in FROM_TEXT){
+const v=t[n],hand=touched.has(n);
+// A half-typed word reads as nothing, so a hand-set value holds
+if(!restored&&(v===said[n]||(!v&&hand&&text))) continue;
+said[n]=v;
+if(restored?!v||hand||(n==="process"&&inputs().process!=="unsure"):!v&&hand) continue;
+touched.delete(n);
+pick(n,v||FROM_TEXT[n]);
+}
+}
+function drawFine(){
+const p=inputs(),days=(Date.parse($("#roasted").max=new Date().toLocaleDateString("sv"))-Date.parse(p.roasted))/864e5;
+$("#fineSt").textContent=[{clean:"Clean",full:"Full"}[p.goal],p.serve==="iced"&&"Iced",
+days>=0&&"roasted "+(days?days+(days>1?" days ago":" day ago"):"today"),
+touched.has("altitude")&&p.altitude_m!==null&&metres(p.altitude_m)].filter(Boolean).map(x=>" · "+x).join("");
+}
+form.addEventListener("input",ev=>{const n=ev.target.name;
+if(n==="coffee") sync();else if(n in FROM_TEXT) touched.add(n);
+drawFine();});
 form.addEventListener("change",ev=>{if (ev.target.name!=="model") return;
 setCups2(); drawSlots(); pick("cups",ev.target.value==="studio"?2:1);
 try {localStorage.setItem(MKEY,ev.target.value);} catch(e){}});
@@ -583,14 +624,10 @@ try {m=localStorage.getItem(MKEY);} catch(e){}
 if (m!=="studio"&&m!=="original") return;
 pick("model",m); pick("cups",m==="studio"?2:1);}
 function setInputs(p){
-$("#coffee").value=p.coffee||"";
-const v=Object.assign({process:"unsure"},p);
-["roast","process","cups","strength","model"].forEach(n=>{
-form.querySelectorAll('input[name="'+n+'"]').forEach(i=>{
-if(i.value===String(v[n])) i.checked=true;
-});
-});
-setCups2();
+const v=Object.assign({coffee:"",process:"unsure",goal:"balanced",serve:"hot",roasted:""},p,{altitude:p.altitude_m??""});
+["coffee","roast","process","cups","strength","model","goal","serve","roasted","altitude"].forEach(n=>pick(n,v[n]));
+touched=new Set([].concat(p.touched||[]));
+sync(true); setCups2(); drawFine();
 }
 function drawRecent(){
 const list=readRecent(),box=$("#recent"),holder=$("#recentList");
@@ -967,7 +1004,8 @@ on($("#skSave"),()=>{const i=$("#skIn"),v=i.value.trim(),ok=/^\S{8,200}$/.test(v
 if(ok){try{localStorage.setItem(XKEY,v);}catch(e){}i.value="";}
 xkeyDraw(ok?0:"That does not look like a server key.");});
 on($("#skClear"),()=>{try{localStorage.removeItem(XKEY);}catch(e){}xkeyDraw();});
-restoreMachine(); drawRecent(); setCups2(); drawSlots(); skeyDraw(); akeyDraw(); apiDraw(); xkeyDraw();
+form.querySelectorAll("[type=radio]").forEach(i=>{i.id=i.name+"-"+i.value;});
+restoreMachine(); drawRecent(); setCups2(); drawFine(); drawSlots(); skeyDraw(); akeyDraw(); apiDraw(); xkeyDraw();
 $("#apiIn").value=apiRead()||"";
 $("#cloud").hidden=$("#claude").hidden=NOKEY;if(NOKEY)try{localStorage.removeItem(CKEY);localStorage.removeItem(AKEY);localStorage.removeItem(PKEY);localStorage.removeItem(XKEY);}catch(e){}
 window.normalize=normalize; window.copyText=copyText; window.BASE=BASE;
@@ -977,5 +1015,6 @@ window.applyTaste=applyTaste; window.parseTaste=parseTaste;
 window.adjustFor=adjustFor; window.RULES=RULES; window.askClaude=askClaude; window.pickBackend=pickBackend;
 window.apiBlocked=apiBlocked; window.apiUrl=apiUrl;
 </script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
