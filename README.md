@@ -20,7 +20,7 @@ the numbers you enter in the xBloom app.
   and get a Studio recipe in app order with tasting notes. Say how it tasted and the page changes the recipe.
   It covers the xBloom Studio only. Saved recipes show at the top.
   It tries three paths in order: Claude on claude.ai (Artifact copy only), Claude Opus 5.6
-  with the key you paste under "Connect Claude", and last the rules engine in the browser. "Why and more" on each card says which one wrote it.
+  with the key you paste under "Connect Claude", and last the rules engine in the browser. "Why this recipe" on each card says which one wrote it.
   Details in [`FACTS.md`](FACTS.md#recipe-backends).
   The page needs `engine.js` and `saved.js` beside it. Without them no recipe is built.
   The Artifact copy on claude.ai is one file, so paste `engine.js` and `saved.js` into it before you publish.

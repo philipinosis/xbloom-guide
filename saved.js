@@ -25,7 +25,11 @@
   /** The text beside a saved name, such as "18 g · 1:16". @param {object} e @returns {string} */
   const line = e => e.recipe.dose_g + " g · 1:" + e.recipe.ratio;
 
-  const XSAVED = { KEY, read, line };
+  /** Was this entry made for the Original machine? @param {object} e @returns {boolean} */
+  const orig = e => e.payload.model === "original";
+  const ORIG = "Made for the Original. Check the grind.";
+
+  const XSAVED = { KEY, read, line, orig, ORIG };
   if (typeof window !== "undefined") window.XSAVED = XSAVED;
   if (typeof module !== "undefined") module.exports = XSAVED;
 })();

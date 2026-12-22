@@ -190,12 +190,11 @@
     var acks = {}, states = {}, server = null, off = null;
     var step = null, label = "check", sent = [];
 
-    async function untilState(s, n) {
+    async function untilState(s) {
       var deadline = Date.now() + timeoutMs;
       while (!states[s.expectState]) {
         if (Date.now() > deadline)
-          throw new Error("The machine stopped answering at step " + n + " (" + s.label
-            + "). Check it is awake and in range, then retry." + (s.after || ""));
+          throw new Error("The machine stopped answering. Check it is awake and in range, then retry." + (s.after || ""));
         await wait(25);
       }
     }
@@ -261,19 +260,21 @@
         // Whether every command echoes is unverified, so acks are advisory.
         await wait(s.waitMs);
         if (hooks.onAck) hooks.onAck(i + 1, !!acks[s.cmd & 0xff]);
-        if (s.expectState !== undefined) await untilState(s, i + 1);
+        if (s.expectState !== undefined) await untilState(s);
       }
     } catch (e) {
       // Bluefy rejects with bare numbers, so nothing here may assume an Error.
       var name = e && e.name || typeof e, real = e instanceof Error;
       var raw = e && e.message || (Object(e) === e || e === undefined ? "no reason given" : String(e));
       var closed = label === "picker" && (name === "NotFoundError" || !real);
+      var after = step && sequence[step - 1].after || "";
+      var lost = ["check", "picker", "connect"].indexOf(label) < 0 && (name === "NetworkError" || /disconnect/i.test(raw));
       var err = new Error(
-        closed ? (real ? "You closed the picker." : "No machine was picked (" + raw + ").") + " Nothing was sent."
+        closed ? (real ? "You closed the picker." : "No machine was picked.") + " Nothing was sent."
           : label === "service" && name === "NotFoundError" ? "That device is not an xBloom, so pick another and retry."
-            : e && e.message ? raw
-              : "Bluetooth failed at " + (step ? "step " + step + " (" + label + ")" : label) + " (" + raw
-                + "). Check the machine is awake and in range, then retry." + (step && sequence[step - 1].after || ""));
+            : lost ? "The machine disconnected. Check it is awake and in range, then retry." + after
+              : e && e.message ? raw
+                : "Bluetooth failed. Check the machine is awake and in range, then retry." + after);
       err.name = name;
       err.detail = { step: step, label: label, name: name, message: raw, closed: closed, frames: sent };
       throw err;

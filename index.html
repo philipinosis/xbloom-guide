@@ -30,7 +30,7 @@ a{color:var(--copper)}
   font:500 .94rem var(--body);border:1px solid var(--copper);border-radius:10px;
   background:var(--copper);color:var(--copper-ink);cursor:pointer}
 .cta{min-height:52px;margin-top:16px;font-size:1.05rem;font-weight:600;text-decoration:none}
-button.ghost{background:var(--panel);color:var(--ink);border-color:var(--line2)}
+.ghost{background:var(--panel);color:var(--ink);border-color:var(--line2)}
 button[disabled]{color:var(--dim);cursor:default}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;margin:0 0 16px}
 .card p{margin:0}
@@ -58,6 +58,7 @@ label>input{margin-top:4px}
 .head{font-weight:600;margin-bottom:8px}
 .saved{border-bottom:1px solid var(--line);padding:8px 0}
 .saved>span:last-child{display:flex;gap:8px}
+.under{display:block}
 a.saved{min-height:48px;text-decoration:none;overflow-wrap:anywhere}
 .checks{display:flex;gap:0 24px;flex-wrap:wrap}
 .checks label{display:flex;align-items:center;gap:8px;min-height:44px;margin:0}
@@ -95,7 +96,7 @@ footer p{margin:16px 0 0}
 </div>
 <h3>Or type it into the xBloom app</h3>
 <ol>
-  <li>On your recipe, open Why and more, then tap Copy text.</li>
+  <li>On your recipe, open Why this recipe, then tap Copy text.</li>
   <li>In the app, make a new recipe. Set the grind, ratio and dose first.</li>
   <li>Add each pour with its own temperature, then save.</li>
   <li>Stand near the machine. Tap the recipe, then tap Start.</li>
@@ -296,8 +297,13 @@ function drawYours(){
     var a = document.createElement('a'), name = document.createElement('span'), line = document.createElement('span');
     a.className = 'saved'; a.href = 'recipe.html#s=' + e.id;
     name.textContent = e.name; line.className = 'note'; line.textContent = XSAVED.line(e);
+    if (XSAVED.orig(e)) {
+      var o = document.createElement('span');
+      o.className = 'note under'; o.textContent = XSAVED.ORIG; name.append(o);
+    }
     a.append(name, line); $('yourList').append(a);
   });
+  document.querySelector('.cta').classList.toggle('ghost', list.length > 0);
 }
 // Also runs when the Back button brings the page back.
 addEventListener('pageshow', drawYours);
