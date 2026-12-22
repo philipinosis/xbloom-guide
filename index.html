@@ -3,243 +3,155 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f7f1e6">
+<meta name="theme-color" content="#eef1ef">
 <title>xBloom, plainly</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
-:root{
-  --bg:#f7f1e6; --card:#fffdf8; --ink:#2a1d13; --dim:#6b5b4b;
-  --line:#e3d6c3; --accent:#7a4a25; --soft:#f1e4d3; --warn:#8a3b12; --ok:#2f6b3a;
-}
-@media (prefers-color-scheme:dark){
-  :root{
-    --bg:#17120e; --card:#221a14; --ink:#f2e8dc; --dim:#b3a291;
-    --line:#3a2d23; --accent:#e0a870; --soft:#2e231b; --warn:#f0a07a; --ok:#8fcf9c;
-  }
-}
+/* Spacing scale: 4 8 12 16 24 40. Tokens match recipe.html. */
+:root{--bg:#eef1ef;--panel:#fafcfb;--ink:#121816;--dim:#566360;--line:#d3dad7;--line2:#c3ccc9;--accent:#121816;--accent-ink:#f4f7f5;--copper:#0c7361;--copper-ink:#f2fbf8;--focus:#0c7361;--disp:"Bricolage Grotesque","Helvetica Neue",Helvetica,Arial,sans-serif;--body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0d1211;--panel:#151b1a;--ink:#e6edea;--dim:#94a6a1;--line:#28322f;--line2:#33403c;--accent:#e6edea;--accent-ink:#0d1211;--copper:#2ea88c;--copper-ink:#04100d;--focus:#3fbf9f;}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0d1211;--panel:#151b1a;--ink:#e6edea;--dim:#94a6a1;--line:#28322f;--line2:#33403c;--accent:#e6edea;--accent-ink:#0d1211;--copper:#2ea88c;--copper-ink:#04100d;--focus:#3fbf9f;}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);
-  font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-.wrap{max-width:720px;margin:0 auto;padding:0 16px 64px}
-header.top{background:var(--bg);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:9}
-header.top .wrap{padding:10px 16px}
-h1{font-size:1.35rem;margin:0 0 6px}
-h2{font-size:1.25rem;margin:32px 0 8px;border-top:2px solid var(--line);padding-top:24px}
-h3{font-size:1rem;margin:18px 0 6px}
-nav{display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch}
-nav a{flex:0 0 auto;min-height:44px;display:flex;align-items:center;padding:0 12px;
-  border:1px solid var(--line);border-radius:22px;background:var(--card);
-  color:var(--ink);text-decoration:none;font-size:.92rem}
-p,li{margin:8px 0}
-small,.note{color:var(--dim);font-size:.88rem}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:12px 0}
-.card h3{margin-top:0}
-.card p{margin:6px 0}
-.tip{color:var(--accent);font-weight:600}
-table{width:100%;border-collapse:collapse;font-size:.92rem;margin:8px 0}
-th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}
-th{color:var(--dim);font-weight:600}
-.scroll{overflow-x:auto}
-label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 4px}
-input,select,button{font:inherit;color:var(--ink)}
-input,select{width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--line);
-  border-radius:10px;background:var(--card)}
-button{min-height:44px;padding:10px 14px;border-radius:10px;border:1px solid var(--accent);
-  background:var(--accent);color:#fff;font-weight:600;cursor:pointer}
-@media (prefers-color-scheme:dark){button{color:#1b1209}}
-button.ghost{background:var(--card);color:var(--ink);border-color:var(--line)}
-.row{display:flex;gap:10px;flex-wrap:wrap}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--body);padding:24px 16px 40px}
+main,footer{max-width:560px;margin:0 auto}
+h1{font:600 1.5rem/1.2 var(--disp);letter-spacing:-.01em;margin:0 0 8px}
+h2{font:600 1.35rem/1.25 var(--disp);margin:0 0 12px}
+h3{font-size:1rem;font-weight:600;margin:24px 0 8px}
+section,#builder,footer{margin-top:40px}
+p,ol,ul{margin:0 0 12px}
+ol,ul{padding-left:24px}
+li{margin:0 0 8px}
+a{color:var(--copper)}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.note{color:var(--dim);font-size:.94rem;font-weight:400}
+.cta,button{display:flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;
+  font:500 .94rem var(--body);border:1px solid var(--copper);border-radius:10px;
+  background:var(--copper);color:var(--copper-ink);cursor:pointer}
+.cta{min-height:52px;margin-top:16px;font-size:1.05rem;font-weight:600;text-decoration:none}
+button.ghost{background:var(--panel);color:var(--ink);border-color:var(--line2)}
+button[disabled]{color:var(--dim);cursor:default}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;margin:0 0 16px}
+.card p{margin:0}
+details{border-bottom:1px solid var(--line)}
+summary{display:flex;align-items:center;gap:12px;min-height:48px;padding:8px 0;font-weight:500;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary .note{margin-left:auto;text-align:right}
+summary::after{content:"+";content:"+" / "";width:12px;text-align:center;color:var(--dim)}
+summary:not(:has(.note))::after{margin-left:auto}
+details[open]>summary::after{content:"\2212";content:"\2212" / ""}
+summary h2{margin:0}
+table{width:100%;border-collapse:collapse;margin:0 0 16px}
+th,td{text-align:left;vertical-align:top;padding:8px 0;border-bottom:1px solid var(--line)}
+th{font-weight:500;width:40%;padding-right:16px}
+label{display:block;font-size:.94rem;font-weight:500;margin:0 0 4px}
+input,select{display:block;width:100%;min-height:44px;margin:0 0 16px;padding:8px 12px;font:16px var(--body);
+  color:var(--ink);background:var(--panel);border:1px solid var(--line2);border-radius:10px}
+input::placeholder{color:var(--dim)}
+label>input{margin-top:4px}
+.row{display:flex;gap:0 12px;flex-wrap:wrap}
 .row>div{flex:1 1 140px}
-.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-.pour{border:1px solid var(--line);border-radius:10px;padding:10px;margin:10px 0;background:var(--soft)}
-.pour .head{display:flex;justify-content:space-between;align-items:center;font-weight:700}
-.checks{display:flex;gap:16px;margin-top:8px;flex-wrap:wrap}
-.checks label{display:flex;align-items:center;gap:8px;font-weight:500;margin:0;min-height:44px}
-.checks input{width:22px;height:22px;min-height:22px}
-#total{font-weight:700}
-.flag{color:var(--warn);font-weight:600}
-.saved{border:1px solid var(--line);border-radius:10px;padding:10px;margin:8px 0;background:var(--card);
-  display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
-footer{border-top:2px solid var(--line);margin-top:32px;padding-top:16px;font-size:.9rem}
-footer a{color:var(--accent)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.pour{border-top:1px solid var(--line);padding:12px 0 0}
+.head,.saved{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.head{font-weight:600;margin-bottom:8px}
+.saved{border-bottom:1px solid var(--line);padding:8px 0}
+.saved>span:last-child{display:flex;gap:8px}
+.checks{display:flex;gap:0 24px;flex-wrap:wrap}
+.checks label{display:flex;align-items:center;gap:8px;min-height:44px;margin:0}
+.checks input{width:20px;height:20px;min-height:0;margin:0;accent-color:var(--copper)}
+#modelNote{margin-top:-8px}
+#total{margin:0}
+.flag{font-weight:600}
+#status{white-space:pre-line}
+footer p{margin:16px 0 0}
 </style>
 </head>
 <body>
-
-<header class="top">
-  <div class="wrap">
-    <nav>
-      <a href="#start">Start here</a>
-      <a href="#settings">Settings</a>
-      <a href="#builder">Builder</a>
-      <a href="#fix">Fix the cup</a>
-    </nav>
-  </div>
-</header>
-
-<main class="wrap">
+<main>
 
 <h1>xBloom, plainly</h1>
-<p class="note">A short guide for a friend with a new machine and no pour-over history. Not affiliated with xBloom.</p>
+<p>A short guide for a new machine. The xBloom grinds your beans, then pours hot water over them in a paper filter.</p>
+<a class="cta" href="recipe.html">Get a recipe for your coffee</a>
 
-<h2 id="start">Start here</h2>
-
-<p><strong>What pour-over is.</strong> Hot water falls through a bed of ground coffee held in a paper filter. The coffee drips into your cup. The xBloom grinds the beans, heats the water and pours it for you.</p>
-
-<p><strong>Extraction.</strong> Water dissolves solids out of the grounds. Take too little and the cup tastes sour and thin. Take too much and it tastes bitter and drying.</p>
-
-<p><strong>The five levers.</strong></p>
-<ul>
-  <li><strong>Grind size.</strong> The biggest one. Finer grounds slow the water and extract more. Coarser grounds extract less and drain faster.</li>
-  <li><strong>Temperature.</strong> Hotter water dissolves more, faster. Drop it 2-3 &deg;C to soften a harsh cup.</li>
-  <li><strong>Ratio.</strong> Coffee weight to water weight. Ratio sets strength. Grind and heat set extraction. Keep them separate in your head.</li>
-  <li><strong>Pours and bloom.</strong> Fresh coffee holds gas from roasting. The first small pour wets the bed and lets the gas escape, so the later water soaks in evenly.</li>
-  <li><strong>Agitation.</strong> The dock arm vibrates the dripper to mix water through the grounds. It raises extraction. Too much packs fine particles into the filter and stalls the brew.</li>
-</ul>
-
-<p><strong>Fresh beans and a scale.</strong> Coffee goes stale within weeks of roasting, and stale coffee does not bloom. Scoops lie, because grind size changes how much fits in one. Weigh everything. The Studio has a scale built in. The Original does not.</p>
-
-<div class="card">
-<h3>Your first brew</h3>
-<p class="note">The Recipe Advisor's Studio baseline for a medium roast, set from xBloom's own recipes.</p>
+<section id="start">
+<h2>Start here</h2>
 <ol>
-  <li>Weigh 15 g of beans. Use a ratio of 1:16, so 240 ml of water.</li>
-  <li>Set grind 55, grinder 100 RPM, water 91 &deg;C, pour pattern spiral.</li>
-  <li>Pour 1 (the bloom): 50 ml. Shake after it. Rest 30 s.</li>
-  <li>Pour 2: 70 ml. Rest 15 s.</li>
-  <li>Pour 3: 65 ml. Rest 15 s.</li>
-  <li>Pour 4: 55 ml. Drink it, then change one thing next time.</li>
+  <li>Weigh 15 g of beans, roasted in the last few weeks. The Studio has a scale built in. The Original does not.</li>
+  <li>Get a recipe, and <a href="#sync">put it on your machine</a>.</li>
+  <li>Brew and taste. If something is off, <a href="#fix">fix the cup</a>.</li>
 </ol>
+</section>
+
+<section id="sync">
+<h2>Put a recipe on your machine</h2>
+<div class="card" id="sync-send">
+<p><strong>Send to machine.</strong> Open the recipe page in Chrome on a Mac or an Android phone. Make a recipe and tap Send to machine. Then press the right knob to brew. Nobody has tried this on an Original.</p>
 </div>
+<h3>Or type it into the xBloom app</h3>
+<ol>
+  <li>Tap Copy on your recipe.</li>
+  <li>In the app, make a new recipe. Set the grind, ratio and dose first.</li>
+  <li>Add each pour with its own temperature, then save.</li>
+  <li>Stand near the machine. Tap the recipe, then tap Start.</li>
+</ol>
+<details><summary>Brew without a phone</summary>
+<ul>
+  <li><strong>Auto Mode, Studio only.</strong> Slots A, B and C each hold a recipe that brews with one press. To change a slot in the app, go to Settings, Auto Mode, Auto Mode Recipe. Replace the slot, then tap Sync. Press the middle knob three times to switch between Auto Mode and Pro Mode.</li>
+  <li><strong>Recipe card.</strong> Tap an NFC card on top of the machine.</li>
+  <li><strong>Knobs.</strong> They change the grind size and the ratio only.</li>
+</ul></details>
+<details><summary>The machine will not connect</summary>
+<ul>
+  <li>Turn Bluetooth on, wake the machine and stand close to it.</li>
+  <li>Connect one phone or computer at a time. Press the right knob three times to drop the current one.</li>
+  <li>Update the xBloom app. Auto Mode needs version 2.0.0 or later.</li>
+</ul></details>
+</section>
 
-<div class="card">
-<h3>Where to start by roast</h3>
-<p><strong>Light.</strong> Dense beans. Go 2-3 settings finer than the baseline, and keep the water hot.</p>
-<p><strong>Medium.</strong> Use the baseline as written.</p>
-<p><strong>Dark.</strong> Gives up its solubles easily. Go coarser to stay clean, and drop the temperature a little.</p>
-<p class="note">These are starting points, not recipes. Taste, then move.</p>
-</div>
-
-<h2 id="settings">Settings explained</h2>
-<p class="note">In the order the xBloom app asks for them.</p>
-
-<div class="card">
-<h3>Model</h3>
-<p>Two machines. The Studio grinds on a 1-80 scale, controls grinder speed, has a built-in scale, and holds 946 ml of water. The Original grinds on a 1-30 scale and holds 700 ml.</p>
-<p class="tip">Tip: pick the right model in the app first. Every other range depends on it.</p>
-</div>
-
-<div class="card">
-<h3>Dose</h3>
-<p>How much coffee you grind, in grams. It sets the size of the brew.</p>
-<p>Range: 5-18 g on the Studio, matching the Omni Dripper 2 spec. The Original's recipe editor has been reported as locked at 15 g.</p>
-<p class="tip">Tip: leave it at 15 g until everything else makes sense.</p>
-</div>
-
-<div class="card">
-<h3>Grind size</h3>
-<p>The size of the coffee particles. Your main control over taste.</p>
-<p>Range: 1-80 on the Studio (1 is fine, 80 is coarse, about 18.75 &micro;m per step). 1-30 on the Original.</p>
-<div class="scroll">
+<section id="fix">
+<h2>Fix the cup</h2>
+<p>Change one thing, then taste again.</p>
 <table>
-<tr><th>Method</th><th>Microns</th><th>Studio setting</th></tr>
-<tr><td>Espresso</td><td>180-380</td><td>1-11</td></tr>
-<tr><td>V60</td><td>400-700</td><td>12-28</td></tr>
-<tr><td>Pour-over, general</td><td>410-930</td><td>13-40</td></tr>
-<tr><td>French press</td><td>690-1050</td><td>27-80</td></tr>
-<tr><td>Cold brew</td><td>800-1050</td><td>33-80</td></tr>
+<tr><th scope="row">Sour or thin</th><td>Grind 3-5 settings finer, or raise the temperature.</td></tr>
+<tr><th scope="row">Bitter or drying</th><td>Grind 3-5 settings coarser, or drop 2-3 &deg;C.</td></tr>
+<tr><th scope="row">Sour and bitter at once</th><td>Level the coffee bed, use the spiral pattern and shake less.</td></tr>
+<tr><th scope="row">Flat or weak</th><td>Try a ratio of 1:15 before you touch the grind.</td></tr>
+<tr><th scope="row">Muddy or heavy</th><td>Grind coarser, raise RPM toward 120 or shake less.</td></tr>
+<tr><th scope="row">Too little body</th><td>Drop RPM toward 60.</td></tr>
+<tr><th scope="row">Water will not drain</th><td>Grind coarser, shake less or lower the dose.</td></tr>
 </table>
-</div>
-<p class="note">This chart is The Basic Barista's. xBloom's own Studio pour-over recipes are coarser, mostly 51-70, and this guide follows them.</p>
-<p class="tip">Tip: move 3-5 settings at a time. Smaller moves are hard to taste.</p>
-</div>
-
-<div class="card">
-<h3>Grinder RPM (Studio only)</h3>
-<p>How fast the burrs turn. It changes the spread of particle sizes.</p>
-<p>Range: 60-120 RPM in steps of 10. Low speed gives a wider spread and more body. High speed gives a cleaner cup.</p>
-<p class="tip">Tip: 100 RPM is a fair middle. Go to 120 if the cup tastes muddy.</p>
-</div>
-
-<div class="card">
-<h3>Water temperature</h3>
-<p>How hot the water hits the coffee. Hotter pulls more out.</p>
-<p>Range on the Studio: RT (room temperature), then 40-98 &deg;C in 1 &deg;C steps, then BP (boiling point). The Original goes up to 95 &deg;C. You can set a different temperature for each pour.</p>
-<p class="tip">Tip: 91 &deg;C suits a medium roast. Drop 2-3 &deg;C if it bites.</p>
-</div>
-
-<div class="card">
-<h3>Ratio</h3>
-<p>Coffee to water, written 1:N. 1:16 with a 15 g dose means 240 ml of water.</p>
-<p>Range: 1:14 to 1:15 for a stronger cup, 1:16 as standard, 1:17 to 1:18 for a lighter one.</p>
-<p class="tip">Tip: change the ratio before the grind when the cup tastes flat and weak.</p>
-</div>
-
-<div class="card">
-<h3>Number of pours</h3>
-<p>How many times the machine adds water. The first pour is the bloom. There is no separate bloom setting.</p>
-<p>Range: up to 9 pours.</p>
-<p class="tip">Tip: four pours cover almost everything. More pours mostly slow the brew down.</p>
-</div>
-
-<div class="card">
-<h3>Per-pour volume</h3>
-<p>How much water each pour adds, in millilitres. The volumes must add up to your total water.</p>
-<p>Range: xBloom publishes no limit. Real recipes run 30-120 ml per pour. The dripper holds about 160 ml of liquid, and the Studio's brewer takes about 500 ml per brew from the app.</p>
-<p class="tip">Tip: bloom with about 3.3 times the coffee weight, so 50 ml for a 15 g dose.</p>
-</div>
-
-<div class="card">
-<h3>Flow rate (app only)</h3>
-<p>How fast the water leaves the nozzle.</p>
-<p>Range: 3.0-3.5 ml/s in steps of 0.1. The knobs cannot set it.</p>
-<p class="tip">Tip: leave it at 3.0 unless the bed keeps flooding.</p>
-</div>
-
-<div class="card">
-<h3>Pour pattern</h3>
-<p>The shape the nozzle traces over the bed.</p>
+<details><summary>The machine says WAIT or Paused</summary>
+<p>This is overflow protection, not a fault.</p>
 <ul>
-  <li><strong>Centered.</strong> Straight down in one spot.</li>
-  <li><strong>Spiral.</strong> Centre outward, then the outer edge back inward.</li>
-  <li><strong>Circular.</strong> The largest radius only.</li>
-</ul>
-<p class="tip">Tip: spiral wets the whole bed. Use it unless you have a reason not to.</p>
-</div>
+  <li>Remove the factory tape from the scale.</li>
+  <li>Set the correct cup type in the app.</li>
+  <li>Put the cup down before grinding starts. Keep it off the machine wall, and do not lift it mid-brew.</li>
+  <li>Do not use an espresso grind for pour-over.</li>
+</ul></details>
+<details><summary>The grinder overheats</summary>
+<p>Keep each grind under 30 seconds. Wait 60 seconds between grinds.</p></details>
+</section>
 
-<div class="card">
-<h3>Pause after pour</h3>
-<p>How long the machine waits before the next pour, in seconds.</p>
-<p>Range: no published limit. Real recipes show 0 to about 26 s. This guide rests the bloom for 30 s.</p>
-<p class="tip">Tip: give the bloom its rest. Later pauses can be short or zero.</p>
-</div>
+<section id="settings">
+<h2>Settings explained</h2>
+<details><summary>Model <span class="note">Studio or Original</span></summary><p>Pick the right model in the app first. The other ranges depend on it. The Studio tank holds 946 ml and the Original 700 ml.</p></details>
+<details><summary>Dose <span class="note">5-18 g</span></summary><p>The weight of coffee you grind. Stay at 15 g while you learn. The Original has been reported as locked at 15 g.</p></details>
+<details><summary>Grind size <span class="note">1-80, Original 1-30</span></summary><p>Your main control over taste. A finer grind slows the water and extracts more. A coarser grind drains faster and extracts less. xBloom's own Studio recipes sit mostly at 51-70.</p></details>
+<details><summary>Grinder RPM <span class="note">60-120, Studio only</span></summary><p>How fast the burrs turn. Low speed gives more body. High speed gives a cleaner cup. Start at 100.</p></details>
+<details><summary>Water temperature <span class="note">40-98 &deg;C</span></summary><p>Hotter water extracts more. Start at 91 &deg;C for a medium roast. Each pour can have its own temperature. The Studio also has RT (room temperature) and BP (boiling point). The Original stops at 95 &deg;C.</p></details>
+<details><summary>Ratio <span class="note">1:14 to 1:18</span></summary><p>Coffee to water. It sets strength. 1:16 is standard, so 15 g of coffee takes 240 ml. A lower second number makes a stronger cup.</p></details>
+<details><summary>Pours <span class="note">Up to 9</span></summary><p>The first pour is the bloom. It wets the coffee and lets gas escape, so later water soaks in evenly. Four pours suit most coffees.</p></details>
+<details><summary>Volume per pour <span class="note">30-120 ml</span></summary><p>xBloom publishes no limit. This is the range in real recipes. Bloom with 50 ml for a 15 g dose. The dripper holds about 160 ml, and the Studio brews up to about 500 ml in total.</p></details>
+<details><summary>Flow rate <span class="note">3.0-3.5 ml/s</span></summary><p>How fast the water leaves the nozzle. Leave it at 3.0. Only the app can change it.</p></details>
+<details><summary>Pour pattern <span class="note">Spiral</span></summary><p>Spiral wets the whole bed, so use it by default. Centered pours in one spot. Circular follows the outer edge only.</p></details>
+<details><summary>Pause after pour <span class="note">0-30 s</span></summary><p>The wait before the next pour. xBloom publishes no limit. Rest the bloom for 30 s. Later pauses can be short.</p></details>
+<details><summary>Agitation <span class="note">Before or after a pour</span></summary><p>The machine shakes the dripper to mix the water in. Shake once, after the bloom. Too much shaking clogs the filter.</p></details>
+<details><summary>Cup type <span class="note">Match your cup</span></summary><p>It sets the overflow limit. The Studio wants a carafe over 300 ml and under 100 mm tall. The Omni Dripper 2 page allows 105 mm.</p></details>
+</section>
 
-<div class="card">
-<h3>Agitation before and after</h3>
-<p>The dock arm shakes the dripper side to side. Each pour can have a shake before it, after it, both, or neither. The strength of the shake is a machine setting in the app.</p>
-<p class="tip">Tip: try one shake after the bloom. Add more only if the cup tastes weak.</p>
-</div>
-
-<div class="card">
-<h3>Cup type</h3>
-<p>Tells the machine which vessel is on the dock, which sets its overflow threshold.</p>
-<p>Set it wrong and the machine stalls and shows WAIT. The Studio wants a carafe over 300 ml and under 100 mm tall. The Omni Dripper 2 page gives 105 mm or less.</p>
-<p class="tip">Tip: check this first when a brew pauses for no clear reason.</p>
-</div>
-
-<div class="card">
-<h3>How recipes get onto the machine</h3>
-<ul>
-  <li><strong>NFC card.</strong> Tap a card on top of the machine. It works with no phone and no internet.</li>
-  <li><strong>Bluetooth.</strong> Pair your phone, pick a recipe, tap Start. The app pushes it over. <a href="#sync">Step by step</a>.</li>
-  <li><strong>Auto Mode (Studio).</strong> Three recipes live on the machine in slots A, B and C, one press each. Replace a slot from the app under Settings, Auto Mode.</li>
-  <li><strong>The knobs.</strong> They change grind size and ratio only. Everything else is app-only.</li>
-</ul>
-<p>The app can also share a recipe as a link, so you can send one to a friend.</p>
-</div>
-
-<h2 id="builder">Recipe builder</h2>
-<p><strong>This page cannot talk to your machine.</strong> No website can. Build the numbers here, then type them into the xBloom app.</p>
-
+<details id="builder"><summary><h2>Build one by hand</h2></summary>
 <label for="preset">Load a preset</label>
 <select id="preset">
   <option value="">Choose one...</option>
@@ -337,88 +249,12 @@ footer a{color:var(--accent)}
 
 <h3>Saved recipes</h3>
 <div id="savedList"></div>
+</details>
 
-<div class="card">
-<h3>Enter it in the app</h3>
-<p>Type these numbers into the xBloom app, then send them to the machine. <a href="#sync">Put a recipe on your machine</a> has the steps.</p>
-</div>
-
-<h2 id="sync">Put a recipe on your machine</h2>
-<p>You made a recipe on the recipe page or in the builder above. Here is how it gets to the machine.</p>
-
-<div class="card">
-<h3>The everyday way (any xBloom, any phone)</h3>
-<ol>
-  <li>On the recipe page, tap <strong>Copy</strong>. The whole recipe is now on your clipboard as plain text.</li>
-  <li>Open the xBloom app.</li>
-  <li>Make a new recipe.</li>
-  <li>Set grind, ratio and dose first. xBloom's own instructions set these three before anything else.</li>
-  <li>Add the pours one at a time from the copied text, until all the water is used. Type each pour's own temperature.</li>
-  <li>Save the recipe.</li>
-  <li>Stand next to the machine with your phone. Find the recipe you saved, tap it, then tap Start. The app sends it over Bluetooth.</li>
-</ol>
-<p class="note">The copied text starts with three header lines: name and machine, then dose, ratio and water, then grind, RPM, temperature, flow and pattern. After that, each pour has its own line with its own temperature.</p>
-</div>
-
-<div class="card">
-<h3>Faster, if you have a Mac or an Android phone</h3>
-<p>Open the recipe page in Chrome and tap <strong>Send to machine</strong>. Chrome shows a list of nearby machines. Pick yours. Then press the right knob on the machine to brew.</p>
-<p class="tip">Tip: this was tested on the Studio. Nobody has tried it on an Original, so it may not work there.</p>
-</div>
-
-<div class="card">
-<h3>Studio only: one-press brewing</h3>
-<p>The Studio keeps three recipes on board, in slots A, B and C. Each one brews with a single press, with no phone.</p>
-<p>To replace a slot from the app, go to Settings, Auto Mode, Auto Mode Recipe, choose the slot, replace it, then tap Sync. To replace all three from the recipe page, use its <strong>Auto Mode slots</strong> block.</p>
-<p>Press the middle knob three times to switch between Auto Mode and Pro Mode.</p>
-</div>
-
-<div class="card">
-<h3>If it does not work</h3>
-<ul>
-  <li>Turn Bluetooth on and keep the phone close to the machine.</li>
-  <li>Connect one phone or computer at a time. Press the right knob three times to drop the phone that is connected now.</li>
-  <li>Update the xBloom app. Auto Mode needs app version 2.0.0 or later.</li>
-  <li>Wake the machine and check that the tank has water.</li>
-</ul>
-</div>
-
-<h2 id="fix">Fix the cup</h2>
-<p><strong>One change at a time.</strong> Move 3-5 grind settings per step, brew again, and taste before you touch anything else.</p>
-
-<div class="scroll">
-<table>
-<tr><th>Taste</th><th>Cause</th><th>Fix</th></tr>
-<tr><td>Sour, sharp, thin</td><td>Under-extracted</td><td>Grind 3-5 settings finer, or raise the temperature.</td></tr>
-<tr><td>Bitter, harsh, drying</td><td>Over-extracted</td><td>Grind 3-5 settings coarser, or drop 2-3 &deg;C.</td></tr>
-<tr><td>Flat, weak, no sweetness</td><td>Ratio too wide</td><td>Try 1:15 instead of 1:16 before touching the grind.</td></tr>
-<tr><td>Muddy, heavy, unclear</td><td>Too many fines, or too much agitation</td><td>Grind coarser, raise RPM toward 120, cut the agitation.</td></tr>
-<tr><td>Too thin in body</td><td>Grind too clean</td><td>Drop RPM toward 60 for a wider particle spread.</td></tr>
-</table>
-</div>
-
-<div class="card">
-<h3>Channeling</h3>
-<p>Water carves one fast path through the bed and skips the rest, so the cup tastes sour and bitter at once. Level the bed, switch the pattern from centered to spiral or circular, and cut the agitation.</p>
-</div>
-
-<div class="card">
-<h3>Stalled drawdown</h3>
-<p>The bed will not drain. Grind coarser, cut the agitation, and lower the dose so the bed sits shallower.</p>
-</div>
-
-<div class="card">
-<h3>WAIT, or "Paused, Resume On Device"</h3>
-<p>This is overflow protection, not a fault. Remove the scale's factory tape, put the cup down before grinding starts, keep it off the machine wall, never lift it mid-brew, and set the correct cup type in the app. Do not use an espresso grind for pour-over.</p>
-</div>
-
-<div class="card">
-<h3>Grinder overheating</h3>
-<p>Keep each grind under 30 seconds, and wait 60 seconds between grinds.</p>
-</div>
+</main>
 
 <footer>
-<h3>Sources</h3>
+<details><summary>Sources</summary>
 <ul>
 <li><a href="https://tbdxsupport.zendesk.com/hc/en-us/articles/25198204646939-Getting-started">xBloom help centre: Getting started (Studio manual and spec table)</a></li>
 <li><a href="https://tbdxsupport.zendesk.com/hc/en-us/articles/25198266531355-Three-Creative-Modes">xBloom help centre: Three Creative Modes</a></li>
@@ -429,10 +265,9 @@ footer a{color:var(--accent)}
 <li><a href="https://thebasicbarista.com/en-us/blogs/article/xbloom-studio-grind-size-guide">Basic Barista: xBloom Studio grind size guide</a></li>
 <li><a href="https://coffeegeek.co/equipment/coffee-machines/pour-over/test-xbloom-studio">CoffeeGeek: xBloom Studio test</a></li>
 </ul>
-<p>Not affiliated with xBloom.</p>
+</details>
+<p class="note">Not affiliated with xBloom.</p>
 </footer>
-
-</main>
 
 <script>
 var $ = function(id){ return document.getElementById(id); };
@@ -484,11 +319,11 @@ function pourRow(p, i){
   d.className = 'pour';
   d.innerHTML =
     '<div class="head"><span>' + (i === 0 ? 'Bloom (pour 1)' : 'Pour ' + (i + 1)) + '</span>' +
-    '<button type="button" class="ghost" data-del="' + i + '">Remove</button></div>' +
-    '<div class="row"><div><label>Volume (ml)</label>' +
-    '<input type="number" inputmode="decimal" step="1" min="0" data-f="vol" data-i="' + i + '" value="' + p.vol + '"></div>' +
-    '<div><label>Pause after (s)</label>' +
-    '<input type="number" inputmode="decimal" step="1" min="0" data-f="pause" data-i="' + i + '" value="' + p.pause + '"></div></div>' +
+    '<button type="button" class="ghost" data-del="' + i + '" aria-label="Remove pour ' + (i + 1) + '">Remove</button></div>' +
+    '<div class="row"><div><label>Volume (ml)' +
+    '<input type="number" inputmode="decimal" step="1" min="0" data-f="vol" data-i="' + i + '" value="' + p.vol + '"></label></div>' +
+    '<div><label>Pause after (s)' +
+    '<input type="number" inputmode="decimal" step="1" min="0" data-f="pause" data-i="' + i + '" value="' + p.pause + '"></label></div></div>' +
     '<div class="checks"><label><input type="checkbox" data-f="before" data-i="' + i + '"' + (p.before ? ' checked' : '') + '> Agitate before</label>' +
     '<label><input type="checkbox" data-f="after" data-i="' + i + '"' + (p.after ? ' checked' : '') + '> Agitate after</label></div>';
   return d;
@@ -637,6 +472,14 @@ $('share').addEventListener('click', function(){
 applyModel();
 loadPreset('baseline');
 renderSaved();
+
+// A link to an anchor inside a closed <details> opens it.
+function openTarget(){
+  var e = $(location.hash.slice(1)), d = e && e.closest('details');
+  if (d) { d.open = true; e.scrollIntoView(); }
+}
+addEventListener('hashchange', openTarget);
+openTarget();
 </script>
 </body>
 </html>
