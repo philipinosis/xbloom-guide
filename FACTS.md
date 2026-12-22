@@ -1,6 +1,6 @@
 # xBloom fact sheet
 
-Compiled 2026-09-01. Every number below carries the URL it came from. Numbering in
+Updated 2026-12-21. First compiled 2026-09-01. Every number below carries the URL it came from. Numbering in
 brackets points to the Sources list at the end. Anything I could not confirm from a
 fetched page is marked UNVERIFIED.
 
@@ -18,7 +18,7 @@ Both models are listed for sale on xbloom.com today.
 |---|---|---|
 | Price (xbloom.com, 2026-09-01) | $799.00 [21] | $599.00 [20] |
 | Grinder | 48 mm conical steel burrs, 30 settings [28] | 48 mm burrs, 80 settings, 18.75 µm per step [1] |
-| Grinder RPM control | UNVERIFIED (no source found) | 60-120 RPM, 10 RPM steps, default 120 [1] |
+| Grinder RPM control | UNVERIFIED. No source shows a control, but xBloom's hub lists an RPM on Original recipes [33] | 60-120 RPM, 10 RPM steps, default 120 [1] |
 | Water temperature | Up to 95 °C / 203 °F. UNVERIFIED lower bound [see note] | 40-98 °C / 104-208 °F at the spout, plus RT and BP [1][2] |
 | Water tank | 700 ml / 23.67 oz [28] | 946 ml / 32 oz [1] |
 | Plumb-in water line | Not documented [28] | Yes. Tank or tap, switchable in the app [3][10] |
@@ -60,9 +60,9 @@ The app's real field names, taken from the share-page JavaScript bundle [31]:
 | Parameter | Original range | Studio range | Unit | Notes | Source |
 |---|---|---|---|---|---|
 | Dose | Fixed 15 g in Recipe-Edit | 5-18 g | g | Original's lock is from a 2024 release note; UNVERIFIED whether still true. Studio's 5-18 g is the Omni Dripper 2 spec, not a stated app limit. One reviewer says the app slider stops at 18 g and 25 g needs a workaround | [7][1][16][25] |
-| Grind size | 1-30 | 1-80 | integer step | Studio: 1 = fine (espresso), 80 = coarse (French press, cold brew). 18.75 µm per step, about 180 µm at 1 and 1050 µm at 80 | [28][1][2][24] |
+| Grind size | 1-30 | 1-80 | integer step | Studio: 1 = fine (espresso), 80 = coarse (French press, cold brew). 18.75 µm per step, about 180 µm at 1 and 1050 µm at 80. The two figures do not agree: 79 steps of 18.75 µm is 1,481 µm, not 870. One of them is wrong. Work in steps, not microns | [28][1][2][24][41] |
 | Grind on/off | Yes ("Grinding Off") | Yes. Turn left knob fully right to show OFF | boolean | Lets you brew pre-ground coffee | [9][2] |
-| Grinder RPM | UNVERIFIED | 60-120, step 10 | RPM | Default 120. Low RPM = wider particle spread and more body. High RPM = cleaner cup | [1][23][25] |
+| Grinder RPM | UNVERIFIED (Unknown 10) | 60-120, step 10 | RPM | Default 120. Low RPM = wider particle spread and more body. High RPM = cleaner cup | [1][23][25] |
 | Water temperature | up to 95 | 40-98, plus RT and BP | °C | Step is 1 °C. RT = room temperature, BP = boiling point. Heater itself runs 40-100 °C. Set per pour, not just per recipe | [28][1][2][25] |
 | Number of pours | Supported since app v1.0.15 | up to 9 | count | A v1.0.14 release note reads "Limit recipe to a maximum of 9 pours". One review says 10. Treat 9 as the documented cap | [9][8][27] |
 | Per-pour volume | UNVERIFIED | UNVERIFIED min/max | ml or g | Real recipes show 30-120 ml per pour. Total is capped by the 500 ml brewer limit and by dripper headroom | [26][2] |
@@ -70,7 +70,7 @@ The app's real field names, taken from the share-page JavaScript bundle [31]:
 | Ratio | Adjustable | Adjustable | 1:N | Set before brewing. Changing it moves the difference into the final pour unless you edit the pours | [25] |
 | Flow rate | UNVERIFIED | 3.0-3.5, step 0.1 | ml/s | App only. The knobs cannot set it. A review wished for 2-8 ml/s; that is not a spec | [2][25][26] |
 | Pour pattern | Yes | Centered / Spiral / Circular | enum | Centered = straight down in one spot. Spiral = centre outward, then outer edge inward. Circular = largest radius only | [2] |
-| Pause after pour (`pausing`) | UNVERIFIED | UNVERIFIED min/max | s | Real recipes show 0, 17, 21 and 26 s. Bloom rest is normally 30-45 s | [26][23][22] |
+| Pause after pour (`pausing`) | UNVERIFIED | UNVERIFIED min/max | s | Real recipes show 0, 17, 21 and 26 s. Sources disagree on the bloom rest: 11-12 s in xBloom's presets [5], 22 s in its Poma recipe [34], 30-45 s in its blog [22] and The Basic Barista's guide [23] | [26][23][22][5][34] |
 | Agitation before pour | Available | `isEnableVibrationBefore` | boolean | The dock arm shakes the dripper side to side | [31][25] |
 | Agitation after pour | Available | `isEnableVibrationAfter` | boolean | Same mechanism | [31][25] |
 | Vibration amplitude | Set in app | Set in app | UNVERIFIED scale | "Set dock arm vibration amplitude" added in app v1.0.11 / v1.0.15. It is a machine-level setting, not a per-pour one. The number of levels is UNVERIFIED | [7] |
@@ -146,13 +146,16 @@ disconnects the current user so a new phone can pair [1].
 
 ### xBloom's own Auto Mode presets
 
-xBloom ships three presets keyed to roast level: A light, B medium, C dark [12]. The
-exact parameter values live behind the three share links above, which I could not decode
-into plain numbers. Marked UNVERIFIED.
+xBloom ships three presets keyed to roast level: A light, B medium, C dark [12]. The three
+share links above decode to grind 63, 65 and 68 at 120 RPM [5]. All use 15 g, 1:16 and four
+pours. They are tagged for the xPod, so the Omni may need different numbers.
 
-### xBloom's published filter baseline (Copilot mode)
+xBloom's recipe hub: 13 of its hot 15 g Studio recipes for the Omni dripper have a median grind of 56 [33].
 
-From xBloom's own Basic Barista guide [23]:
+### The Basic Barista's filter baseline (Copilot mode)
+
+From The Basic Barista, a retailer [23]. Its grind is much finer than xBloom's own recipes
+above. This site used it until v8:
 
 - Dose 15 g
 - Ratio 1:16, so 240 ml total water
@@ -184,8 +187,8 @@ Colombia Finca Milan, as shown in the app [26]:
 
 CoffeeGeek reports the chart printed under the Studio's water tank cap as espresso 1-15,
 Aeropress 15-40, pour-over 30-70, French press 55-80 [26]. The two charts disagree.
-Basic Barista's is the tighter and more recent guide; xBloom's on-machine chart is
-broader. Show a range, not a single number.
+xBloom's own 15 g Studio recipes for the Omni run 51-70 [33], which fits the on-machine chart and not
+The Basic Barista's.
 
 ### Roast-level grind adjustment [24]
 
@@ -197,12 +200,70 @@ broader. Show a range, not a single number.
 xBloom's own guidance: 1:16 standard, 1:15 or 1:14 for a stronger cup, 1:17 or 1:18 for
 a lighter one. The common specialty band is 1:15 to 1:17.
 
+### Recipe formula (v8)
+
+The engine is `engine.js`. Eleven golden cases for its tests are in the plan,
+`BRIEF_v8_factor_engine.md`, which is not in the public repo.
+
+**Baseline.** Studio, medium roast, 15 g, 1:16, 91 °C, grind 56 at 120 RPM. The grind is the hub
+median [33]. The default speed is 100 RPM, so the default grind is 55.
+
+**Factors.** Grind is in Studio steps. "+" is coarser. Grade A is measured or peer-reviewed. B is
+consistent practice from named professionals or xBloom. C is a single opinion or our own
+inference. "B/C" means the direction is B and the size is C.
+
+| Factor | Grind | Temperature | Other effect | Grade |
+|---|---|---|---|---|
+| Light roast | -2 | +3 °C | | B [5] |
+| Medium-light roast | -1 | +2 °C | | C, between presets [5] |
+| Medium-dark roast | +2 | -1 °C | | C, between presets [5] |
+| Dark roast | +3 | -2 °C | | B [5] |
+| Natural or honey | 0 | -1 °C | | C [39] |
+| Experimental (anaerobic, co-ferment and similar) | +1 | -2 °C | Replaces the natural offset. Heat falls through the brew | Heat B [37], grind C |
+| Wet-hulled | +1 | 0 | | C [39] |
+| Decaf | +2 | -2 °C | | Grind B/C [38], heat C [39] |
+| Ethiopian | +2 | 0 | Counts once with decaf | B/C [38]. One lab study found no origin effect [43] |
+| Grown at 1,700 m or higher | -1 | +1 °C | Light to medium only. No extra heat under 14 days off roast | C [39][40] |
+| Grown under 1,200 m | +1 | -1 °C | Light to medium only | C [39][40] |
+| Under 7 days off roast | 0 | -2 °C | One pour fewer, 45 s bloom rest | B/C [36], rest C |
+| 7 to 13 days off roast | 0 | -1 °C | 40 s bloom rest | B/C [36], rest C |
+| Over 42 days off roast | 0 | 0 | One pour more | B [36] |
+| 18 g dose | +2 | 0 | | B/C [38] |
+| Clean, balanced or full cup | 0, -1, -2 | 0 | 120, 100 or 80 RPM | C [25] |
+| Iced | -4 | +2 °C | 37% of the water is ice | Ice B [35], grind and heat B/C [35] |
+
+**Caps.** The heat offsets sum to -5 to +4 °C at most, and the result stays at 86-95 °C. The bean
+offsets for grind sum to ±6 at most. Dose, RPM and iced come on top. Final grind stays at 30-75 on
+the Studio and 10-30 on the Original. The caps are our choice (C).
+
+**Original.** Original grind = 26 + (Studio grind - 59.5) / 2.7, rounded. The formula ties the two
+machines' xPod medians together [33]. The 2.7 is our inference (C). The dose and RPM offsets do not apply.
+
+**Pours.**
+
+- Hot recipes have four pours, or five for a full cup [42]. Age moves the count by one, within 3-5.
+- The bloom is 3.3 times the dose: 50 ml for 15 g. A clean cup uses 3.7 and a full cup 3.0.
+- The bloom gets one shake and rests 30 s. Later pours shrink, except in a full cup, and rest 15 s.
+- Flow is 3.0 ml/s and the pattern is spiral.
+- Each pour has its own temperature, set against the recipe temperature. The bloom, second pour
+  and last pour shift by -1, +1, -1 °C for light and dark roasts, +1, 0, -1 for medium, and
+  +2, +1, -1 for experimental coffees.
+
+**Iced.** 37% of the total water is ice in the cup. Three pours carry the rest, and the bloom is twice
+the dose.
+
+**Strength.** 1:17 lighter, 1:16 standard, 1:15 stronger. Iced uses 1:16, 1:15 and 1:14, ice included.
+
+**Taste memory.** When you press "Just right" after a taste correction, the page stores how far you
+moved grind and heat. The next recipe for that machine starts from the median of your last five
+corrections, or half of the only one.
+
 ---
 
 ## Brewing theory for beginners
 
-Short version, all of it mainstream specialty-coffee consensus and all of it echoed on
-xBloom's own pages [22][23][24].
+Short version, all of it mainstream specialty-coffee consensus and all of it echoed by
+xBloom's blog [22] and The Basic Barista [23][24].
 
 **Extraction.** Hot water dissolves solids out of ground coffee. Pull too little and the
 cup is sour, thin and salty. Pull too much and it is bitter, harsh and drying. Everything
@@ -212,12 +273,13 @@ below is a lever on how much you pull.
 water down, so they extract more. Coarser grounds extract less and drain faster. Change
 grind before you change anything else.
 
-**Water temperature.** Hotter water dissolves more, faster. xBloom's baseline is
-90-93 °C [23]; their blog says about 93 °C [22]. Lower it 2-3 °C to soften a harsh cup.
+**Water temperature.** Hotter water dissolves more, faster. The Basic Barista's baseline is
+90-93 °C [23]; xBloom's blog says about 93 °C [22]. Lower it 2-3 °C to soften a harsh cup.
 
 **Bloom.** Fresh coffee holds carbon dioxide from roasting. That gas pushes water away
 and makes extraction uneven. Wetting the grounds with roughly twice their weight in water
-and waiting 30-45 seconds lets the gas escape [22]. On the xBloom this is simply the
+and waiting 30-45 seconds lets the gas escape [22]. xBloom's own presets use a bigger bloom and
+wait only 11-12 seconds [5]. On the xBloom this is simply the
 first pour in the recipe.
 
 **Agitation.** Stirring or shaking the bed mixes water through the grounds and raises
@@ -236,7 +298,7 @@ Original does not [27].
 
 ## Dial-in and troubleshooting rules
 
-### Taste-driven rules, from xBloom's own guide [23][24]
+### Taste-driven rules, from The Basic Barista [23][24]
 
 | Symptom | Cause | Fix |
 |---|---|---|
@@ -319,6 +381,17 @@ Help Center API (item 32) because the HTML pages return 403.
 30. https://apps.apple.com/us/app/xbloom-coffee/id6473127142 — app version history, supported machines, tea recipes
 31. https://share-h5.xbloom.com/assets/Home-N9kunfWn.js — the share page's own JavaScript; source of the real API field names
 32. https://tbdxsupport.zendesk.com/api/v2/help_center/en-us/articles.json — the API used to read all 107 help centre articles
+33. https://collective.xbloom.com/ (xBloom's recipe hub; one page of 50 official recipes, read 2026-12-21)
+34. https://xbloom.com/blogs/news/poma-coffee-cold-washed-h1-denmark-xbloom (a Studio recipe with a 22 s bloom rest)
+35. https://xbloom.com/blogs/news/iced-coffee-brewing-methods (xBloom's iced ratio, ice share and temperature)
+36. https://lacabra.com/pages/resting-coffee (a roaster's recipes by days off roast)
+37. https://perfectdailygrind.com/2022/11/should-you-brew-experimentally-processed-coffees-differently/ (Onyx and ONA on anaerobic coffee)
+38. https://www.scottrao.com/blog/how-to-choose-a-grind-setting (dose, RPM, Ethiopian and decaf grind)
+39. https://avshyz.github.io/brewlingo/recipe.html (temperature by altitude and process; anonymous, cites nothing)
+40. https://www.papelespresso.com/?p=36844 (altitude and density; no numbers)
+41. https://honestcoffeeguide.com/xbloom-studio-grind-settings/ (repeats the 180-1050 µm range)
+42. https://honestcoffeeguide.com/brew-recipes/tetsu-kasuya-4-6-method/ (pour count and strength, second-hand)
+43. https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4834475/fullTextXML (Uman et al. 2016, particle size of four coffees)
 
 Blocked, for the record. `manuals.plus/xbloom/fw-01a-coffee-machine-manual` and
 `device.report/manuals/xBloom-coffee-machine-user-manual` both return 403 to fetchers.
@@ -392,7 +465,7 @@ The server (`server/xbloom_api.py`) picks its upstream once, at startup:
 
 ### 4. Rules in the page
 
-If no model answers, the page builds the recipe itself. The rules come from this fact sheet.
+If no model answers, `engine.js` builds the recipe in the page. See Recipe formula (v8).
 
 ### Honesty
 
@@ -586,7 +659,7 @@ meaning open.
 - What command `0x1FA8` really sets, cup weight or stage temperature. matthewnitschke gives a
   third set of numbers in `recipe-setup.md`, 90 and 40, which contradicts the 110 and 90 in its
   own `load-sequence.md`. We send the HCI capture, 110/90 for the Omni dripper.
-- RPM 0 on a spiral first pour. Original recipes have no RPM, so we send 0. matthewnitschke
+- RPM 0 on a spiral first pour. This site's Original recipes carry no RPM, so we send 0. matthewnitschke
   says RPM 0 is valid only with a centered pattern, and Janczykkkko's validator rejects it
   outright.
 - Pour temperatures from 96 to 98 C. Only brAzzi64's range reaches that high.
@@ -787,7 +860,8 @@ access-control-max-age: 3600
 - Which pattern code means which pour shape. Three sources give three tables.
 - Whether `adaptedModel: 2` works for a Studio, or hides the recipe.
 - The accepted `grinderSize` range. 1 to 80, 40 to 120 and 1 to 150 are all claimed.
-- What `rpm` an Original recipe should carry. The Original has no RPM control. We send 120.
+- What `rpm` an Original recipe should carry. No source shows an RPM control
+  on that machine. xBloom's hub lists an RPM on Original recipes, 120 on 17 of 21 [33]. We send 120.
 - Whether `cupType: 2` shows as Omni. Every readable preset is `cupType: 1`.
 - Whether `theSubsetId: 0`, `subSetType: 2` and `appPlace: [4]` are right for a user recipe. No
   read echoes any of the three.
@@ -816,7 +890,8 @@ Ranked by how much they matter to the recipe-builder form.
 1. **Per-pour volume min and max.** No published limit. Observed values run 30-120 ml.
    The practical ceiling is the Omni Dripper 2's 160 ml headroom and the brewer's 500 ml
    total. Suggest the form accept 5-160 ml per pour and validate the sum against 500 ml.
-2. **Pause duration min and max.** No published limit. Observed 0-45 s. Tea recipes go to
+2. **Pause duration min and max.** No published limit. Observed 0-45 s. The right bloom rest is
+   also open: sources run from 11 to 45 s [5][34][22][23]. Tea recipes go to
    360 s, so the firmware clearly handles long waits [11].
 3. **Vibration amplitude scale.** Documented as a feature, never as a set of values.
    Number of levels, units and default all unknown [7].
@@ -825,10 +900,12 @@ Ranked by how much they matter to the recipe-builder form.
    at 18 g [25].
 5. **The Original's temperature floor**, and whether its recipe editor still locks dose at
    15 g in current app versions. The lock is from a 2024 release note [7].
-6. **The three Auto Mode presets' actual parameter values.** They are published only as
-   share links [5]. Opening them in the xBloom app would reveal the numbers.
+6. **The three Auto Mode presets' actual parameter values.** Closed. See Starting recipes.
 7. **QR code sharing.** Share links exist. Whether the app renders them as QR codes is
    unconfirmed.
 8. **Max pour count on the Original**, and whether the Studio's cap is 9 or 10 [8][27].
 9. **Whether the Original is still in production**, as opposed to still in stock.
-10. **Grinder RPM control on the Original.** No source says it exists.
+10. **Grinder RPM control on the Original.** No source says it exists. xBloom's hub lists an RPM on
+    Original recipes, which may be a filler value [33].
+11. **Microns per grind step.** The 18.75 µm step and the 180-1050 µm range cannot both be right
+    [1][24][41].

@@ -100,13 +100,14 @@ footer a{color:var(--accent)}
 
 <div class="card">
 <h3>Your first brew</h3>
-<p class="note">xBloom's own published filter baseline, via the Basic Barista Copilot guide.</p>
+<p class="note">The Recipe Advisor's Studio baseline for a medium roast, set from xBloom's own recipes.</p>
 <ol>
   <li>Weigh 15 g of beans. Use a ratio of 1:16, so 240 ml of water.</li>
-  <li>Set grind 35-40, grinder 90 RPM, water 90-93 &deg;C, pour pattern spiral.</li>
-  <li>Pour 1 (the bloom): 45 ml. Rest 30-45 s.</li>
-  <li>Pour 2: 100 ml.</li>
-  <li>Pour 3: 95 ml. Drink it, then change one thing next time.</li>
+  <li>Set grind 55, grinder 100 RPM, water 91 &deg;C, pour pattern spiral.</li>
+  <li>Pour 1 (the bloom): 50 ml. Shake after it. Rest 30 s.</li>
+  <li>Pour 2: 70 ml. Rest 15 s.</li>
+  <li>Pour 3: 65 ml. Rest 15 s.</li>
+  <li>Pour 4: 55 ml. Drink it, then change one thing next time.</li>
 </ol>
 </div>
 
@@ -148,7 +149,7 @@ footer a{color:var(--accent)}
 <tr><td>Cold brew</td><td>800-1050</td><td>33-80</td></tr>
 </table>
 </div>
-<p class="note">The chart printed under the Studio's tank cap is broader than this one. Treat both as ranges, not answers.</p>
+<p class="note">This chart is The Basic Barista's. xBloom's own Studio pour-over recipes are coarser, mostly 51-70, and this guide follows them.</p>
 <p class="tip">Tip: move 3-5 settings at a time. Smaller moves are hard to taste.</p>
 </div>
 
@@ -156,14 +157,14 @@ footer a{color:var(--accent)}
 <h3>Grinder RPM (Studio only)</h3>
 <p>How fast the burrs turn. It changes the spread of particle sizes.</p>
 <p>Range: 60-120 RPM in steps of 10. Low speed gives a wider spread and more body. High speed gives a cleaner cup.</p>
-<p class="tip">Tip: 90 RPM is a fair middle. Go to 120 if the cup tastes muddy.</p>
+<p class="tip">Tip: 100 RPM is a fair middle. Go to 120 if the cup tastes muddy.</p>
 </div>
 
 <div class="card">
 <h3>Water temperature</h3>
 <p>How hot the water hits the coffee. Hotter pulls more out.</p>
 <p>Range on the Studio: RT (room temperature), then 40-98 &deg;C in 1 &deg;C steps, then BP (boiling point). The Original goes up to 95 &deg;C. You can set a different temperature for each pour.</p>
-<p class="tip">Tip: 92 &deg;C suits most filter coffee. Drop 2-3 &deg;C if it bites.</p>
+<p class="tip">Tip: 91 &deg;C suits a medium roast. Drop 2-3 &deg;C if it bites.</p>
 </div>
 
 <div class="card">
@@ -177,14 +178,14 @@ footer a{color:var(--accent)}
 <h3>Number of pours</h3>
 <p>How many times the machine adds water. The first pour is the bloom. There is no separate bloom setting.</p>
 <p>Range: up to 9 pours.</p>
-<p class="tip">Tip: three pours cover almost everything. More pours mostly slow the brew down.</p>
+<p class="tip">Tip: four pours cover almost everything. More pours mostly slow the brew down.</p>
 </div>
 
 <div class="card">
 <h3>Per-pour volume</h3>
 <p>How much water each pour adds, in millilitres. The volumes must add up to your total water.</p>
 <p>Range: xBloom publishes no limit. Real recipes run 30-120 ml per pour. The dripper holds about 160 ml of liquid, and the Studio's brewer takes about 500 ml per brew from the app.</p>
-<p class="tip">Tip: bloom with roughly twice the coffee weight, so about 30 ml for a 15 g dose. 45 ml also works.</p>
+<p class="tip">Tip: bloom with about 3.3 times the coffee weight, so 50 ml for a 15 g dose.</p>
 </div>
 
 <div class="card">
@@ -208,7 +209,7 @@ footer a{color:var(--accent)}
 <div class="card">
 <h3>Pause after pour</h3>
 <p>How long the machine waits before the next pour, in seconds.</p>
-<p>Range: no published limit. Real recipes show 0 to about 26 s. A bloom rest is normally 30-45 s.</p>
+<p>Range: no published limit. Real recipes show 0 to about 26 s. This guide rests the bloom for 30 s.</p>
 <p class="tip">Tip: give the bloom its rest. Later pauses can be short or zero.</p>
 </div>
 
@@ -242,7 +243,7 @@ footer a{color:var(--accent)}
 <label for="preset">Load a preset</label>
 <select id="preset">
   <option value="">Choose one...</option>
-  <option value="baseline">xBloom baseline (3 pours)</option>
+  <option value="baseline">Baseline (4 pours)</option>
   <option value="colombia">Four-pour example (Colombia)</option>
   <option value="light">Light roast starting point</option>
   <option value="medium">Medium roast starting point</option>
@@ -287,7 +288,7 @@ footer a{color:var(--accent)}
 <div class="row">
   <div>
     <label for="grind">Grind (<span id="grindMax">1-80</span>)</label>
-    <input id="grind" type="number" inputmode="decimal" step="1" min="1" max="80" value="38">
+    <input id="grind" type="number" inputmode="decimal" step="1" min="1" max="80" value="55">
   </div>
   <div id="rpmBox">
     <label for="rpm">Grinder RPM</label>
@@ -352,11 +353,11 @@ footer a{color:var(--accent)}
   <li>Open the xBloom app.</li>
   <li>Make a new recipe.</li>
   <li>Set grind, ratio and dose first. xBloom's own instructions set these three before anything else.</li>
-  <li>Add the pours one at a time from the copied text, until all the water is used.</li>
+  <li>Add the pours one at a time from the copied text, until all the water is used. Type each pour's own temperature.</li>
   <li>Save the recipe.</li>
   <li>Stand next to the machine with your phone. Find the recipe you saved, tap it, then tap Start. The app sends it over Bluetooth.</li>
 </ol>
-<p class="note">The copied text puts every global number on the first two lines, then the pours in order.</p>
+<p class="note">The copied text starts with three header lines: name and machine, then dose, ratio and water, then grind, RPM, temperature, flow and pattern. After that, each pour has its own line with its own temperature.</p>
 </div>
 
 <div class="card">
@@ -444,10 +445,10 @@ var pours = [];
   for (var c = 40; c <= 98; c++) t.push(String(c));
   t.push('BP');
   $('temp').innerHTML = t.map(function(v){
-    return '<option' + (v === '92' ? ' selected' : '') + '>' + v + '</option>';
+    return '<option' + (v === '91' ? ' selected' : '') + '>' + v + '</option>';
   }).join('');
   var r = '';
-  for (var n = 60; n <= 120; n += 10) r += '<option' + (n === 90 ? ' selected' : '') + '>' + n + '</option>';
+  for (var n = 60; n <= 120; n += 10) r += '<option' + (n === 100 ? ' selected' : '') + '>' + n + '</option>';
   $('rpm').innerHTML = r;
   var f = '';
   for (var i = 30; i <= 35; i++) f += '<option>' + (i / 10).toFixed(1) + '</option>';
@@ -517,16 +518,16 @@ function setPours(list){ pours = list.map(function(p){
   return { vol: p.vol, pause: p.pause || 0, before: !!p.before, after: !!p.after }; }); renderPours(); }
 
 var PRESETS = {
-  baseline: { grind: 38, rpm: 90, temp: '92', ratio: 16, dose: 15, roast: 'medium',
-    pours: [{vol:45,pause:40},{vol:100,pause:0},{vol:95,pause:0}] },
+  baseline: { grind: 55, rpm: 100, temp: '91', ratio: 16, dose: 15, roast: 'medium',
+    pours: [{vol:50,pause:30,after:true},{vol:70,pause:15},{vol:65,pause:15},{vol:55,pause:0}] },
   colombia: { grind: 60, rpm: 60, temp: '95', ratio: 17, dose: 15, roast: 'medium',
     pours: [{vol:45,pause:17},{vol:30,pause:21},{vol:120,pause:26},{vol:60,pause:0}] },
-  light: { grind: 35, rpm: 90, temp: '93', ratio: 16, dose: 15, roast: 'light',
-    pours: [{vol:45,pause:40},{vol:100,pause:0},{vol:95,pause:0}] },
-  medium: { grind: 38, rpm: 90, temp: '92', ratio: 16, dose: 15, roast: 'medium',
-    pours: [{vol:45,pause:40},{vol:100,pause:0},{vol:95,pause:0}] },
-  dark: { grind: 43, rpm: 90, temp: '90', ratio: 16, dose: 15, roast: 'dark',
-    pours: [{vol:45,pause:40},{vol:100,pause:0},{vol:95,pause:0}] }
+  light: { grind: 53, rpm: 100, temp: '94', ratio: 16, dose: 15, roast: 'light',
+    pours: [{vol:50,pause:30,after:true},{vol:70,pause:15},{vol:65,pause:15},{vol:55,pause:0}] },
+  medium: { grind: 55, rpm: 100, temp: '91', ratio: 16, dose: 15, roast: 'medium',
+    pours: [{vol:50,pause:30,after:true},{vol:70,pause:15},{vol:65,pause:15},{vol:55,pause:0}] },
+  dark: { grind: 58, rpm: 100, temp: '89', ratio: 16, dose: 15, roast: 'dark',
+    pours: [{vol:50,pause:30,after:true},{vol:70,pause:15},{vol:65,pause:15},{vol:55,pause:0}] }
 };
 
 function loadPreset(k){
