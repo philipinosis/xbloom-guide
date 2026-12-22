@@ -370,7 +370,7 @@
     return out;
   }
 
-  const XENG = { read, recipe, notes, iceFor, brewTime, rescale, BAND };
+  const XENG = { read, recipe, notes, iceFor, brewTime, rescale, BAND, day: dayNumber };
   if (typeof window !== "undefined") window.XENG = XENG;
   if (typeof module !== "undefined") module.exports = XENG;
 })();

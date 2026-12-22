@@ -1,8 +1,10 @@
 # xbloom-api
 
+Updated 2026-12-21
+
 Recipe backend for the xBloom guide page. Python 3.12 standard library only, one file.
 
-Keep `recipe.html` beside `xbloom_api.py` or one directory above it. The server reads the page once at startup. Start it with `run.sh`, which loads credentials and then launches the server. Check it with `curl localhost:8018/health`, which answers `ok`.
+Keep `recipe.html`, `engine.js`, `ble.js` and `cloud.js` beside `xbloom_api.py` or one directory above it. The page cannot build a recipe without `engine.js`. The server reads these files once at startup, so restart it after you copy new ones. Start it with `run.sh`, which loads credentials and then launches the server. Check it with `curl localhost:8018/health`, which answers `ok`.
 
 The server picks one upstream at startup and keeps it until restart:
 
@@ -24,4 +26,17 @@ Environment:
 - `XBLOOM_API_KEY`. Optional shared secret. When set, `POST /recipe` needs the header `x-xbloom-key` with the same value, or it answers 401. Unset, the route stays open. `/health`, `/upstream` and the pages stay open either way. `run.sh` exports it from `~/.claude-env`. The server never logs the key or the header.
 - `PORT` (default `8018`). The server binds `0.0.0.0`.
 
-Routes: `POST /recipe` returns one clamped recipe as JSON. `GET /` and `GET /recipe.html` serve the recipe page. `GET /index.html` serves the guide page. A query string is ignored, so `/?mock=1` still serves the page. `GET /health` returns `ok`. `GET /upstream` returns `{"upstream": "anthropic"}` (or `claude-cli`, `openclaw`) without a model call. Each IP gets 30 recipes per hour.
+Routes: `POST /recipe` returns one clamped recipe as JSON. `GET /` and `GET /recipe.html` serve the recipe page. `GET /index.html` serves the guide page. `GET /engine.js`, `/ble.js` and `/cloud.js` serve the page's scripts. A query string is ignored, so `/?mock=1` still serves the page. `GET /health` returns `ok`. `GET /upstream` returns `{"upstream": "anthropic"}` (or `claude-cli`, `openclaw`) without a model call. Each IP gets 30 recipes per hour.
+
+`POST /recipe` takes a JSON body of 4,096 bytes or less:
+
+- `model`: `studio` or `original`. `cups`: 1 or 2. `strength`: `lighter`, `standard` or `stronger`. Required.
+- `roast`: `light`, `medium-light`, `medium`, `medium-dark` or `dark`. Required.
+- `process`: `washed`, `natural`, `honey`, `experimental` or `unsure` (default). `coffee`: text, cut to 200 characters.
+- `goal`: `clean`, `balanced` (default) or `full`. `serve`: `hot` (default) or `iced`.
+- `roasted`: a `YYYY-MM-DD` date. `altitude_m`: a whole number from 0 to 3000.
+- `start`: the rules engine's recipe, `{"grind", "temp_c", "rpm", "ratio", "ice_g", "pours": [{"ml", "temp_c"}]}`. Set `rpm` to null on Original. Send `ice_g` only for iced.
+
+A bad value in the first three lines returns 400, except that long `coffee` text is cut. A bad `goal`, `serve`, `roasted` or `altitude_m` takes its default. One bad number in `start` drops the whole starting point. The server ignores unknown fields.
+
+The reply can carry `temp_c` on each pour and `ice_g` for an iced recipe. With ice, `total_ml` is the brewed water and `ratio` counts water and ice.
