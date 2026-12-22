@@ -97,11 +97,11 @@
   function dayNumber(v) {
     if (typeof v !== "string" || !/^\d{4}-\d\d-\d\d$/.test(v)) return null;
     const d = new Date(v);
-    // The round trip rejects dates such as February 30. A year before 2000 is a typing slip.
+    // The round trip rejects February 30. A year before 2000 is a slip.
     return v < "2000" || isNaN(d) || d.toISOString().slice(0, 10) !== v ? null : d / 864e5;
   }
 
-  // A roast in the coffee text. "Light to medium body" and "medium dark chocolate" are tasting words.
+  // A roast in the coffee text. "Light to medium body" is a tasting phrase.
   const ROAST_IN = (() => {
     const to = "[-–\\s/]+(?:to[-–\\s]+)?", level = "roast(?:ed)?(?:\\s+level)?\\s*:?\\s*";
     const taste = "(?![-–\\s]+(?:body|bodied|acidity|chocolate|cocoa|sweetness|fruits?|cherr(?:y|ies)|finish|mouthfeel)\\b)";
@@ -120,22 +120,23 @@
   const METRES = "[1-9][,. ]\\d{3}|\\d{3,4}";
   const ALTITUDE_IN = (() => {
     const unit = "(?:m(?:ts|et(?:er|re)s?|\\.?s\\.?n\\.?m)?|ft|feet)(?:\\.?\\s*a\\.?s\\.?l|\\s+above\\s+sea\\s+level)?\\b\\.?";
-    const num = "(?:" + METRES + ")\\+?", word = "\\b(?:altitude|elevation)\\W{0,3}(?:of\\s+)?";
+    const num = "(?:" + METRES + ")\\+?", word = "(?<!high.)\\b(?:altitude|elevation)\\W{0,3}(?:of\\s+)?";
     const range = num + "(?:\\s*(?:" + unit + ")?\\s*(?:[-–—~/]|to)\\s*" + num + ")?";
     return new RegExp("(?:^|[^\\d.,])(?:(?:" + word + ")?" + range + "\\s*" + unit + "|" + word + range + "(?!\\d))", "gi");
   })();
 
   function readAltitude(low) {
     for (const [m] of low.matchAll(ALTITUDE_IN)) {
-      const all = m.match(new RegExp(METRES, "g")).map(x => Number(x.replace(/\D/, "")));
-      const mean = all.reduce((a, b) => a + b) / all.length;
-      const metres = Math.round(/\d\+?\s*f/.test(m) ? mean * 0.3048 : mean);
+      // Each number has its own unit. A pair that is no range keeps the second.
+      const all = [...m.matchAll(new RegExp("(" + METRES + ")\\+?\\s*([mf]?)", "g"))], unit = all.at(-1)[2];
+      const [a, b = a] = all.map(x => x[1].replace(/\D/, "") * ((x[2] || unit) === "f" ? 0.3048 : 1));
+      const metres = Math.round(a > b || a * 2 < b ? b : (a + b) / 2);
       if (metres >= 300 && metres <= 3000) return metres;
     }
     return null;
   }
 
-  // The process in the coffee text. "Notes of honey" and "natural sweetness" are tasting words.
+  // The process in the coffee text. "Notes of honey" is a tasting phrase.
   function readProcess(low) {
     if (/\b(anaerobic|carbonic|co[- ]?ferment(ed|ation)?|infused(?![- ]notes?\b)|thermal[- ]shock(ed)?)\b/.test(low)) return "experimental";
     const text = low.replace(/\b(semi|non)[- ](washed|dry|wet)\b|\bnatural (?=sweet|sugar)/g, " ")
@@ -143,7 +144,7 @@
       .replace(/\bdry[- ]process/g, "natural process").replace(/\bwet[- ]process(ed)?\b/g, "washed")
       .replace(/\b(black|red|yellow)[- ]honey\b/g, "$1_honey")
       .replace(/\b(notes?|hints?|tastes?|flavou?rs?)\b[^.;|]*/g, x => x.replace(/\bhoney\b(?![- ]process)/g, " "))
-      .replace(/\bhoney (and|&) (?!washed|natural|dry|wet)|\b(?!washed|natural|process)[^\s,]+ (and|&) honey\b(?![- ]process)/g, " ");
+      .replace(/, honey(?=, [a-z])|\bhoney (and|&) (?!washed|natural|dry|wet)|\b(?!washed|natural|process)[^\s,]+ (and|&) honey\b(?![- ]process)/g, " ");
     // A stated process beats a bare word.
     return (/(natural|honey)[- ]process(ed)?\b/.exec(text) || [])[1]
       || ["washed", "natural", "honey"].find(x => new RegExp("(\\b|_)" + x + "\\b").test(text));
@@ -314,7 +315,7 @@
     const doseGrind = Math.round((dose - 15) * 2 / 3);
     const count = iced ? 3 : clamp(goal.pours + (veryFresh ? -1 : old ? 1 : 0), 3, 5);
 
-    // Factors, 3.7: add one at a time and read the machine's own numbers after each.
+    // Factors, 3.7: add one at a time, then read the machine's numbers.
     // An effect names what moved in them, so rounding and limits never leave a false claim.
     let bean = 0, other = original ? 0 : GOALS.balanced.rpmGrind, heat = 0;
     const settings = () => {
@@ -412,7 +413,7 @@
   }
 
   /**
-   * Valid taste-memory entries from an untrusted value, newest last, five per machine at most (spec 3.8).
+   * Valid taste-memory entries from an untrusted value, five per machine at most (3.8).
    * @returns {{m: string, g: number, t: number}[]}
    */
   function corrections(list) {
@@ -423,7 +424,7 @@
   }
 
   /**
-   * The `tune` for the next recipe on a machine: the median correction, half of it when there is only one.
+   * The `tune` for a machine: the median correction, or half of the only one.
    * @returns {{grind: number, temp: number} | null}
    */
   function tune(list, model) {
