@@ -88,7 +88,7 @@
   const clamp = (x, lo, hi) => Math.min(hi, Math.max(lo, x));
   const round5 = x => Math.round(x / 5) * 5;
   const awayFromZero = x => Math.sign(x) * Math.round(Math.abs(x));
-  const pick = (table, v, dflt) => typeof v === "string" && Object.hasOwn(table, v) ? v : dflt;
+  const pick = (table, v, dflt) => typeof v === "string" && Object.prototype.hasOwnProperty.call(table, v) ? v : dflt;
   const whole = x => Number.isFinite(x) ? Math.round(x) : 0;
   const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
   const lower = text => typeof text === "string" ? text.slice(0, 200).toLowerCase() : "";
@@ -102,39 +102,59 @@
   }
 
   // A roast in the coffee text. "Light to medium body" is a tasting phrase.
+  const ROAST_TO = "[-–\\s/]+(?:to[-–\\s]+)?";
+  const ROAST_PAIR = "(?:med(?:ium)?" + ROAST_TO + "(?:light|dark)|(?:light|dark)" + ROAST_TO + "med(?:ium)?)";
   const ROAST_IN = (() => {
-    const to = "[-–\\s/]+(?:to[-–\\s]+)?", level = "roast(?:ed)?(?:\\s+level)?\\s*:?\\s*";
+    const level = "roast(?:ed)?(?:\\s+level)?\\s*:?\\s*";
     const taste = "(?![-–\\s]+(?:body|bodied|acidity|chocolate|cocoa|sweetness|fruits?|cherr(?:y|ies)|finish|mouthfeel)\\b)";
-    return new RegExp("\\b(?:(?:" + level + ")?(?:med(?:ium)?" + to + "(?:light|dark)|(?:light|dark)" + to + "med(?:ium)?)\\b" + taste + "(?:[- ]?roast(?:ed)?)?"
-      + "|(?:light(?:ly)?|medium|dark|french|italian|nordic|blonde?)[- ]?roast(?:ed)?|full[- ]city(?:[- ]roast(?:ed)?)?"
-      + "|" + level + "(?:light|medium|dark)\\b" + taste + "(?!" + to + "(?:med(?:ium)?|light|dark)\\b))\\b", "i");
+    return new RegExp("\\b(?:(?:" + level + ")?" + ROAST_PAIR + "\\b" + taste + "(?:[- ]?roast(?:ed)?)?"
+      + "|(?:light(?:ly)?|medium|dark|french|italian|vienna|nordic|blonde?)[- ]?roast(?:ed)?"
+      + "|full[- ]city\\+?(?:[- ]roast(?:ed)?)?|city\\+(?:[- ]roast)?|(?:city|cinnamon|espresso)[- ]roast"
+      + "|" + level + "(?:light|medium|dark)\\b" + taste + "(?!" + ROAST_TO + "(?:med(?:ium)?|light|dark)\\b))(?!\\w)", "i");
   })();
+  // "Light roast" beats any other roast word, such as "dark-roasted almond".
+  const ROAST_STATED = new RegExp("\\b(?:" + ROAST_PAIR + "|light|medium|dark)[- ]?roast\\b");
 
   function readRoast(low) {
-    const words = (ROAST_IN.exec(low) || [""])[0];
-    const side = /light|nordic|blond/.test(words) ? "light" : /dark|french|italian|full/.test(words) ? "dark" : "";
-    return /med|full/.test(words) ? "medium" + (side && "-" + side) : side;
+    const words = (ROAST_STATED.exec(low) || ROAST_IN.exec(low) || [""])[0];
+    const side = /dark|french|italian|vienna|full|espresso/.test(words) ? "dark"
+      : /light|nordic|blond|cinnamon|city[- ]roast/.test(words) ? "light" : "";
+    return /med|city|espresso/.test(words) ? "medium" + (side && "-" + side) : side;
   }
 
   // "1,900 masl", "1 900 m", "1.700-1.900 msnm", "6,200 ft", "altitude 1800".
   const METRES = "[1-9][,. ]\\d{3}|\\d{3,4}";
   const ALTITUDE_IN = (() => {
     const unit = "(?:m(?:ts|et(?:er|re)s?|\\.?s\\.?n\\.?m)?|ft|feet)(?:\\.?\\s*a\\.?s\\.?l|\\s+above\\s+sea\\s+level)?\\b\\.?";
-    const num = "(?:" + METRES + ")\\+?", word = "(?<!high.)\\b(?:altitude|elevation)\\W{0,3}(?:of\\s+)?";
-    const range = num + "(?:\\s*(?:" + unit + ")?\\s*(?:[-–—~/]|to)\\s*" + num + ")?";
-    return new RegExp("(?:^|[^\\d.,])(?:(?:" + word + ")?" + range + "\\s*" + unit + "|" + word + range + "(?!\\d))", "gi");
+    const word = "\\b(?:(?:(?:high|low)[- ])?(?:altitude|elevation)(?:\\W{1,2}" + unit + ")?|masl)\\W{0,3}(?:of\\s+)?";
+    const range = no => {
+      const num = no + "(?:" + METRES + ")\\+?";
+      return num + "(?:(?:\\s*(?:" + unit + ")?\\s*(?:[-–—~/]|to)\\s*|\\s*" + unit + "\\s*\\()" + num + ")?";
+    };
+    // With no unit, "2025" and "2020 harvest" are years and "340 g" is a weight.
+    const year = "(?!20[1-3][1-9]\\b|(?:19|20)\\d\\d\\s+(?:harvest|crop)\\b)";
+    return new RegExp("(?:^|[^\\d.,])(?:(?:" + word + ")?" + range("") + "\\s*" + unit + "\\)?|" + word + range(year) + "(?!\\d|\\s*(?:g|grams?|oz)\\b))", "gi");
   })();
+  const NOT_ALTITUDE = /\b(?:lot|batch|harvest(?:ed)?|crop|est(?:ablished)?|since|no)\W*$/;
 
   function readAltitude(low) {
-    for (const [m] of low.matchAll(ALTITUDE_IN)) {
-      // Each number has its own unit. A pair that is no range keeps the second.
-      const all = [...m.matchAll(new RegExp("(" + METRES + ")\\+?\\s*([mf]?)", "g"))], unit = all.at(-1)[2];
-      const [a, b = a] = all.map(x => x[1].replace(/\D/, "") * ((x[2] || unit) === "f" ? 0.3048 : 1));
-      const metres = Math.round(a > b || a * 2 < b ? b : (a + b) / 2);
+    for (const found of low.matchAll(ALTITUDE_IN)) {
+      const m = found[0], all = [...m.matchAll(new RegExp("(" + METRES + ")\\+?\\s*([mf]?)", "g"))];
+      const unit = all[all.length - 1][2] || (/f[te]/.test(m) ? "f" : "m");
+      // "Lot 1100 - 1,800 masl": the first number is a label.
+      if (all[1] && /^\d+$/.test(all[0][1]) && !all[0][2] && NOT_ALTITUDE.test(low.slice(0, found.index + 1))) all.shift();
+      // Metres beside feet: the bag's own metres count.
+      const metric = all.filter(x => (x[2] || unit) === "m");
+      const [a, b = a] = (metric[0] ? metric : all).map(x => x[1].replace(/\D/, "") * (metric[0] ? 1 : 0.3048));
+      // A pair that is no range keeps the second.
+      const metres = Math.round(a > b || a < 300 ? b : (a + b) / 2);
       if (metres >= 300 && metres <= 3000) return metres;
     }
     return null;
   }
+
+  const TASTING = /(\b(notes?|hints?|tast(es?|ing)|flavou?rs?|sweetness)|-like)\b/;
+  const VARIETY = /\b(caturra|catuai|bourbon|typica|castillo|pacamara|heirloom|sl ?\d\d)\b/;
 
   // The process in the coffee text. "Notes of honey" is a tasting phrase.
   function readProcess(low) {
@@ -142,13 +162,20 @@
     const text = low.replace(/\b(semi|non)[- ](washed|dry|wet)\b|\bnatural (?=sweet|sugar)/g, " ")
       .replace(/\bpulped[- ]natural\b/g, "honey process")
       .replace(/\bdry[- ]process/g, "natural process").replace(/\bwet[- ]process(ed)?\b/g, "washed")
-      .replace(/\b(black|red|yellow)[- ]honey\b/g, "$1_honey")
-      .replace(/\b(notes?|hints?|tastes?|flavou?rs?)\b[^.;|]*/g, x => x.replace(/\bhoney\b(?![- ]process)/g, " "))
-      .replace(/, honey(?=, [a-z])|\bhoney (and|&) (?!washed|natural|dry|wet)|\b(?!washed|natural|process)[^\s,]+ (and|&) honey\b(?![- ]process)/g, " ");
+      .replace(/\b(black|red|yellow|white|gold)[- ]honey\b/g, "$1_honey")
+      .replace(/\bhoney(?=[- ](like|sweetness|notes?(?! of)|flavou?rs?)\b)/g, " ")
+      .replace(new RegExp(TASTING.source + "[^.;|]*", "g"), x => x.replace(/\bhoney\b(?![- ]process)/g, " "))
+      // "Costa Rica, honey, Caturra": honey beside an origin or a variety is a process.
+      .replace(/([^\s,]* ?[^\s,]*), honey(?=, ([a-z][^,]*))/g, (x, before, after) => !TASTING.test(low)
+        && [[VARIETY], ...ORIGINS].some(o => o[0].test(before + "," + after)) ? x : before + " ")
+      .replace(/\bhoney (and|&) (?!washed|natural|dry|wet)|\b(?!washed|natural|process)[^\s,]+ (and|&) honey\b(?![- ]process)/g, " ");
     // A stated process beats a bare word.
     return (/(natural|honey)[- ]process(ed)?\b/.exec(text) || [])[1]
       || ["washed", "natural", "honey"].find(x => new RegExp("(\\b|_)" + x + "\\b").test(text));
   }
+
+  // Decaf by name or by method. "Sugarcane sweetness" is a tasting phrase.
+  const DECAF = /\b(de-?caf(f?einated)?|descafeinad[oa]|caffeine[- ]free|swiss[- ]water|swp|mountain[- ]water|ethyl[- ]acetate|e\.a\.|ea[- ]process(ed)?|sugar ?cane\W{1,3}(ea|process(ed)?|decaf))(?!\w)/;
 
   /**
    * Find brewing facts in the coffee text. Only keys that were found are present.
@@ -163,7 +190,7 @@
     const process = readProcess(low);
     if (process) out.process = process;
     if (/\b(wet[- ]hulled|giling basah)\b/.test(low)) out.wet_hulled = true;
-    if (/\bde-?caf(f?einated)?\b/.test(low)) out.decaf = true;
+    if (DECAF.test(low)) out.decaf = true;
     const altitude = readAltitude(low);
     if (altitude !== null) out.altitude_m = altitude;
     const at = ORIGINS.findIndex(x => x[0].test(low));
