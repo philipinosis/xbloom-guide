@@ -477,7 +477,7 @@ The server (`server/xbloom_api.py`) picks its upstream once, at startup:
 
 ### Honesty
 
-Every card names the backend that wrote it, under "Why this recipe". A rules recipe never claims to come from a model.
+Every card names the backend that wrote it, under "Details and sharing". A rules recipe never claims to come from a model.
 Recipes saved before v7, or written by the recipe server, carry no backend line.
 
 ### UNVERIFIED

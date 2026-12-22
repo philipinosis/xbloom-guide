@@ -35,13 +35,9 @@ button[disabled]{color:var(--dim);cursor:default}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;margin:0 0 16px}
 .card p{margin:0}
 details{border-bottom:1px solid var(--line)}
-summary{display:flex;align-items:center;gap:12px;min-height:48px;padding:8px 0;font-weight:500;cursor:pointer;list-style:none}
-summary::-webkit-details-marker{display:none}
-summary .note{margin-left:auto;text-align:right}
-summary::after{content:"+";content:"+" / "";width:12px;text-align:center;color:var(--dim)}
-summary:not(:has(.note))::after{margin-left:auto}
-details[open]>summary::after{content:"\2212";content:"\2212" / ""}
-summary h2{margin:0}
+summary{min-height:48px;padding:12px 0;font-weight:500;cursor:pointer}
+summary .note{float:right}
+summary h2{display:inline}
 table{width:100%;border-collapse:collapse;margin:0 0 16px}
 th,td{text-align:left;vertical-align:top;padding:8px 0;border-bottom:1px solid var(--line)}
 th{font-weight:500;width:40%;padding-right:16px}
@@ -67,13 +63,15 @@ a.saved{min-height:48px;text-decoration:none;overflow-wrap:anywhere}
 .flag{font-weight:600}
 #status{white-space:pre-line}
 footer p{margin:16px 0 0}
+footer li{margin:0}
+footer li a{display:inline-block;padding:10px 0}
 </style>
 </head>
 <body>
 <main>
 
 <h1>xBloom, plainly</h1>
-<p>A short guide for a new machine. The xBloom grinds your beans, then pours hot water over them in a paper filter.</p>
+<p id="intro">A short guide for a new machine. The xBloom grinds your beans, then pours hot water over them in a paper filter.</p>
 <section id="yours" hidden>
 <h2>Your recipes</h2>
 <div id="yourList"></div>
@@ -83,7 +81,7 @@ footer p{margin:16px 0 0}
 <section id="start">
 <h2>Start here</h2>
 <ol>
-  <li>Weigh 15 g of beans, roasted in the last few weeks. The machine has a scale built in.</li>
+  <li>Weigh the dose your recipe shows. The machine has a scale built in.</li>
   <li>Get a recipe, and <a href="#sync">put it on your machine</a>.</li>
   <li>Brew and taste. If something is off, <a href="#fix">fix the cup</a>.</li>
 </ol>
@@ -96,7 +94,7 @@ footer p{margin:16px 0 0}
 </div>
 <h3>Or type it into the xBloom app</h3>
 <ol>
-  <li>On your recipe, open Why this recipe, then tap Copy text.</li>
+  <li>On your recipe, open Details and sharing, then tap Copy text.</li>
   <li>In the app, make a new recipe. Set the grind, ratio and dose first.</li>
   <li>Add each pour with its own temperature, then save.</li>
   <li>Stand near the machine. Tap the recipe, then tap Start.</li>
@@ -119,12 +117,12 @@ footer p{margin:16px 0 0}
 <h2>Fix the cup</h2>
 <p>Change one thing, then taste again.</p>
 <table>
-<tr><th scope="row">Sour or thin</th><td>Grind 3-5 settings finer, or raise the temperature.</td></tr>
-<tr><th scope="row">Bitter or drying</th><td>Grind 3-5 settings coarser, or drop 2-3 &deg;C.</td></tr>
+<tr><th scope="row">Sour or sharp</th><td>Grind 3-5 settings finer, or raise the temperature.</td></tr>
+<tr><th scope="row">Bitter or harsh</th><td>Grind 3-5 settings coarser, or drop 2-3 &deg;C.</td></tr>
 <tr><th scope="row">Sour and bitter at once</th><td>Level the coffee bed, use the spiral pattern and shake less.</td></tr>
-<tr><th scope="row">Flat or weak</th><td>Try a ratio of 1:15 before you touch the grind.</td></tr>
+<tr><th scope="row">Weak or flat</th><td>Try a ratio of 1:15 before you touch the grind.</td></tr>
 <tr><th scope="row">Muddy or heavy</th><td>Grind coarser, raise RPM toward 120 or shake less.</td></tr>
-<tr><th scope="row">Too little body</th><td>Drop RPM toward 60.</td></tr>
+<tr><th scope="row">Thin body</th><td>Drop RPM toward 60.</td></tr>
 <tr><th scope="row">Water will not drain</th><td>Grind coarser, shake less or lower the dose.</td></tr>
 </table>
 <details><summary>The machine says WAIT or Paused</summary>
@@ -303,6 +301,7 @@ function drawYours(){
     }
     a.append(name, line); $('yourList').append(a);
   });
+  $('intro').hidden = list.length > 0;
   document.querySelector('.cta').classList.toggle('ghost', list.length > 0);
 }
 // Also runs when the Back button brings the page back.
