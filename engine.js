@@ -370,7 +370,44 @@
     return out;
   }
 
-  const XENG = { read, recipe, notes, iceFor, brewTime, rescale, BAND, day: dayNumber };
+  /**
+   * Valid taste-memory entries from an untrusted value, newest last, five per machine at most (spec 3.8).
+   * @returns {{m: string, g: number, t: number}[]}
+   */
+  function corrections(list) {
+    if (!Array.isArray(list)) return [];
+    const good = list.filter(x => x && ["studio", "original"].includes(x.m) && Number.isFinite(x.g) && Number.isFinite(x.t))
+      .map(x => ({ m: x.m, g: clamp(Math.round(x.g), -50, 50), t: clamp(Math.round(x.t), -20, 20) }));
+    return good.filter((x, i) => good.slice(i + 1).filter(y => y.m === x.m).length < 5);
+  }
+
+  /**
+   * The `tune` for the next recipe on a machine: the median correction, half of it when there is only one.
+   * @returns {{grind: number, temp: number} | null}
+   */
+  function tune(list, model) {
+    const own = corrections(list).filter(x => x.m === model), n = own.length;
+    if (!n) return null;
+    const mid = (key, limit) => {
+      const v = own.map(x => x[key]).sort((a, b) => a - b);
+      const median = Math.trunc((v[(n - 1) >> 1] + v[n >> 1]) / 2);
+      return clamp(n === 1 ? Math.trunc(median / 2) : median, -limit, limit) || 0; // no -0
+    };
+    const grind = mid("g", model === "original" ? 2 : 6), temp = mid("t", 2);
+    return grind || temp ? { grind, temp } : null;
+  }
+
+  /** What the page says is remembered for a machine. Empty when nothing is, for either machine. */
+  function tuneNote(list, model) {
+    const all = corrections(list), t = tune(all, model);
+    if (!all.length) return "";
+    if (!all.some(x => x.m === model)) return "Only your other machine has past corrections.";
+    if (!t) return "Your past brews do not change this machine's recipes yet.";
+    const ways = [t.grind && (t.grind < 0 ? "finer" : "coarser"), t.temp && (t.temp < 0 ? "cooler" : "hotter")];
+    return "Your past brews move this machine's recipes " + ways.filter(Boolean).join(" and ") + ".";
+  }
+
+  const XENG = { read, recipe, corrections, tune, tuneNote, notes, iceFor, brewTime, rescale, BAND, day: dayNumber };
   if (typeof window !== "undefined") window.XENG = XENG;
   if (typeof module !== "undefined") module.exports = XENG;
 })();
