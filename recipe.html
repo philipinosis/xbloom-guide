@@ -8,7 +8,7 @@
 <meta name="claude:search" content="xBloom Recipe Advisor builds a pour-over recipe for the xBloom Studio or Original coffee machine. Type what is on the coffee bag, pick roast, process, amount and strength, and get grind, temperature and pours in app order with tasting notes. A taste panel rewrites the recipe after you brew. It is a single-column form with a recipe card, in a porcelain and teal palette. Also called a coffee recipe calculator or brew guide.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
-:root{--bg:#eef1ef;--panel:#fafcfb;--ink:#121816;--dim:#566360;--line:#d3dad7;--line2:#c3ccc9;--accent:#121816;--accent-ink:#f4f7f5;--copper:#0c7361;--copper-ink:#f2fbf8;--focus:#0c7361;--disp:"Bricolage Grotesque","Helvetica Neue",Helvetica,Arial,sans-serif;--body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0d1211;--panel:#151b1a;--ink:#e6edea;--dim:#94a6a1;--line:#28322f;--line2:#33403c;--accent:#e6edea;--accent-ink:#0d1211;--copper:#2ea88c;--copper-ink:#04100d;--focus:#3fbf9f;}}:root[data-theme="dark"]{color-scheme:dark;--bg:#0d1211;--panel:#151b1a;--ink:#e6edea;--dim:#94a6a1;--line:#28322f;--line2:#33403c;--accent:#e6edea;--accent-ink:#0d1211;--copper:#2ea88c;--copper-ink:#04100d;--focus:#3fbf9f;}*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--body);padding:20px 18px 40px}main{max-width:560px;margin:0 auto}h1{font:600 1.5rem/1.2 var(--disp);margin:0 0 16px;letter-spacing:-.01em}label.f,fieldset legend,#recent h2,#slots h2,#cloud summary,#claude summary,#fine summary,.mach,h3{font-size:.8rem;font-weight:600;color:var(--dim);letter-spacing:.04em;text-transform:uppercase}label.f{display:block;margin:0 0 6px}fieldset legend{padding:0;margin-bottom:6px}#recent h2,#slots h2{margin:0 0 6px}.mach{margin:0 0 4px}h3{margin:18px 0 6px}#coffee,.tinp,.acts button,.acts .btn,#slotRows button,.chip{color:var(--ink);background:var(--panel);border:1px solid var(--line2)}#coffee,.tinp{width:100%;min-height:46px;padding:10px 12px;font:inherit;border-radius:10px}#coffee::placeholder,.tinp::placeholder{color:var(--dim)}fieldset{border:0;padding:0;margin:0 0 12px}.seg{display:flex;border:1px solid var(--line2);border-radius:10px;overflow:hidden;background:var(--panel)}.seg label{flex:1 1 0;display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 6px;font-size:.94rem;cursor:pointer;border-left:1px solid var(--line)}.seg label:first-child{border-left:0}.seg input{position:absolute;opacity:0;width:1px;height:1px;margin:0}.seg input:checked+span{color:inherit;font-weight:600;text-decoration:underline}.seg label:has(input:checked){background:var(--accent);color:var(--accent-ink);font-weight:600}.seg label:has(input:checked) span{text-decoration:none}.seg label:has(input:focus-visible){outline:2px solid var(--focus);outline-offset:-3px}.five label{flex:6 1 0;padding:0;font-size:clamp(.82rem,3vw,.94rem)}.five label:nth-child(even){flex-grow:7}.field{margin:0 0 12px}.tin .field{flex:1 1 0;min-width:0}#read{font-size:.85rem;min-height:1.5em;margin:4px 0 -6px}#roasted{appearance:none;height:46px}#go,.fix{width:100%;min-height:52px;margin-top:4px;font:600 1.05rem var(--body);color:var(--copper-ink);background:var(--copper);border:1px solid var(--copper);border-radius:10px;cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,.card h2:focus-visible{outline:2px solid var(--focus);outline-offset:2px}#recent,#slots,#cloud,#claude{margin-top:20px}#cloud summary,#claude summary,#fine summary{padding:13px 0}#fineSt{font-weight:400;letter-spacing:0;text-transform:none}#fineSt.set{color:var(--ink)}#skeyForget,#tuneReset{min-height:44px}#tuneRow{margin-bottom:12px}[hidden]{display:none!important}button[disabled],.acts .primary[disabled]{background:var(--line2);border-color:var(--line2);color:var(--dim)}#slotRows b{color:var(--ink)}#recent button{display:block;width:100%;text-align:left;min-height:44px;padding:8px 12px;background:none;border:0;border-top:1px solid var(--line);color:var(--ink);font:inherit;cursor:pointer}#recent button span{color:var(--dim);font-size:.86rem}#out{margin-top:22px;min-height:3.5rem}.quiet{color:var(--dim);font-size:.94rem;margin:0}.st{color:var(--ink);font-weight:500}pre.plain{font:12px/1.4 var(--mono);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:10px 0 0;white-space:pre-wrap;word-break:break-word;user-select:text}.card{border-top:2px solid var(--line2);padding-top:16px}.card h2{font:600 1.35rem/1.25 var(--disp);margin:0 0 14px}.lbl,.tip{margin:-8px 0 14px}.time{margin:8px 0 0}.twice,.max{color:var(--ink);font-weight:500;margin:-8px 0 14px}.err{border-top:2px solid var(--line2);padding-top:16px}.err > p{color:var(--ink);font-size:1rem}.lbl a,#cloud a{color:var(--copper)}.rows{margin:0 0 16px}.rows div{display:flex;justify-content:space-between;gap:16px;padding:7px 0;border-bottom:1px solid var(--line)}.rows b{font-weight:500;color:var(--dim);font-size:.94rem}.rows i{font-style:normal;font-size:1.2rem;font-weight:600;font-variant-numeric:tabular-nums;text-align:right;line-height:1.2}ul.pours{list-style:none;margin:0;padding:0}ul.pours li{padding:6px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;display:flex;justify-content:space-between;gap:12px}ul.pours em{font-style:normal;color:var(--ink);font-size:.9rem}p.notes{margin:0;white-space:pre-line}table.adj{width:100%;border-collapse:collapse;font-size:.94rem}table.adj td{padding:6px 0;border-bottom:1px solid var(--line);vertical-align:top}table.adj:last-of-type tr:last-child td{border-bottom:0}table.adj td:first-child{color:var(--ink);font-weight:500;width:40%;padding-right:14px}p.why{margin:0;color:var(--dim);font-size:.94rem;white-space:pre-line}.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.acts .primary{flex:1 1 100%;background:var(--copper);color:var(--copper-ink);border-color:var(--copper)}.acts button,.acts .btn,#slotRows button{flex:1 1 0;min-height:46px;font:500 .96rem var(--body);border-radius:10px;cursor:pointer;display:flex;align-items:center;justify-content:center;text-decoration:none;text-align:center}#slotRows button{flex:0 0 auto;padding:0 14px}.notice{margin:12px 0 0;font-size:.86rem;color:var(--dim)}ul.changed{list-style:none;margin:0;padding-left:10px;border-left:2px solid var(--copper)}ul.changed li{color:var(--ink);font-size:.94rem;padding:3px 0}section.taste{margin-top:14px;padding-top:10px;border-top:1px solid var(--line)}section.taste h3{margin-top:0}.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{min-height:36px;padding:0 10px;font:500 .9rem var(--body);border-radius:18px;cursor:pointer}.chip[data-k="right"]{color:var(--copper)}.chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}.tin{display:flex;gap:8px;margin-top:10px}.tinp{flex:1 1 0;min-width:0}.fix{width:auto;min-height:44px;margin-top:0;padding:0 14px;font-size:.94rem;font-weight:500}.miss{margin:8px 0 0}footer{max-width:560px;margin:36px auto 0;padding-top:14px;border-top:1px solid var(--line);font-size:.9rem}footer a{color:var(--copper);display:inline-block;padding:12px 0}@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+:root{--bg:#eef1ef;--panel:#fafcfb;--ink:#121816;--dim:#566360;--line:#d3dad7;--line2:#c3ccc9;--accent:#121816;--accent-ink:#f4f7f5;--copper:#0c7361;--copper-ink:#f2fbf8;--focus:#0c7361;--disp:"Bricolage Grotesque","Helvetica Neue",Helvetica,Arial,sans-serif;--body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0d1211;--panel:#151b1a;--ink:#e6edea;--dim:#94a6a1;--line:#28322f;--line2:#33403c;--accent:#e6edea;--accent-ink:#0d1211;--copper:#2ea88c;--copper-ink:#04100d;--focus:#3fbf9f;}}:root[data-theme="dark"]{color-scheme:dark;--bg:#0d1211;--panel:#151b1a;--ink:#e6edea;--dim:#94a6a1;--line:#28322f;--line2:#33403c;--accent:#e6edea;--accent-ink:#0d1211;--copper:#2ea88c;--copper-ink:#04100d;--focus:#3fbf9f;}*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--body);padding:20px 18px 40px}main{max-width:560px;margin:0 auto}h1{font:600 1.5rem/1.2 var(--disp);margin:0 0 16px;letter-spacing:-.01em}label.f,fieldset legend,#recent h2,#slots h2,#claude summary,#fine summary,.mach,h3{font-size:.8rem;font-weight:600;color:var(--dim);letter-spacing:.04em;text-transform:uppercase}label.f{display:block;margin:0 0 6px}fieldset legend{padding:0;margin-bottom:6px}#recent h2,#slots h2{margin:0 0 6px}.mach{margin:0 0 4px}h3{margin:18px 0 6px}#coffee,.tinp,.acts button,.acts .btn,#slotRows button,.chip{color:var(--ink);background:var(--panel);border:1px solid var(--line2)}#coffee,.tinp{width:100%;min-height:46px;padding:10px 12px;font:inherit;border-radius:10px}#coffee::placeholder,.tinp::placeholder{color:var(--dim)}fieldset{border:0;padding:0;margin:0 0 12px}.seg{display:flex;border:1px solid var(--line2);border-radius:10px;overflow:hidden;background:var(--panel)}.seg label{flex:1 1 0;display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 6px;font-size:.94rem;cursor:pointer;border-left:1px solid var(--line)}.seg label:first-child{border-left:0}.seg input{position:absolute;opacity:0;width:1px;height:1px;margin:0}.seg input:checked+span{color:inherit;font-weight:600;text-decoration:underline}.seg label:has(input:checked){background:var(--accent);color:var(--accent-ink);font-weight:600}.seg label:has(input:checked) span{text-decoration:none}.seg label:has(input:focus-visible){outline:2px solid var(--focus);outline-offset:-3px}.five label{flex:6 1 0;padding:0;font-size:clamp(.82rem,3vw,.94rem)}.five label:nth-child(even){flex-grow:7}.field{margin:0 0 12px}.tin .field{flex:1 1 0;min-width:0}#read{font-size:.85rem;min-height:1.5em;margin:4px 0 -6px}#roasted{appearance:none;height:46px}#go,.fix{width:100%;min-height:52px;margin-top:4px;font:600 1.05rem var(--body);color:var(--copper-ink);background:var(--copper);border:1px solid var(--copper);border-radius:10px;cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,.card h2:focus-visible{outline:2px solid var(--focus);outline-offset:2px}#recent,#slots,#claude{margin-top:20px}#claude summary,#fine summary{padding:13px 0}#fineSt{font-weight:400;letter-spacing:0;text-transform:none}#fineSt.set{color:var(--ink)}#tuneReset{min-height:44px}#tuneRow{margin-bottom:12px}[hidden]{display:none!important}button[disabled],.acts .primary[disabled]{background:var(--line2);border-color:var(--line2);color:var(--dim)}#slotRows b{color:var(--ink)}#recent button{display:block;width:100%;text-align:left;min-height:44px;padding:8px 12px;background:none;border:0;border-top:1px solid var(--line);color:var(--ink);font:inherit;cursor:pointer}#recent button span{color:var(--dim);font-size:.86rem}#out{margin-top:22px;min-height:3.5rem}.quiet{color:var(--dim);font-size:.94rem;margin:0}.st{color:var(--ink);font-weight:500}pre.plain{font:12px/1.4 var(--mono);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:10px 0 0;white-space:pre-wrap;word-break:break-word;user-select:text}.card{border-top:2px solid var(--line2);padding-top:16px}.card h2{font:600 1.35rem/1.25 var(--disp);margin:0 0 14px}.lbl,.tip{margin:-8px 0 14px}.time{margin:8px 0 0}.twice,.max{color:var(--ink);font-weight:500;margin:-8px 0 14px}.err{border-top:2px solid var(--line2);padding-top:16px}.err > p{color:var(--ink);font-size:1rem}.lbl a{color:var(--copper)}.rows{margin:0 0 16px}.rows div{display:flex;justify-content:space-between;gap:16px;padding:7px 0;border-bottom:1px solid var(--line)}.rows b{font-weight:500;color:var(--dim);font-size:.94rem}.rows i{font-style:normal;font-size:1.2rem;font-weight:600;font-variant-numeric:tabular-nums;text-align:right;line-height:1.2}ul.pours{list-style:none;margin:0;padding:0}ul.pours li{padding:6px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;display:flex;justify-content:space-between;gap:12px}ul.pours em{font-style:normal;color:var(--ink);font-size:.9rem}p.notes{margin:0;white-space:pre-line}table.adj{width:100%;border-collapse:collapse;font-size:.94rem}table.adj td{padding:6px 0;border-bottom:1px solid var(--line);vertical-align:top}table.adj:last-of-type tr:last-child td{border-bottom:0}table.adj td:first-child{color:var(--ink);font-weight:500;width:40%;padding-right:14px}p.why{margin:0;color:var(--dim);font-size:.94rem;white-space:pre-line}.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.acts .primary{flex:1 1 100%;background:var(--copper);color:var(--copper-ink);border-color:var(--copper)}.acts button,.acts .btn,#slotRows button{flex:1 1 0;min-height:46px;font:500 .96rem var(--body);border-radius:10px;cursor:pointer;display:flex;align-items:center;justify-content:center;text-decoration:none;text-align:center}#slotRows button{flex:0 0 auto;padding:0 14px}.notice{margin:12px 0 0;font-size:.86rem;color:var(--dim)}ul.changed{list-style:none;margin:0;padding-left:10px;border-left:2px solid var(--copper)}ul.changed li{color:var(--ink);font-size:.94rem;padding:3px 0}section.taste{margin-top:14px;padding-top:10px;border-top:1px solid var(--line)}section.taste h3{margin-top:0}.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{min-height:36px;padding:0 10px;font:500 .9rem var(--body);border-radius:18px;cursor:pointer}.chip[data-k="right"]{color:var(--copper)}.chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}.tin{display:flex;gap:8px;margin-top:10px}.tinp{flex:1 1 0;min-width:0}.fix{width:auto;min-height:44px;margin-top:0;padding:0 14px;font-size:.94rem;font-weight:500}.miss{margin:8px 0 0}footer{max-width:560px;margin:36px auto 0;padding-top:14px;border-top:1px solid var(--line);font-size:.9rem}footer a{color:var(--copper);display:inline-block;padding:12px 0}@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
@@ -68,8 +68,7 @@
 <div id="out"></div>
 
 <section id="recent" hidden><h2>Recent</h2><div id="recentList"></div></section>
-<details id="claude"><summary>Connect Claude</summary><p class="quiet">Paste an Anthropic API key. It stays in this browser and goes only to api.anthropic.com. Recipes then come from Claude Opus 5.6. Use a spend-capped key.</p><div class="tin"><input class="tinp" id="akeyIn" type="password" autocomplete="off" placeholder="sk-ant-…" aria-label="Anthropic API key"><button class="fix" id="akeySave">Save</button></div><p class="quiet" id="akeySt" role="status"></p><button id="akeyClear" class="chip" hidden>Clear</button><p class="quiet">Running the recipe server yourself? Paste its https address.</p><div class="tin"><input class="tinp" id="apiIn" type="url" placeholder="https://…/recipe" aria-label="Server URL"><button class="fix" id="apiSave">Save</button></div><p class="quiet" id="apiSt" role="status"></p><button id="apiClear" class="chip" hidden>Clear</button><p class="quiet">If your server sets XBLOOM_API_KEY, paste it here.</p><div class="tin"><input class="tinp" id="skIn" type="password" autocomplete="off" placeholder="Server key" aria-label="Server key"><button class="fix" id="skSave">Save</button></div><p class="quiet" id="skSt" role="status"></p><button id="skClear" class="chip" hidden>Clear</button></details>
-<details id="cloud"><summary>Connect the xBloom app</summary><p class="quiet">Paste the login response you captured with Proxyman, or memberId:token. It stays on this device. <a href="https://github.com/philipinosis/xbloom-guide/blob/main/FACTS.md#cloud-api-community-sources">How to capture it</a></p><div class="tin"><input class="tinp" id="skeyIn" type="password" autocomplete="off" placeholder="Paste here"><button class="fix" id="skeySave">Save</button></div><p class="quiet" id="skeySt" role="status"></p><button id="skeyForget" class="chip" hidden>Forget</button></details>
+<details id="claude"><summary>Connect Claude</summary><p class="quiet">Paste an Anthropic API key. It stays in this browser and goes only to api.anthropic.com. Recipes then come from Claude Opus 5.6. Use a spend-capped key.</p><div class="tin"><input class="tinp" id="akeyIn" type="password" autocomplete="off" placeholder="sk-ant-…" aria-label="Anthropic API key"><button class="fix" id="akeySave">Save</button></div><p class="quiet" id="akeySt" role="status"></p><button id="akeyClear" class="chip" hidden>Clear</button></details>
 <section id="slots" hidden><h2>Auto Mode slots</h2><div class="rows" id="slotRows"></div>
 <p class="quiet">Writes all three slots at once. The machine keeps them until you, or the app, write again.</p>
 <div class="acts"><button id="slotGo" type="button">Write A, B, C to machine</button></div>
@@ -79,7 +78,6 @@
 <footer><a href="index.html">Settings explained</a> · <a href="index.html#sync">Put it on your machine</a></footer>
 
 <script src="ble.js"></script>
-<script src="cloud.js"></script>
 <script src="engine.js"></script>
 <script>
 "use strict";
@@ -216,12 +214,8 @@ return TEMPLATE
 }
 const CLAUDE_URL="https://claude.ai/code/artifact/3eef3cf4-15f6-479e-9149-8fa8983eb65f";
 const Q=new URLSearchParams(location.search),M0=Q.get("mock"),DBG=Q.get("debug")==="ble",
-BLE=/^ble($|=)/.test(M0||"")?M0.slice(4):null,CLOUD=/^cloud($|=)/.test(M0||"")?M0.slice(6):null,CL=/^claude($|=)/.test(M0||"")?M0.slice(7):null,
-SV=/^server($|=)/.test(M0||"")?M0.slice(7):null,
-MOCK=BLE!==null?(/^taste=/.test(BLE)?BLE:"1"):CLOUD!==null?"1":CL!==null||SV!==null?null:M0;
-const CMOCK=CLOUD===null?undefined:{fetch:(u,o)=>{window.__cloudBody=o.body;const x=CLOUD==="401",j=x?{}:CLOUD==="fail"?{result:"fail",info:"The recipe name is too long."}
-:{result:"success",tableId:424242,info:"Operation Successful"};
-return new Promise(z=>setTimeout(z,600,{ok:!x,status:x?401:200,json:()=>Promise.resolve(j)}));}};
+BLE=/^ble($|=)/.test(M0||"")?M0.slice(4):null,CL=/^claude($|=)/.test(M0||"")?M0.slice(7):null,
+MOCK=BLE!==null?(/^taste=/.test(BLE)?BLE:"1"):CL!==null?null:M0;
 // ?mock=claude fakes api.anthropic.com; taste replies set grind 3 finer and carry junk fields
 const AMOCK=CL===null?undefined:(window.__claudeReqs=[],{fetch:(u,o)=>{__claudeReqs.push({u,o});
 const m=/PREVIOUS RECIPE\n(.*)\n\nTASTE/.exec(JSON.parse(o.body).messages[0].content),
@@ -229,9 +223,6 @@ r=m?JSON.parse(m[1]):GUJI(),x=CL==="401";
 if(m)Object.assign(r,CL==="pattern"?{pattern:"circular"}:{grind:r.grind-3,locked:true,dir:{},history:[{x:1}]});
 const j=CL==="refusal"?{stop_reason:"refusal",content:[]}:{content:[{type:"text",text:"```json\n"+JSON.stringify(r)+"\n```"}]};
 return new Promise(z=>setTimeout(z,300,{ok:!x,status:x?401:200,json:()=>Promise.resolve(j)}));}});
-// ?mock=server fakes a stored server URL; =500 fails it
-const SMOCK=SV===null?undefined:(window.__serverReqs=[],{fetch:(u,o)=>{__serverReqs.push({u,o});const x=SV==="500";
-return new Promise(z=>setTimeout(z,300,{ok:!x,status:x?500:200,json:()=>Promise.resolve(x?{error:"mock"}:GUJI())}));}});
 let mockRound=/^taste=/.test(MOCK || "") ? MOCK.slice(6).split(",") : null;
 const MOCKTASTE=mockRound;
 const ST=o=>o?"1‑2":"3‑5",BODY="for more body.",KEPT="Saved as it is.";
@@ -391,7 +382,7 @@ await wait(300); onText('{"name":"Guji natural, medium","dose_g":15,');
 await wait(300); onText(JSON.stringify(GUJI()).slice(0,420));
 await wait(200);
 if (MOCK==="err") throw new Error("mock error");
-return Object.assign(JSON.parse(JSON.stringify(GUJI())),{src:"server"});
+return Object.assign(JSON.parse(JSON.stringify(GUJI())),{src:"claude"});
 }
 function short(t,max){
 if(t.length > max)
@@ -414,7 +405,7 @@ r.adjust=adjustFor(p.model==="original",r.ratio,r.temp_c,r.grind,r.rpm);
 return r;
 }
 const localResult=p=>Object.assign(localRecipe(p),{src:"rules"});
-const pickBackend=o=>o.hasSample?"artifact":o.key?"claude":o.apiUrl?"server":"rules";
+const pickBackend=o=>o.hasSample?"artifact":o.key?"claude":"rules";
 const tsig=(signal,ms)=>{if(AbortSignal.any) return AbortSignal.any([signal,AbortSignal.timeout(ms)]);
 const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);if(signal.aborted) c.abort();
 signal.addEventListener("abort",()=>{clearTimeout(t);c.abort();});return c.signal;};
@@ -445,24 +436,6 @@ if (MOCK==="local"||MOCKTASTE) return localResult(payload);
 if(MOCK) return mockAsk(onText);
 const j=await askLLM(buildPrompt(payload),onText,onStatus,signal);
 if(j) return j;
-const u=apiUrl();
-if(CL===null&&u&&!apiBlocked(u,location.protocol)){
-try {
-if (onStatus) onStatus("Asking the recipe server…");
-const r=await (SMOCK||window).fetch(u,{method:"POST",headers:Object.assign({"content-type":"application/json"},xkeyRead()&&{"x-xbloom-key":xkeyRead()}),
-body:JSON.stringify(Object.assign({},payload,{start:startOf(localRecipe(payload))})),signal:tsig(signal,125000)});
-if(!r.ok){
-let msg="HTTP " + r.status;
-try {const j=await r.json();if(j&&j.error) msg=String(j.error);} catch(e){}
-const err=new Error(msg);err.status=r.status;throw err;
-}
-const j=await r.json();
-return j&&typeof j==="object"?Object.assign(j,{src:"server"}):j;
-} catch(e){
-if(e&&e.status===429) throw e;
-console.warn(e);
-}
-}
 if (onStatus){onStatus("Building from xBloom's rules…"); await wait(150);}
 return localResult(payload);
 }
@@ -681,46 +654,15 @@ holder.append(b);
 } catch(err){console.warn(err);}
 });
 }
-const SKEY="xbloom.slots",CKEY="xbloom.skey",AKEY="xbloom.anthropic",PKEY="xbloom.api",XKEY="xbloom.apikey",NOKEY=!isSecureContext;
+const SKEY="xbloom.slots",AKEY="xbloom.anthropic",NOKEY=!isSecureContext;
 // Pre-v7 Recent: local:true is rules, else unknown (no line)
 const srcOf=x=>x&&x.src||(x&&x.local?"rules":null);
 // ?mock=claude uses a fake key, never the stored one
-const akeyRead=()=>{try{return CL!==null?"sk-ant-mock":NOKEY||SV!==null?null:localStorage.getItem(AKEY);}catch(e){return null;}}
+const akeyRead=()=>{try{return CL!==null?"sk-ant-mock":NOKEY?null:localStorage.getItem(AKEY);}catch(e){return null;}}
 const akeyDraw=m=>{const k=akeyRead(),s=$("#akeySt");
 s.textContent=m||(k?"Connected. Recipes come from Claude Opus 5.6.":"");
 s.classList.toggle("st",!!k&&!m);$("#akeyClear").hidden=!k;}
-// Browsers block an http fetch from an https page
-const apiBlocked=(u,protocol)=>protocol==="https:"&&/^http:/i.test(u);
-const apiRead=()=>{try{return NOKEY?null:localStorage.getItem(PKEY);}catch(e){return null;}}
-// The stored URL, else same-origin on Jeeves, else none
-const apiUrl=()=>SV!==null?"https://example.invalid/recipe":apiRead()
-||(location.port==="8018"||location.hostname==="95.216.221.95"?"/recipe":null);
-const apiDraw=m=>{const u=apiRead(),s=$("#apiSt"),b=!!u&&apiBlocked(u,location.protocol);
-s.textContent=m||(b?"This page is https, so the browser blocks an http server. Use an https address."
-:u?"Recipes come from this server when Claude is not connected.":"");
-s.classList.toggle("st",!!u&&!m&&!b);$("#apiClear").hidden=!u;}
-const xkeyRead=()=>{try{return NOKEY?null:localStorage.getItem(XKEY);}catch(e){return null;}}
-const xkeyDraw=m=>{const k=xkeyRead(),s=$("#skSt");
-s.textContent=m||(k?"Server key saved.":"");
-s.classList.toggle("st",!!k&&!m);$("#skClear").hidden=!k;}
-let current,credraw=()=>{};
-// null on plain HTTP, or unless cloud.js loaded and a key is stored
-const skeyRead=()=>{try{return NOKEY?null:XCLOUD.parseAuth(localStorage.getItem(CKEY));}catch(e){return null;}}
-const csender=(btn,st,r)=>{let rt=null,busy;
-const say=(t,d)=>{if(!btn.isConnected)return;st.textContent=String(t).slice(0,200);
-st.classList.add("st");busy=btn.disabled=d;};
-const go=()=>{if(busy)return;let vo;
-try{vo=XCLOUD.toRecipeVo(r,r.name,{cup:r.cup});}catch(e){return say(e.message,false);}
-if(rt){rt.remove();rt=null;btn.hidden=false;}
-say("Sending to your app",true);
-XCLOUD.push(vo,skeyRead(),CMOCK).then(
-()=>say("Saved to your app as "+vo.theName+". Open the xBloom app.",false),
-e=>{say(e.message,false);btn.hidden=true;
-rt=btn.rt=el("button","primary","Retry");on(rt,go);btn.after(rt);});};
-on(btn,go);}
-const skeyDraw=m=>{const k=skeyRead(),s=$("#skeySt");
-s.textContent=m||(k?"Connected. Recipes you send go to this account.":"");
-s.classList.toggle("st",!!k&&!m);$("#skeyForget").hidden=!k;credraw();}
+let current;
 
 function slotsRead(){let v;try{v=JSON.parse(localStorage.getItem(SKEY));}catch(e){}
 return Array.isArray(v)&&v.length===3?v.map(x=>x&&typeof x.name=="string"?x:null):[null,null,null];}
@@ -769,14 +711,14 @@ else if (r.ratio >=18) card.append(el("p","quiet max","This is the most one brew
 else if (payload.model!=="original"&&r.dose_g >=18)
 card.append(el("p","quiet max","18 g is all the dripper holds."
 + (r.locked?"":" The taste panel below can stretch the water.")));
-const lbl=el("p","quiet lbl",{claude:"Written by Claude Opus 5.6.",server:"Written by the recipe server.",artifact:"Written by Claude on claude.ai."}[src]);
+const lbl=el("p","quiet lbl",{claude:"Written by Claude Opus 5.6.",artifact:"Written by Claude on claude.ai."}[src]);
 if(src==="rules"){
 lbl.append("Built from xBloom's rules. For notes on this exact coffee, open the ");
 const a=el("a",null,"Claude version");
 a.href=CLAUDE_URL; a.target="_blank"; a.rel="noopener";
 lbl.append(a,".");
 }
-if(src) card.append(lbl);
+if(lbl.textContent) card.append(lbl);
 (r.tips||[]).forEach(x=>card.append(el("p","quiet tip",x)));
 const pairs=[
 ["Dose",r.dose_g + " g"],
@@ -861,17 +803,14 @@ else toClip(shareBtn);
 });
 on(againBtn,()=>run(payload));
 acts.append(copyBtn); acts.append(shareBtn); acts.append(againBtn);
-let bl=sendLine(),sb=null;
+let bl=sendLine();
 try{if(!bl) XBLE.encodeRecipe(r);}catch(e){bl=e.message;}
 const bst=el("p","quiet",bl);bst.setAttribute("role","status");
-if(!bl){sb=el("button","primary","Send to machine");acts.append(sb);
+if(!bl){const sb=el("button","primary","Send to machine");acts.append(sb);
 sender(sb,bst,()=>XBLE.loadSequence(r),"Armed. Press the right knob on the machine to brew.");}
-const cst=el("p","quiet cst");cst.setAttribute("role","status");let cb=null;
-credraw=()=>{const k=!!skeyRead();if(k===!!cb)return;
-if(!k){cb.rt&&cb.rt.remove();cb.remove();cb=null;cst.textContent="";return;}
-cb=el("button","primary","Send to my app");cb.type="button";
-(sb||acts.lastChild).after(cb);csender(cb,cst,r);};credraw();
-card.append(...(bl?[bst,acts]:[acts,bst]),cst);
+card.append(...(bl?[bst,acts]:[acts,bst]));
+if(!bl) card.append(el("p","quiet","No pairing needed. Turn the machine on, press Send to machine, and pick it in Chrome's list. Not listed? Close the xBloom app on your phone"
++(payload.model==="original"?" so it lets go of the machine.":", or press the right knob three times to disconnect it.")));
 if(payload.model==="original") card.append(el("p","quiet","Untested on the Original."));
 if(DBG){const L=[],d=q=>q.forEach(x=>L.push(x.label+" "+XBLE.hex(x.frame)));
 try{d(XBLE.loadSequence(r));const sl=slotsRead();
@@ -938,13 +877,10 @@ on(fix,apply);
 inp.addEventListener("keydown",ev=>{if(ev.key==="Enter"){ev.preventDefault();apply();}});
 return sec;
 }
-function showError(payload,status){credraw=()=>{};
-const msg=status===429
-?"You've hit the hourly limit of 30 recipes. Try again in an hour."
-:"The recipe server isn't reachable right now.";
+function showError(payload){
 const box=el("div","err");
 box.setAttribute("role","alert");
-box.append(el("p","quiet",msg));
+box.append(el("p","quiet","Something went wrong with that recipe."));
 const acts=el("div","acts");
 const loc=el("button","primary","Use xBloom's rules"); loc.type="button";
 on(loc,()=>{
@@ -962,7 +898,7 @@ acts.append(ask);
 box.append(acts);
 out.textContent=""; out.append(box); bring(box);
 }
-async function run(payload){credraw=()=>{};
+async function run(payload){
 go.disabled=true; go.textContent="Writing…";
 out.textContent="";
 const status=el("p","quiet");
@@ -997,7 +933,7 @@ show(n.recipe,payload,n.fixes,src);
 pushRecent({payload:payload,recipe:n.recipe,fixes:n.fixes,src:src});
 } catch (e){
 console.warn(e);
-showError(payload,e&&e.status);
+showError(payload);
 } finally {
 clearInterval(tick);
 go.disabled=false; go.textContent="Make my recipe";
@@ -1024,34 +960,18 @@ Object.defineProperty(navigator,"bluetooth",
 {configurable:true,value:{requestDevice:()=>wait(800).then(()=>({gatt:gt}))}});}
 form.addEventListener("submit",ev=>{ev.preventDefault(); run(inputs());});
 on($("#tuneReset"),()=>{try{localStorage.removeItem(TKEY);}catch(e){}drawFine();$("#fine summary").focus();});
-on($("#skeySave"),()=>{const i=$("#skeyIn"),a=window.XCLOUD&&XCLOUD.parseAuth(i.value);
-if(a){try{localStorage.setItem(CKEY,JSON.stringify(a));}catch(e){}i.value="";}
-skeyDraw(a?0:"That did not look like a login response. Paste the whole JSON, or memberId:token.");});
-on($("#skeyForget"),()=>{try{localStorage.removeItem(CKEY);}catch(e){}skeyDraw();});
 on($("#akeySave"),()=>{const i=$("#akeyIn"),v=i.value.trim(),ok=/^sk-ant-[A-Za-z0-9_-]{13,393}$/.test(v);
 if(ok){try{localStorage.setItem(AKEY,v);}catch(e){}i.value="";}
 akeyDraw(ok?0:"That does not look like an Anthropic key.");});
 on($("#akeyClear"),()=>{try{localStorage.removeItem(AKEY);}catch(e){}akeyDraw();});
-on($("#apiSave"),()=>{const i=$("#apiIn");let u=null;
-try{u=new URL(i.value.trim());}catch(e){}
-if(!u||!/^https?:$/.test(u.protocol)) return apiDraw("That is not a web address.");
-if(u.pathname==="/") u.pathname="/recipe";
-i.value=u.href;try{localStorage.setItem(PKEY,u.href);}catch(e){}apiDraw();});
-on($("#apiClear"),()=>{try{localStorage.removeItem(PKEY);}catch(e){}$("#apiIn").value="";apiDraw();});
-on($("#skSave"),()=>{const i=$("#skIn"),v=i.value.trim(),ok=/^\S{8,200}$/.test(v);
-if(ok){try{localStorage.setItem(XKEY,v);}catch(e){}i.value="";}
-xkeyDraw(ok?0:"That does not look like a server key.");});
-on($("#skClear"),()=>{try{localStorage.removeItem(XKEY);}catch(e){}xkeyDraw();});
 form.querySelectorAll("[type=radio]").forEach(i=>{i.id=i.name+"-"+i.value;});
-restoreMachine(); drawRecent(); setCups2(); drawFine(); drawSlots(); skeyDraw(); akeyDraw(); apiDraw(); xkeyDraw();
-$("#apiIn").value=apiRead()||"";
-$("#cloud").hidden=$("#claude").hidden=NOKEY;if(NOKEY)try{localStorage.removeItem(CKEY);localStorage.removeItem(AKEY);localStorage.removeItem(PKEY);localStorage.removeItem(XKEY);}catch(e){}
+restoreMachine(); drawRecent(); setCups2(); drawFine(); drawSlots(); akeyDraw();
+$("#claude").hidden=NOKEY;if(NOKEY)try{localStorage.removeItem(AKEY);}catch(e){}
 window.normalize=normalize; window.copyText=copyText; window.BASE=BASE;
 window.localRecipe=localRecipe;
 window.buildPrompt=buildPrompt; window.inputs=inputs;
 window.applyTaste=applyTaste; window.parseTaste=parseTaste;
 window.adjustFor=adjustFor; window.RULES=RULES; window.askClaude=askClaude; window.pickBackend=pickBackend;
-window.apiBlocked=apiBlocked; window.apiUrl=apiUrl;
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>

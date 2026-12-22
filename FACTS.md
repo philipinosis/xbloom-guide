@@ -404,14 +404,13 @@ browser would close several of the gaps below.
 ## Recipe backends
 
 Compiled 2026-09-27. This section describes how `recipe.html` gets a recipe. The page tries
-four paths in the order below and uses the first one that answers.
+three paths in the order below and uses the first one that answers.
 
 | Order | Path | Needs | Card label |
 | --- | --- | --- | --- |
 | 1 | Claude on claude.ai | nothing from you, but only in the Artifact copy | "Written by Claude on claude.ai." |
 | 2 | Claude Opus 5.6 with your key | an Anthropic API key in "Connect Claude" | "Written by Claude Opus 5.6." |
-| 3 | The recipe server | an address in "Server URL" | "Written by the recipe server." |
-| 4 | Rules in the page | nothing | starts "Built from xBloom's rules." |
+| 3 | Rules in the page | nothing | starts "Built from xBloom's rules." |
 
 ### 1. Claude on claude.ai
 
@@ -445,13 +444,14 @@ The taste panel uses this path too. It sends Claude the previous recipe and your
 Claude does not answer, the `applyTaste` rules adjust the recipe instead. `normalize()` clamps
 the result either way.
 
-### 3. The recipe server
+### 3. Rules in the page
 
-A "Server URL" field in the same disclosure stores an address in localStorage, under
-`xbloom.api`. When the page is served from Jeeves (port 8018 or its IP), the default is
-`/recipe`. Otherwise there is no default. Browsers block an http server from an https page.
-The page says so instead of failing silently. If the server sets `XBLOOM_API_KEY`, paste the
-same value into the Server key field; the page sends it as the `x-xbloom-key` header.
+If no model answers, `engine.js` builds the recipe in the page. See Recipe formula (v8).
+
+### The recipe server (not used by the page)
+
+`server/` and `cloud.js` remain in the repo, but the page has not used them since 2026-12-21. The
+page ignores a server address, server key or app login stored earlier.
 
 The server (`server/xbloom_api.py`) picks its upstream once, at startup:
 
@@ -463,14 +463,10 @@ The server (`server/xbloom_api.py`) picks its upstream once, at startup:
 
 `GET /upstream` reports which one it picked. `server/README.md` has the setup.
 
-### 4. Rules in the page
-
-If no model answers, `engine.js` builds the recipe in the page. See Recipe formula (v8).
-
 ### Honesty
 
 Every card names the backend that wrote it. A rules recipe never claims to come from a model.
-Recent entries saved before v7 carry no backend line.
+Recent entries saved before v7, or written by the recipe server, carry no backend line.
 
 ### UNVERIFIED
 

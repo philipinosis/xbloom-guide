@@ -2,6 +2,8 @@
 
 Updated 2026-12-21
 
+The page no longer has a field for a server address since 2026-12-21, so this server is not reachable from the page.
+
 Recipe backend for the xBloom guide page. Python 3.12 standard library only, one file.
 
 Keep `recipe.html`, `engine.js`, `ble.js` and `cloud.js` beside `xbloom_api.py` or one directory above it. The page cannot build a recipe without `engine.js`. The server reads these files once at startup, so restart it after you copy new ones. Start it with `run.sh`, which loads credentials and then launches the server. Check it with `curl localhost:8018/health`, which answers `ok`.

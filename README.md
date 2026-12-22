@@ -18,16 +18,14 @@ the numbers you enter in the xBloom app.
 - `index.html` — the guide. No build step, no dependencies.
 - `recipe.html` — the Recipe Advisor. Type a coffee, pick roast, cups, strength and
   machine, get a recipe in app order with tasting notes and an adjust-to-taste chart.
-  It tries four paths in order: Claude on claude.ai (Artifact copy only), Claude Opus 5.6
-  with the key you paste under "Connect Claude", the recipe server set in "Server URL",
-  and last the rules engine in the browser. Each card says which one wrote it.
+  It tries three paths in order: Claude on claude.ai (Artifact copy only), Claude Opus 5.6
+  with the key you paste under "Connect Claude", and last the rules engine in the browser. Each card says which one wrote it.
   Details in [`FACTS.md`](FACTS.md#recipe-backends).
   The page needs `engine.js` beside it. Without it no recipe is built.
   The Artifact copy on claude.ai is one file, so paste `engine.js` into it before you publish.
   In Chrome on a Mac or an Android phone the page can send the recipe straight to a Studio
   over Bluetooth (`ble.js`).
-  Send to my app pushes the recipe into the xBloom app library through the cloud API
-  (`cloud.js`) once you paste your key.
+  `server/` and `cloud.js` remain in the repo, but the page no longer uses them.
 - `engine.js` — the rules engine. A pure function from the form's inputs to a recipe. `recipe.html`
   uses it, and node can test it.
 - `server/` — the recipe backend (Python standard library, one file). See `server/README.md`.
