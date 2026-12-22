@@ -900,8 +900,9 @@ const TD=[["dose_g","Dose",""," g"],["ratio","Ratio","1:",""],["total_ml","Water
 function tastePanel(r,payload,src){
 const sec=el("section","taste");
 sec.append(el("h3",null,"How did it taste?"));
-const miss=el("p","quiet miss","I did not catch a symptom. Pick a chip."); miss.hidden=true;
+const miss=el("p","quiet miss"); miss.hidden=true;
 miss.setAttribute("role","status");
+const say=t=>{miss.hidden=false;miss.textContent=t;};
 const chips=el("div","chips");
 RULES.forEach(x=>{
 const b=el("button","chip",x.chip);
@@ -921,7 +922,7 @@ if(fix.disabled) return;
 const typed=parseTaste(inp.value);
 const keys=KEYS.filter(k=>typed.indexOf(k)>=0
 ||chips.querySelector('[data-k="'+k+'"]').getAttribute("aria-pressed")==="true");
-if(!keys.length){miss.hidden=false;return;}
+if(!keys.length) return say("I did not catch a symptom. Pick a chip.");
 let n=null,s=src;
 // The model rewrites, normalize clamps; applyTaste is the fallback
 if(!MOCK&&keys.indexOf("right")<0&&pickBackend({hasSample:!!window.claude?.use,key:akeyRead()})!=="rules"){
@@ -942,11 +943,14 @@ q.why=q.why||r.why;q.tasting_notes=q.tasting_notes||r.tasting_notes;
 if(ch.length){q.history=(r.history||[]).concat({symptoms:keys,changes:ch.map(x=>x.slice(0,120))}).slice(-20);n=m;s=j.src;}}
 }
 if(!n) n=normalize(applyTaste(r,keys).recipe,payload.model);
-if(keys.includes("right")&&src==="rules"&&r.base&&realRound(r.history||[])){
+const right=keys.includes("right"),want=right||XSAVED.read().some(e=>e.id===onCard),
+bad=want?keep(n.recipe,payload,s):"";
+if(right&&bad) return say(bad);
+if(right&&src==="rules"&&r.base&&realRound(r.history||[])){
 try{localStorage.setItem(TKEY,JSON.stringify(XENG.corrections(tuneRead().concat({m:payload.model,g:r.grind-r.base.grind,t:r.temp_c-r.base.temp_c}))));}catch(e){}
 drawFine();}
-const kept=(keys.includes("right")||XSAVED.read().some(e=>e.id===onCard))&&!keep(n.recipe,payload,s);
-show(n.recipe,payload,s,kept&&onCard);
+show(n.recipe,payload,s,want&&!bad&&onCard);
+$(".card > [role=status]").textContent=right?KEPT:bad;
 };
 on(fix,apply);
 inp.addEventListener("keydown",ev=>{if(ev.key==="Enter"){ev.preventDefault();apply();}});
@@ -1067,6 +1071,8 @@ on($("#akeyClear"),()=>{try{localStorage.removeItem(AKEY);}catch(e){}akeyDraw();
 form.querySelectorAll("[type=radio]").forEach(i=>{i.id=i.name+"-"+i.value;});
 drawSaved(); drawFine(); drawSlots(); akeyDraw();
 $("#claude").hidden=NOKEY;if(NOKEY)try{localStorage.removeItem(AKEY);}catch(e){}
+// A reload drops the card, so the old scroll position would hide the saved rows
+history.scrollRestoration="manual";
 addEventListener("hashchange",openLink); openLink();
 window.normalize=normalize; window.copyText=copyText; window.BASE=BASE;
 window.localRecipe=localRecipe;
