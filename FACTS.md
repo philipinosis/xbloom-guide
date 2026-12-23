@@ -421,7 +421,7 @@ three paths in the order below and uses the first one that answers.
 | Order | Path | Needs | Card label |
 | --- | --- | --- | --- |
 | 1 | Claude on claude.ai | nothing from you, but only in the Artifact copy | "Written by Claude on claude.ai." |
-| 2 | Claude Opus 5.6 with your key | an Anthropic API key in "Connect Claude" | "Written by Claude Opus 5.6." |
+| 2 | Claude Opus 5.6 with your key | an Anthropic API key under Settings, Claude | "Written by Claude Opus 5.6." |
 | 3 | Rules in the page | nothing | starts "Built from xBloom's rules." |
 
 ### 1. Claude on claude.ai
@@ -432,7 +432,7 @@ Artifact `sample` capability with `modelTier: "complex"`. You supply nothing.
 
 ### 2. Claude Opus 5.6 with your key
 
-The "Connect Claude" disclosure stores an Anthropic API key in this browser's localStorage,
+The Claude block under Settings stores an Anthropic API key in this browser's localStorage,
 under `xbloom.anthropic`. It works only in a secure context: https or localhost. A local file
 also counts, but any other local file can read the key, so prefer a spend-capped key.
 
