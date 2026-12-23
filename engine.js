@@ -101,6 +101,8 @@
     return v < "2000" || isNaN(d) || d.toISOString().slice(0, 10) !== v ? null : d / 864e5;
   }
 
+  const todayNumber = v => dayNumber(v) || Math.floor(Date.now() / 864e5);
+
   // A roast in the coffee text. "Light to medium body" is a tasting phrase.
   const ROAST_TO = "[-–\\s/]+(?:to[-–\\s]+)?";
   const ROAST_PAIR = "(?:med(?:ium)?" + ROAST_TO + "(?:light|dark)|(?:light|dark)" + ROAST_TO + "med(?:ium)?)";
@@ -153,6 +155,47 @@
     return null;
   }
 
+  // A roast date: "roasted on Dec 20", "roast date 12/20/2026", "roasted 3 days ago", "9 days off roast".
+  // A date with no roast word beside it is a lot or a harvest.
+  const MONTHS = "jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec";
+  const ROASTED_IN = (() => {
+    const level = "(?:(?:" + ROAST_PAIR + "|light(?:ly)?|medium|dark|fresh(?:ly)?)[- ]?)?";
+    const cue = "\\b" + level + "(?:roasted|roast\\s+date)[\\s:(]*(?:on\\s+)?";
+    const month = "(" + MONTHS + ")(?:uary|ruary|ch|il|e|y|ust|t|tember|ober|ember)?\\.?\\s*";
+    // "Dec 20 2000 m" and "Dec 20, 2025 harvest" hold no roast year.
+    const year = "(?:,?\\s+(20\\d\\d)(?![-–\\d]|\\s*(?:m(?:asl|snm|et\\w+)?|ft|feet|harvest|crop)\\b))?";
+    const span = "(\\d{1,3})[-\\s]*(?:day|week)s?\\s+";
+    return new RegExp(cue + "(?:(today|yesterday)\\b|" + span + "ago\\b|(\\d{4}-\\d\\d-\\d\\d)(?!\\d)"
+      + "|" + month + "(\\d\\d?)(?:st|nd|rd|th)?(?!\\d)" + year
+      + "|(\\d\\d?)/(\\d\\d?)(?:/((?:20)?\\d\\d))?(?![\\d/]))"
+      + "|(?:^|[^\\d.])" + span + "off[-\\s]+roast\\b", "i");
+  })();
+
+  // The roast date as "YYYY-MM-DD", or null. A future date, or one over two years back, is a slip.
+  function readRoasted(low, today) {
+    const m = ROASTED_IN.exec(low);
+    if (!m) return null;
+    const [, word, ago, iso, month, monthDay, monthYear, slashMonth, slashDay, slashYear, off] = m;
+    const text = day => new Date(day * 864e5).toISOString().slice(0, 10);
+    const two = x => ("0" + x).slice(-2);
+    let day;
+    if (word) day = word === "today" ? today : today - 1;
+    else if (ago || off) day = today - (ago || off) * (/week/.test(m[0]) ? 7 : 1);
+    else if (iso) day = dayNumber(iso);
+    else {
+      const monthNo = month ? MONTHS.indexOf(month) / 4 + 1 : slashMonth;
+      const inYear = y => dayNumber(y + "-" + two(monthNo) + "-" + two(monthDay || slashDay));
+      const year = monthYear || slashYear, now = +text(today).slice(0, 4);
+      day = inYear(year ? "20" + year.slice(-2) : now);
+      // With no year, the date is the last one that has passed.
+      if (!year && (day === null || day > today)) day = inYear(now - 1);
+    }
+    return day !== null && day <= today && today - day <= 730 ? text(day) : null;
+  }
+
+  // "Iced tea" is a tasting phrase.
+  const ICED = /\b(iced(?![- ](\w+ )?tea\b)|over ice)\b/;
+
   const TASTING = /(\b(notes?|hints?|tast(es?|ing)|flavou?rs?|sweetness)|-like)\b/;
   const VARIETY = /\b(caturra|catuai|bourbon|typica|castillo|pacamara|heirloom|sl ?\d\d)\b/;
 
@@ -177,22 +220,29 @@
   // Decaf by name or by method. "Sugarcane sweetness" is a tasting phrase.
   const DECAF = /\b(de-?caf(f?einated)?|descafeinad[oa]|caffeine[- ]free|swiss[- ]water|swp|mountain[- ]water|ethyl[- ]acetate|e\.a\.|ea[- ]process(ed)?|sugar ?cane\W{1,3}(ea|process(ed)?|decaf))(?!\w)/;
 
+  const WET_HULLED = /\b(wet[- ]hulled|giling basah)\b/;
+
   /**
    * Find brewing facts in the coffee text. Only keys that were found are present.
    * @param {string} text
+   * @param {string} [today] "YYYY-MM-DD", else the clock
    * @returns {{roast?:string, process?:string, wet_hulled?:true, decaf?:true,
-   *   altitude_m?:number, ethiopian?:true, origin?:string}}
+   *   altitude_m?:number, roasted?:string, serve?:"iced", ethiopian?:true, origin?:string}}
    */
-  function read(text) {
+  function read(text, today) {
     const low = lower(text), out = {};
     const roast = readRoast(low);
     if (roast) out.roast = roast;
     const process = readProcess(low);
     if (process) out.process = process;
-    if (/\b(wet[- ]hulled|giling basah)\b/.test(low)) out.wet_hulled = true;
+    if (WET_HULLED.test(low)) out.wet_hulled = true;
     if (DECAF.test(low)) out.decaf = true;
-    const altitude = readAltitude(low);
+    // Without the date, so "Dec 2 900 m" is not 2,900 m.
+    const altitude = readAltitude(low.replace(ROASTED_IN, " "));
     if (altitude !== null) out.altitude_m = altitude;
+    const roasted = readRoasted(low, todayNumber(today));
+    if (roasted) out.roasted = roasted;
+    if (ICED.test(low)) out.serve = "iced";
     const at = ORIGINS.findIndex(x => x[0].test(low));
     if (at >= 0) out.origin = ORIGIN_LABEL[at];
     if (ORIGINS[0][0].test(low) || /\b(heirloom|landrace|74110|74112)\b/.test(low)) out.ethiopian = true;
@@ -200,7 +250,7 @@
   }
 
   /**
-   * Tasting note, two to four lines.
+   * Tasting note, one to four lines.
    * @param {string} text coffee text
    * @param {string} roast one of the five roasts
    * @param {string} [process] the resolved process
@@ -213,12 +263,13 @@
     const origin = (ORIGINS.find(x => x[0].test(low)) || ["", ""])[1];
     const iced = extra && extra.iced;
     const special = [
-      read(low).wet_hulled && NOTE_WET_HULLED,
+      WET_HULLED.test(low) && NOTE_WET_HULLED,
       process === "experimental" && (/\b(anaerobic|co-?ferment(ed)?)\b/.test(low) ? NOTE_ANAEROBIC
         : NOTE_EXPERIMENTAL + (iced ? "" : " Cooler water keeps it in check."))
     ].filter(Boolean).join(" ");
     const proc = special || PROCESS_NOTE[pick(PROCESS_NOTE, process, "")] || "";
-    const look = ROAST_LOOK[r] || ROAST_LOOK[key];
+    // The origin or the process may have described the body already.
+    const look = r === "medium" && /\bbody\b/.test(origin + proc) ? "" : ROAST_LOOK[r] || ROAST_LOOK[key];
     const bright = /bright|floral|jasmine|blackcurrant|citrus|berry|juicy|tea-like|acidity/i;
     const lines = r === "dark" && bright.test((origin + " " + proc).replace(/low acidity/i, ""))
       ? [special ? "" : ROAST_NOTE.dark,
@@ -306,7 +357,7 @@
    */
   function recipe(p) {
     p = p && typeof p === "object" ? p : {};
-    const text = read(p.coffee);
+    const text = read(p.coffee, p.today);
     const touched = name => Array.isArray(p.touched) && p.touched.includes(name);
     const original = p.model === "original";
     const iced = p.serve === "iced";
@@ -325,9 +376,8 @@
     const dense = altitude !== null && !["medium-dark", "dark"].includes(roastName);
     const high = dense && altitude >= 1700, low = dense && altitude < 1200;
 
-    let today = dayNumber(p.today);
-    if (today === null) today = Math.floor(Date.now() / 864e5);
-    const roastedDay = dayNumber(p.roasted);
+    const today = todayNumber(p.today);
+    const roastedDay = dayNumber(p.roasted || text.roasted);
     const age = roastedDay === null || roastedDay > today ? null : today - roastedDay;
     const veryFresh = age !== null && age < 7, fresh = age !== null && age < 14, old = age > 42;
 
@@ -476,7 +526,7 @@
     return "Your past brews move this machine's recipes " + ways.filter(Boolean).join(" and ") + ".";
   }
 
-  const XENG = { read, recipe, corrections, tune, tuneNote, notes, iceFor, brewTime, rescale, BAND, ROAST_IN, ALTITUDE_IN, day: dayNumber };
+  const XENG = { read, recipe, corrections, tune, tuneNote, notes, iceFor, brewTime, rescale, BAND, ROAST_IN, ROASTED_IN, ALTITUDE_IN, day: dayNumber };
   if (typeof window !== "undefined") window.XENG = XENG;
   if (typeof module !== "undefined") module.exports = XENG;
 })();
