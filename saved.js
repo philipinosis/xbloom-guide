@@ -27,7 +27,7 @@
 
   /** Was this entry made for the Original machine? @param {object} e @returns {boolean} */
   const orig = e => e.payload.model === "original";
-  const ORIG = "Made for the Original.";
+  const ORIG = "Made for the older xBloom Original.";
 
   const XSAVED = { KEY, read, line, orig, ORIG };
   if (typeof window !== "undefined") window.XSAVED = XSAVED;
