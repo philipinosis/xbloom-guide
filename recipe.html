@@ -8,21 +8,20 @@
 <meta name="claude:search" content="xBloom Recipe Advisor builds a pour-over recipe for the xBloom Studio coffee machine. Type what is on the coffee bag, pick roast, process, amount and strength, and get grind, temperature and pours in app order with tasting notes. A taste panel rewrites the recipe after you brew. It is a single-column form with a recipe card, in a porcelain and teal palette. Also called a coffee recipe calculator or brew guide.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
-:root{--bg:#eef1ef;--panel:#fafcfb;--ink:#121816;--dim:#566360;--line:#d3dad7;--line2:#c3ccc9;--accent:#121816;--accent-ink:#f4f7f5;--copper:#0c7361;--copper-ink:#f2fbf8;--focus:#0c7361;--disp:"Bricolage Grotesque","Helvetica Neue",Helvetica,Arial,sans-serif;--body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0d1211;--panel:#151b1a;--ink:#e6edea;--dim:#94a6a1;--line:#28322f;--line2:#33403c;--accent:#e6edea;--accent-ink:#0d1211;--copper:#2ea88c;--copper-ink:#04100d;--focus:#3fbf9f;}}:root[data-theme="dark"]{color-scheme:dark;--bg:#0d1211;--panel:#151b1a;--ink:#e6edea;--dim:#94a6a1;--line:#28322f;--line2:#33403c;--accent:#e6edea;--accent-ink:#0d1211;--copper:#2ea88c;--copper-ink:#04100d;--focus:#3fbf9f;}*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;overflow-anchor:none}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--body);padding:20px 18px 40px}main{max-width:560px;margin:0 auto}h1{font:600 1.5rem/1.2 var(--disp);margin:0 0 16px;letter-spacing:-.01em}label.f,fieldset legend{font-size:.8rem;font-weight:600;color:var(--dim);letter-spacing:.04em;text-transform:uppercase}h3,#more h2{font-size:1rem;font-weight:600}summary{font-weight:500;color:var(--dim)}label.f{display:block;margin:0 0 6px}fieldset legend{padding:0;margin-bottom:6px}#more h2{margin:0 0 8px}h3{margin:16px 0 8px}#coffee,.tinp,.acts button,.acts .btn,#slotRows button,.chip{color:var(--ink);background:var(--panel);border:1px solid var(--line2)}#coffee,.tinp{width:100%;min-height:46px;padding:10px 12px;font:inherit;border-radius:10px}#coffee::placeholder,.tinp::placeholder{color:var(--dim)}#coffee::placeholder{font-size:.82rem}fieldset{border:0;padding:0;margin:0 0 12px}.seg{display:flex;border:1px solid var(--line2);border-radius:10px;overflow:hidden;background:var(--panel)}.seg label{flex:1 1 0;display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 6px;font-size:.94rem;cursor:pointer;border-left:1px solid var(--line)}.seg label:first-child{border-left:0}.seg input{position:absolute;opacity:0;width:1px;height:1px;margin:0}.seg input:checked+span{color:inherit;font-weight:600;text-decoration:underline}.seg label:has(input:checked){background:var(--accent);color:var(--accent-ink);font-weight:600}.seg label:has(input:checked) span{text-decoration:none}.seg label:has(input:focus-visible){outline:2px solid var(--focus);outline-offset:-3px}.five label{flex:6 1 0;padding:0;font-size:clamp(.82rem,3vw,.94rem)}.five label:nth-child(even){flex-grow:7}.field{margin:0 0 12px}.tin .field{flex:1 1 0;min-width:0}#read{font-size:.85rem;min-height:1.5em;margin:4px 0 -4px}#roasted{appearance:none;height:46px}#go,.fix{width:100%;min-height:52px;margin-top:4px;font:600 1.05rem var(--body);color:var(--copper-ink);background:var(--copper);border:1px solid var(--copper);border-radius:10px;cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--focus);outline-offset:2px}#slots,#claude,#tuneRow{margin-top:20px}#more{margin-top:24px}#claude summary,#more>summary,#why summary,#allSaved summary{padding:13px 0}#tuneRow{margin-bottom:12px}[hidden]{display:none!important}button[disabled],.acts .primary[disabled]{background:var(--line2);border-color:var(--line2);color:var(--dim)}#slotRows b{color:var(--ink)}#undoRow{position:sticky;top:0;z-index:1;align-items:center;margin:0 0 8px;padding:4px 0;background:var(--bg)}#undoSt{margin:0}#saved{margin:0 0 24px;border-bottom:1px solid var(--line)}.srow,#allSaved{border-top:1px solid var(--line)}.srow{display:flex;align-items:center;min-height:56px}.srow button{min-height:44px;padding:4px 0;background:none;border:0;color:var(--ink);font:inherit;cursor:pointer}.srow .open{flex:1;min-width:0;text-align:left}.open span{display:block;color:var(--copper);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.open small{display:block;color:var(--dim);font-size:.86rem}.srow .more{padding-left:16px;color:var(--dim);font-size:.94rem}#undoSt,.card h2{overflow-wrap:anywhere}#saved .acts,#port .acts{margin:0 0 8px}#saved p+.acts{margin-top:8px}#out{margin-top:24px;min-height:3.5rem}#out:empty{display:none}.quiet{color:var(--dim);font-size:.94rem;margin:0}.st{color:var(--ink);font-size:1rem;font-weight:600}.link{min-height:44px;padding:0;font:inherit;font-size:.94rem;color:var(--copper);background:none;border:0;text-decoration:underline;cursor:pointer}pre.plain{font:12px/1.4 var(--mono);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:10px 0 0;white-space:pre-wrap;word-break:break-word;user-select:text}.card{border-top:2px solid var(--line2);padding-top:16px}.card h2,#sheet h2,#newH,#saved h2{font:600 1.35rem/1.25 var(--disp);margin:0 0 12px;outline:0}.time,.tip,.max{margin:8px 0 0}.lbl{margin:16px 0 0}.card .rows{margin-top:16px}#why{margin-top:16px}.err{border-top:2px solid var(--line2);padding-top:16px}.err > p{color:var(--ink);font-size:1rem}.lbl a{color:var(--copper)}.rows{margin:0 0 16px}.rows div{display:flex;justify-content:space-between;gap:16px;padding:7px 0;border-bottom:1px solid var(--line)}.rows b{font-weight:500;color:var(--dim);font-size:.94rem}.rows i{font-style:normal;font-size:1.2rem;font-weight:600;font-variant-numeric:tabular-nums;text-align:right;line-height:1.2}ul.pours{list-style:none;margin:0;padding:0}ul.pours li{padding:6px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;display:flex;justify-content:space-between;gap:12px}ul.pours em{font-style:normal;color:var(--ink);font-size:.9rem}p.notes{margin:0;white-space:pre-line}table.adj{width:100%;border-collapse:collapse;font-size:.94rem}table.adj td{padding:6px 0;border-bottom:1px solid var(--line);vertical-align:top}table.adj:last-of-type tr:last-child td{border-bottom:0}table.adj td:first-child{color:var(--ink);font-weight:500;width:40%;padding-right:14px}p.why{margin:0;color:var(--dim);font-size:.94rem;white-space:pre-line}.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.acts+.acts{margin-top:8px}.acts:empty{display:none}.acts .primary{flex:1 1 100%;background:var(--copper);color:var(--copper-ink);border-color:var(--copper)}.acts button,.acts .btn,#slotRows button{flex:1 1 0;min-height:46px;font:500 .96rem var(--body);border-radius:10px;cursor:pointer;display:flex;align-items:center;justify-content:center;text-decoration:none;text-align:center}.acts.send{margin:0 0 8px}.send .primary,.send button{flex:2 1 0}.send #save{flex:1 1 0}.orig{margin:0 0 12px}.orig~.send button+button{flex:1 1 0}.orig~.send .primary~.primary{color:var(--ink);background:var(--panel);border-color:var(--line2)}#slotRows button{flex:0 0 auto;padding:0 14px}#sheet{width:calc(100% - 24px);max-width:400px;padding:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line2);border-radius:10px}#sheet::backdrop{background:#0008}#sheet .acts,.help .acts{margin-top:12px}#sheet .acts{flex-direction:column}#sheet .acts>*{flex:none}#sheet .link{display:block;margin:8px auto 0}.help{margin-top:4px}ul.changed{list-style:none;margin:0;padding-left:10px;border-left:2px solid var(--copper)}ul.changed li{color:var(--ink);font-size:.94rem;padding:3px 0}section.taste{margin-top:14px;padding-top:10px;border-top:1px solid var(--line)}section.taste h3{margin-top:0}.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{min-height:44px;padding:0 12px;font:500 .9rem var(--body);border-radius:22px;cursor:pointer}.chip[data-k="right"]{color:var(--copper)}.chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}.tin{display:flex;gap:8px;margin-top:10px}.tinp{flex:1 1 0;min-width:0}.fix{width:auto;min-height:44px;margin-top:0;padding:0 14px;font-size:.94rem;font-weight:500}.miss{margin:8px 0 0}footer{max-width:560px;margin:36px auto 0;padding-top:14px;border-top:1px solid var(--line);font-size:.9rem}footer a{color:var(--copper);display:inline-block;padding:12px 0}@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+:root{--bg:#eef1ef;--panel:#fafcfb;--ink:#121816;--dim:#566360;--line:#d3dad7;--line2:#c3ccc9;--accent:#121816;--accent-ink:#f4f7f5;--copper:#0c7361;--copper-ink:#f2fbf8;--focus:#0c7361;--disp:"Bricolage Grotesque","Helvetica Neue",Helvetica,Arial,sans-serif;--body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0d1211;--panel:#151b1a;--ink:#e6edea;--dim:#94a6a1;--line:#28322f;--line2:#33403c;--accent:#e6edea;--accent-ink:#0d1211;--copper:#2ea88c;--copper-ink:#04100d;--focus:#3fbf9f;}}:root[data-theme="dark"]{color-scheme:dark;--bg:#0d1211;--panel:#151b1a;--ink:#e6edea;--dim:#94a6a1;--line:#28322f;--line2:#33403c;--accent:#e6edea;--accent-ink:#0d1211;--copper:#2ea88c;--copper-ink:#04100d;--focus:#3fbf9f;}*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;overflow-anchor:none}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--body);padding:20px 18px 40px}main{max-width:560px;margin:0 auto}h1{font:600 1.5rem/1.2 var(--disp);margin:0 0 16px;letter-spacing:-.01em}label.f,fieldset legend{font-size:.8rem;font-weight:600;color:var(--dim);letter-spacing:.04em;text-transform:uppercase}h3,#more h2{font-size:1rem;font-weight:600}summary{font-weight:500;color:var(--dim)}label.f{display:block;margin:0 0 6px}fieldset legend{padding:0;margin-bottom:6px}#more h2{margin:0 0 8px}h3{margin:16px 0 8px}#coffee,.tinp,.acts button,.acts .btn,.chip{color:var(--ink);background:var(--panel);border:1px solid var(--line2)}#coffee,.tinp{width:100%;min-height:46px;padding:10px 12px;font:inherit;border-radius:10px}#coffee::placeholder,.tinp::placeholder{color:var(--dim)}fieldset{border:0;padding:0;margin:0 0 12px}.seg{display:flex;border:1px solid var(--line2);border-radius:10px;overflow:hidden;background:var(--panel)}.seg label{flex:1 1 0;display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 6px;font-size:.94rem;cursor:pointer;border-left:1px solid var(--line)}.seg label:first-child{border-left:0}.seg input{position:absolute;opacity:0;width:1px;height:1px;margin:0}.seg input:checked+span{color:inherit;font-weight:600;text-decoration:underline}.seg label:has(input:checked){background:var(--accent);color:var(--accent-ink);font-weight:600}.seg label:has(input:checked) span{text-decoration:none}.seg label:has(input:focus-visible){outline:2px solid var(--focus);outline-offset:-3px}.five label{flex:6 1 0;padding:0;font-size:clamp(.82rem,3vw,.94rem)}.five label:nth-child(even){flex-grow:7}.field{margin:0 0 12px}.tin .field{flex:1 1 0;min-width:0}#read{font-size:.85rem;min-height:1.5em;margin:4px 0 -4px}#roasted{appearance:none;height:46px}#go,.fix{width:100%;min-height:52px;margin-top:4px;font:600 1.05rem var(--body);color:var(--copper-ink);background:var(--copper);border:1px solid var(--copper);border-radius:10px;cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--focus);outline-offset:2px}#saved,#slots,#more{margin-top:40px}#port,#tuneRow{margin-top:24px}#more>summary,#why summary,#allSaved summary{padding:13px 0}[hidden]{display:none!important}button[disabled],.acts .primary[disabled]{background:var(--line2);border-color:var(--line2);color:var(--dim)}#slotRows div{flex-wrap:wrap;align-items:center;gap:4px 12px;padding:8px 0}#slotRows b{color:var(--ink);font-weight:600}#slotRows p{flex:1 1 100%;overflow-wrap:anywhere}#slots .acts{margin:12px 0 8px}#slotNone,#slotBox{margin-top:12px}#undoRow{position:sticky;top:0;z-index:1;align-items:center;margin:0 0 8px;padding:4px 0;background:var(--bg)}#undoSt{margin:0}#saved{border-bottom:1px solid var(--line)}.srow,#allSaved{border-top:1px solid var(--line)}.srow{display:flex;align-items:center;min-height:56px}.srow button{min-height:44px;padding:4px 0;background:none;border:0;color:var(--ink);font:inherit;cursor:pointer}.srow .open{flex:1;min-width:0;text-align:left}.open span{display:block;color:var(--copper);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.open small{display:block;color:var(--dim);font-size:.86rem}.srow .more{padding-left:16px;color:var(--dim);font-size:.94rem}#undoSt,.card h2{overflow-wrap:anywhere}#saved .acts,#port .acts{margin:0 0 8px}#out{margin-top:24px;min-height:3.5rem}#out:empty{display:none}.quiet{color:var(--dim);font-size:.94rem;margin:0}.st{color:var(--ink);font-size:1rem;font-weight:600}.link{min-height:44px;padding:0;font:inherit;font-size:.94rem;color:var(--copper);background:none;border:0;text-decoration:underline;cursor:pointer}pre.plain{font:12px/1.4 var(--mono);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:10px 0 0;white-space:pre-wrap;word-break:break-word;user-select:text}.card{border-top:2px solid var(--line2);padding-top:16px}.card h2,#sheet h2,#newH,#saved h2,#slots h2{font:600 1.35rem/1.25 var(--disp);margin:0 0 12px;outline:0}.time,.tip,.max{margin:8px 0 0}.lbl{margin:16px 0 0}.card .rows{margin-top:16px}#why{margin-top:16px}.err{border-top:2px solid var(--line2);padding-top:16px}.err > p{color:var(--ink);font-size:1rem}.lbl a{color:var(--copper)}.rows{margin:0 0 16px}.rows div{display:flex;justify-content:space-between;gap:16px;padding:7px 0;border-bottom:1px solid var(--line)}.rows b{font-weight:500;color:var(--dim);font-size:.94rem}.rows i{font-style:normal;font-size:1.2rem;font-weight:600;font-variant-numeric:tabular-nums;text-align:right;line-height:1.2}ul.pours{list-style:none;margin:0;padding:0}ul.pours li{padding:6px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;display:flex;justify-content:space-between;gap:12px}ul.pours em{font-style:normal;color:var(--ink);font-size:.9rem}p.notes{margin:0;white-space:pre-line}table.adj{width:100%;border-collapse:collapse;font-size:.94rem}table.adj td{padding:6px 0;border-bottom:1px solid var(--line);vertical-align:top}table.adj:last-of-type tr:last-child td{border-bottom:0}table.adj td:first-child{color:var(--ink);font-weight:500;width:40%;padding-right:14px}p.why{margin:0;color:var(--dim);font-size:.94rem;white-space:pre-line}.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.acts+.acts{margin-top:8px}.acts:empty{display:none}.acts .primary{flex:1 1 100%;background:var(--copper);color:var(--copper-ink);border-color:var(--copper)}.acts button,.acts .btn{flex:1 1 0;min-height:46px;font:500 .96rem var(--body);border-radius:10px;cursor:pointer;display:flex;align-items:center;justify-content:center;text-decoration:none;text-align:center}.acts.send{margin:0 0 8px}.send .primary,.send button{flex:2 1 0}.send #save{flex:1 1 0}.orig{margin:0 0 12px}.orig~.send button+button{flex:1 1 0}.orig~.send .primary~.primary{color:var(--ink);background:var(--panel);border-color:var(--line2)}#sheet{width:calc(100% - 24px);max-width:400px;padding:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line2);border-radius:10px}#sheet::backdrop{background:#0008}#sheet .acts,.help .acts{margin-top:12px}#sheet .acts{flex-direction:column}#sheet .acts>*{flex:none}#sheet .link{display:block;margin:8px auto 0}.help{margin-top:4px}ul.changed{list-style:none;margin:0;padding-left:10px;border-left:2px solid var(--copper)}ul.changed li{color:var(--ink);font-size:.94rem;padding:3px 0}section.taste{margin-top:14px;padding-top:10px;border-top:1px solid var(--line)}section.taste h3{margin-top:0}.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{min-height:44px;padding:0 12px;font:500 .9rem var(--body);border-radius:22px;cursor:pointer}.chip[data-k="right"]{color:var(--copper)}.chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}.tin{display:flex;gap:8px;margin-top:10px}.tinp{flex:1 1 0;min-width:0}.fix{width:auto;min-height:44px;margin-top:0;padding:0 14px;font-size:.94rem;font-weight:500}.miss{margin:8px 0 0}footer{max-width:560px;margin:36px auto 0;padding-top:14px;border-top:1px solid var(--line);font-size:.9rem}footer a{color:var(--copper);display:inline-block;padding:12px 0}@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <main>
 <h1>xBloom Recipe Advisor</h1>
 <div class="tin" id="undoRow" hidden><p class="quiet field" id="undoSt" role="status"></p><button class="chip" id="undo" type="button">Undo</button></div>
-<section id="saved" aria-label="Your recipes" hidden></section>
-<h2 id="newH" hidden>New recipe</h2>
+<h2 id="newH">New recipe</h2>
 
 <form id="form" autocomplete="off" novalidate>
   <div class="field">
     <label class="f" for="coffee">Coffee</label>
     <input id="coffee" name="coffee" type="text" maxlength="200"
-      placeholder="e.g. Ethiopia Guji natural, 1,900 m, roasted Dec 18">
+      placeholder="e.g. Ethiopia Guji natural, roasted Dec 18">
     <p class="quiet" id="read" aria-live="polite"></p>
   </div>
 
@@ -69,16 +68,25 @@
 
 <div id="out"></div>
 
+<section id="saved" aria-label="Your recipes" hidden></section>
+
+<section id="slots"><h2>Auto Mode slots</h2><p class="quiet">The machine keeps three recipes for one-press brewing: A, B and C.</p>
+<p class="quiet" id="slotNone">Save a recipe first. Then choose it here.</p>
+<div id="slotBox"><div class="rows" id="slotRows">
+<div><b>A</b><select class="tinp" id="slotA" aria-label="Recipe for slot A"></select><p class="quiet"></p></div>
+<div><b>B</b><select class="tinp" id="slotB" aria-label="Recipe for slot B"></select><p class="quiet"></p></div>
+<div><b>C</b><select class="tinp" id="slotC" aria-label="Recipe for slot C"></select><p class="quiet"></p></div>
+</div>
+<p class="quiet">This replaces all three Auto Mode recipes on the machine.</p>
+<div class="acts"><button id="slotGo" type="button">Write A, B and C to the machine</button></div>
+<p class="quiet" id="slotSt" role="status"></p></div></section>
+
 <details id="more"><summary>Settings</summary>
-<section id="port"><h2>Saved recipes</h2><div class="acts"><button id="exportBtn" type="button">Export all</button><button id="importBtn" type="button">Import</button><input id="importIn" type="file" accept=".json,application/json" hidden></div>
+<section id="claude"><h2>Claude</h2><p class="quiet">Optional. Paste an Anthropic API key and Claude Opus 5.6 writes your recipes. The key stays in this browser and is sent only to api.anthropic.com. Set a spending limit on the key.</p><div class="tin"><input class="tinp" id="akeyIn" type="password" autocomplete="off" placeholder="sk-ant-…" aria-label="Anthropic API key"><button class="fix" id="akeySave">Save</button></div><p class="quiet" id="akeySt" role="status"></p><button id="akeyClear" class="chip" hidden>Clear</button></section>
+<section id="port"><h2>Back up recipes</h2><div class="acts"><button id="exportBtn" type="button">Export all</button><button id="importBtn" type="button">Import</button><input id="importIn" type="file" accept=".json,application/json" hidden></div>
 <p class="quiet">Saved recipes stay in this browser. Copy a link or export to move them.</p>
 <p class="quiet" id="portSt" role="status"></p><pre class="plain" id="portPre" hidden></pre></section>
 <section id="tuneRow" hidden><h2>Taste memory</h2><div class="tin"><p class="quiet field" id="tuneSt"></p><button class="chip" id="tuneReset" type="button">Reset</button></div></section>
-<details id="claude"><summary>Connect Claude</summary><p class="quiet">Paste an Anthropic API key. It stays in this browser and goes only to api.anthropic.com. Recipes then come from Claude Opus 5.6. Use a spend-capped key.</p><div class="tin"><input class="tinp" id="akeyIn" type="password" autocomplete="off" placeholder="sk-ant-…" aria-label="Anthropic API key"><button class="fix" id="akeySave">Save</button></div><p class="quiet" id="akeySt" role="status"></p><button id="akeyClear" class="chip" hidden>Clear</button></details>
-<section id="slots" hidden><h2>Auto Mode slots</h2><div class="rows" id="slotRows"></div>
-<p class="quiet">Writes all three slots at once. The machine keeps them until you, or the app, write again.</p>
-<div class="acts"><button id="slotGo" type="button">Write A, B, C to machine</button></div>
-<p class="quiet" id="slotSt" role="status"></p></section>
 </details>
 </main>
 
@@ -634,19 +642,20 @@ let undo;
 let made;
 const gone=(t,f)=>{undo=f;$("#undoSt").textContent=t||"";$("#undoRow").hidden=!t;};
 function drawSaved(){
-const l=XSAVED.read(),b=$("#save"),box=$("#saved"),was=!!$("#allSaved")?.open,y=form.getBoundingClientRect().top;
+const l=XSAVED.read(),b=$("#save"),box=$("#saved"),was=!!$("#allSaved")?.open,y=$("#slots").getBoundingClientRect().top;
 if(b){b.disabled=l.some(e=>e.id===onCard);b.textContent=b.disabled?"Saved":"Save";
 // On a card for the Original the note says it, and the button shows only when there is something to save
 const o=$(".card .orig");if(o){o.textContent=XSAVED.ORIG+(b.disabled?" Saved.":"");b.parentNode.hidden=b.disabled;}}
-box.hidden=$("#newH").hidden=$("#exportBtn").disabled=!l.length;
+box.hidden=$("#exportBtn").disabled=!l.length;
 order=l.map(e=>e.id).filter(i=>!order.includes(i)).concat(order);
 l.sort((x,y)=>order.indexOf(x.id)-order.indexOf(y.id));
 box.textContent="";
 box.append(el("h2",null,"Your recipes"),...l.slice(0,5).flatMap(savedRow));
 if(l.length>5){const d=el("details");d.id="allSaved";d.open=was;
 d.append(el("summary",null,"All saved ("+l.length+")"),...l.slice(5).flatMap(savedRow));box.append(d);}
-// Below the form, the page holds still while the list above it grows
-if(y<0) scrollBy(0,form.getBoundingClientRect().top-y);
+drawSlots();
+// Below the list, the page holds still while the list grows
+if(y<0) scrollBy(0,$("#slots").getBoundingClientRect().top-y);
 }
 function savedRow(e){
 const row=el("div","srow"),b=el("button","open"),nm=el("span"),more=el("button","more","More"),
@@ -664,8 +673,9 @@ i.maxLength=60;i.value=e.name;i.setAttribute("aria-label","Recipe name");
 const end=save=>{if(!live) return;live=false;
 const v=i.value.trim(),l=XSAVED.read(),x=l.find(y=>y.id===e.id);
 if(save&&v&&x&&v!==x.name){x.name=x.recipe.name=v;x.t=Date.now();
-if(savedWrite(l)){e.name=v;label();
-if(onCard===e.id&&$(".card h2")) $(".card h2").textContent=current.name=v;}}
+if(savedWrite(l)){e.name=v;label();drawSlots();
+// The title above may wrap; the row stays under the finger, or the tap that ended the edit is lost
+if(onCard===e.id&&$(".card h2")){const y=row.getBoundingClientRect().top;$(".card h2").textContent=current.name=v;scrollBy(0,row.getBoundingClientRect().top-y);}}}
 i.replaceWith(b);};
 i.addEventListener("blur",()=>end(true));
 i.addEventListener("keydown",ev=>{if(ev.key==="Enter"||ev.key==="Escape"){ev.preventDefault();end(ev.key==="Enter");b.focus();}});
@@ -677,10 +687,7 @@ l.splice(i,1);if(!savedWrite(l)) return;
 drawSaved();
 gone("Deleted "+x.name+".",()=>{const m=XSAVED.read();m.splice(i,0,x);savedWrite(m);drawSaved();});
 $("#undo").focus({preventScroll:true});});
-const sl=el("div","acts"),sst=el("p","quiet");sst.setAttribute("role","status");
-["A","B","C"].forEach((c,i)=>btn(sl,"Slot "+c,()=>{sst.textContent=setSlot(i,fresh(e).recipe)
-?"Put in slot "+c+". Write the slots to the machine under Settings.":"This browser did not save the slot.";}));
-row.append(b,more);pan.append(acts,el("p","quiet","Put in an Auto Mode slot"),sl,sst,pre);
+row.append(b,more);pan.append(acts,pre);
 return [row,pan];
 }
 // A link or a file is untrusted: only form values pass, and only a recipe normalize leaves alone
@@ -718,7 +725,7 @@ Uint8Array.from(atob(h.slice(3).replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCo
 if(j.v===1) e=vet(j);}}catch(err){/* e stays null */}
 if(e) openCard(e);else fail("That link does not hold a recipe this page can use.");
 }
-const SKEY="xbloom.slots",AKEY="xbloom.anthropic",NOKEY=!isSecureContext;
+const SKEY="xbloom.slots",SENT=SKEY+".sent",AKEY="xbloom.anthropic",NOKEY=!isSecureContext;
 // Pre-v7 entry: local:true is rules, else unknown (no line)
 const srcOf=x=>x&&x.src||(x&&x.local?"rules":null);
 // ?mock=claude uses a fake key, never the stored one
@@ -728,10 +735,20 @@ s.textContent=m||(k?"Connected. Recipes come from Claude Opus 5.6.":"");
 s.classList.toggle("st",!!k&&!m);$("#akeyClear").hidden=!k;}
 let current;
 
+// The chosen recipes. id ties a slot to its saved recipe, so the slot follows a rename or a taste fix.
+// A slot from before ids matches on what brews; one with no match keeps its own copy
 function slotsRead(){let v;try{v=JSON.parse(localStorage.getItem(SKEY));}catch(e){}
-return Array.isArray(v)&&v.length===3?v.map(x=>x&&typeof x.name=="string"?x:null):[null,null,null];}
+const l=XSAVED.read(),same=(a,b)=>["name","pours"].concat(TD.map(x=>x[0])).every(k=>JSON.stringify(a[k])===JSON.stringify(b[k]));
+return Array.isArray(v)&&v.length===3?v.map(x=>{if(!x||typeof x.name!="string") return null;
+const e=l.find(y=>x.id?y.id===x.id:same(fresh(y).recipe,x));
+return e?slotOf(e):x;}):[null,null,null];}
+const slotOf=e=>Object.assign(fresh(e).recipe,{id:e.id});
 function setSlot(i,r){const v=slotsRead();v[i]=r;let ok=true;
-try{localStorage.setItem(SKEY,JSON.stringify(v));}catch(e){ok=false;}drawSlots();return ok;}
+try{localStorage.setItem(SKEY,JSON.stringify(v));}catch(e){ok=false;}drawSlots();
+if(!ok) $("#slotSt").textContent="This browser did not save the choice.";}
+// The names last written to the machine from this page
+function sentRead(){let v;try{v=JSON.parse(localStorage.getItem(SENT)).names;}catch(e){}
+return [0,1,2].map(i=>Array.isArray(v)&&typeof v[i]=="string"?v[i]:"");}
 const flash=(btn,word)=>{const old=btn.dataset.t??=btn.textContent;btn.textContent=word;
 setTimeout(()=>{btn.textContent=old;},1500);};
 const execCopy=(btn,s)=>{
@@ -786,31 +803,29 @@ try{q=sq();}catch(e){if(!k||window.XBLE)return fin(e.message);}
 if(k)return sheet(k,btn);
 sending=true;btn.disabled=true;st.classList.remove("st");armed(false);drawSlots();
 XBLE.send(q,{onStatus:t=>st.textContent=BFY?"Pick your xBloom in the list":t,onStep:(i,n)=>st.textContent="Sending "+i+" of "+n},
-{timeoutMs:BLE===null?15000:1500,wide}).then(()=>{shut=0;fin(done);armed(true);},e=>{const f=e.detail;
+{timeoutMs:BLE===null?15000:1500,wide}).then(()=>{shut=0;armed(true);fin(done);},e=>{const f=e.detail;
 if(e.name==="SecurityError"&&/permissions policy/i.test(e.message)){fin("");return sheet("full",btn);}
 shut=f.closed?shut+1:0;
-fin(shut>1&&!wide?"Still no machine picked. Try Show all devices.":e.message);armed(null);btn.hidden=true;
+fin(shut>1&&!wide?"Still no machine picked. Try Show all devices.":e.message.replace("The machine may still be in Pro mode.","The machine may be left in manual mode. Press the middle knob three times to go back to Auto Mode."));armed(null);btn.hidden=true;
 const again=shut>1&&!wide;rt=el("button",again?null:"primary","Retry");on(rt,()=>go());btn.after(rt);
 help=el("div","help");const acts=el("div","acts"),c=el("button","link","Copy error details"),pre=el("pre","plain");pre.hidden=true;
 on(c,()=>toClip(c,[location.pathname,UA,"Failed at: "+(f.step?"step "+f.step+", ":"")+f.label,f.name+": "+f.message,
 "Frames sent: "+f.frames.length,...f.frames].join("\n"),pre));
 if(f.closed){const w=el("button",again?"primary":null,"Show all devices");on(w,()=>go(true));acts.append(w);}
-help.append(el("p","quiet",f.closed?(again?"":"Close the xBloom app, then tap Retry. ")+"Still not listed? Press the right knob three times to drop the phone that holds the machine.":"Do not brew yet. Tap Retry."),acts,c,pre);
+help.append(el("p","quiet",f.closed?(again?"":"Close the xBloom app, then tap Retry. ")+"Still not listed? Press the right knob three times to disconnect any other phone.":"Do not brew yet. Tap Retry."),acts,c,pre);
 st.after(help);});};
 on(btn,()=>go());}
-function drawSlots(){const rows=$("#slotRows"),s=slotsRead(),
-off=!(current||s.some(Boolean));
-$("#slots").hidden=off;
-const g=$("#slotGo");
+const PICK="Choose a recipe for each slot first.";
+function drawSlots(){const s=slotsRead(),l=XSAVED.read(),was=sentRead(),g=$("#slotGo"),full=s.every(Boolean),st=$("#slotSt"),
+none=$("#slotBox").hidden=!l.length&&!s.some(Boolean);
+$("#slotNone").hidden=!none;
+g.disabled=sending||!full;
 // Retry, if there, owns the button and status
-if(!g.nextElementSibling)$("#slotSt").textContent="";
-g.disabled=off||sending||!s.every(Boolean);
-rows.textContent="";if(off)return;
-s.forEach((x,i)=>{const d=el("div");
-d.append(el("b",null,"ABC"[i]+" · "+(x&&x.name||"Empty").slice(0,24)));
-const u=el("button",null,"Use this recipe");u.disabled=!current;
-on(u,()=>setSlot(i,current));
-d.append(u);rows.append(d);});}
+if(!sending&&!g.nextElementSibling){st.textContent=full?"":PICK;st.classList.remove("st");}
+document.querySelectorAll("#slotRows select").forEach((n,i)=>{const x=s[i],own=x&&!l.some(e=>e.id===x.id);
+n.textContent="";n.append(new Option("Choose a recipe",""),...(own?[new Option(x.name,"own")]:[]),...l.map(e=>new Option(e.name,e.id)));
+n.value=x?own?"own":x.id:"";n.disabled=!!sending;
+n.nextElementSibling.textContent=was[i]?"On the machine: "+was[i]:"Not set from this page";});}
 function rowsBox(pairs){
 const d=el("div","rows");
 pairs.forEach(([k,v])=>{const r=el("div");
@@ -912,7 +927,7 @@ try{d(XBLE.loadSequence(r));const sl=slotsRead();
 if(sl.every(Boolean)){L.push("");d(XBLE.slotSequence(sl));}}catch(e){L.push(e.message);}
 plain.textContent=L.join("\n");plain.hidden=false;}
 card.append(why,plain);
-out.textContent=""; out.append(card); drawSlots(); drawSaved(); bring(card);
+out.textContent=""; out.append(card); drawSaved(); bring(card);
 h2.focus({preventScroll:true});
 }
 const TD=[["dose_g","Dose",""," g"],["ratio","Ratio","1:",""],["total_ml","Water",""," ml"],["grind","Grind","",""],["rpm","RPM","",""],["temp_c","Temperature",""," °C"],["flow_ml_s","Flow","",""],["pattern","Pattern","",""]];
@@ -942,7 +957,7 @@ if(fix.disabled) return;
 const typed=parseTaste(inp.value);
 const keys=KEYS.filter(k=>typed.indexOf(k)>=0
 ||chips.querySelector('[data-k="'+k+'"]').getAttribute("aria-pressed")==="true");
-if(!keys.length) return say("I did not catch a symptom. Pick a chip.");
+if(!keys.length) return say("That does not name a taste. Tap one above.");
 let n=null,s=src;
 // The model rewrites, normalize clamps; applyTaste is the fallback
 if(!MOCK&&keys.indexOf("right")<0&&pickBackend({hasSample:!!window.claude?.use,key:akeyRead()})!=="rules"){
@@ -1040,8 +1055,13 @@ clearInterval(tick);
 go.disabled=false; go.textContent="Make my recipe";
 }
 }
-sender($("#slotGo"),$("#slotSt"),()=>XBLE.slotSequence(slotsRead()),
-"Written to A, B and C.");
+document.querySelectorAll("#slotRows select").forEach((n,i)=>n.addEventListener("change",()=>{
+const e=XSAVED.read().find(x=>x.id===n.value);
+if(n.value&&!e) drawSlots();else setSlot(i,e?slotOf(e):null);}));
+let wrote;
+sender($("#slotGo"),$("#slotSt"),()=>{wrote=slotsRead();if(!wrote.every(Boolean)) throw new Error(PICK);return XBLE.slotSequence(wrote);},
+"Written. A, B and C are on the machine.",
+y=>{if(y) try{localStorage.setItem(SENT,JSON.stringify({names:wrote.map(x=>x.name),t:Date.now()}));}catch(e){}});
 if(BLE!==null&&window.XBLE){const qf=+(/^fail(\d+)$/.exec(BLE)||[0,0])[1];
 const F=window.__bleFrames=[],P=x=>Promise.resolve(x),ls=[];let ns=0;
 const nb=(cmd,m,x)=>{const b=XBLE.frame(cmd,[x,0,0,0],7);b[1]=2;b[9]=m;
@@ -1090,9 +1110,9 @@ if(ok){try{localStorage.setItem(AKEY,v);}catch(e){}i.value="";}
 akeyDraw(ok?0:"That does not look like an Anthropic key.");});
 on($("#akeyClear"),()=>{try{localStorage.removeItem(AKEY);}catch(e){}akeyDraw();});
 form.querySelectorAll("[type=radio]").forEach(i=>{i.id=i.name+"-"+i.value;});
-drawSaved(); drawTune(); drawSlots(); akeyDraw();
+drawSaved(); drawTune(); akeyDraw();
 $("#claude").hidden=NOKEY;if(NOKEY)try{localStorage.removeItem(AKEY);}catch(e){}
-// A reload drops the card, so the old scroll position would hide the saved rows
+// A reload drops the card, so the old scroll position would miss its place
 history.scrollRestoration="manual";
 addEventListener("hashchange",openLink); openLink();
 window.normalize=normalize; window.copyText=copyText; window.BASE=BASE;

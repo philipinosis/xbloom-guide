@@ -75,11 +75,11 @@ footer li a{display:inline-block;padding:10px 0}
 
 <h1>xBloom, plainly</h1>
 <p id="intro">A short guide for a new machine. The xBloom grinds your beans, then pours hot water over them in a paper filter.</p>
+<a class="cta" href="recipe.html">New recipe</a>
 <section id="yours" hidden>
 <h2>Your recipes</h2>
 <div id="yourList"></div>
 </section>
-<a class="cta" href="recipe.html">New recipe</a>
 
 <section id="start">
 <h2>Start here</h2>
@@ -104,14 +104,14 @@ footer li a{display:inline-block;padding:10px 0}
 </ol>
 <details><summary>Brew without a phone</summary>
 <ul>
-  <li><strong>Auto Mode.</strong> Slots A, B and C each hold a recipe that brews with one press. To change a slot in the app, go to Settings, Auto Mode, Auto Mode Recipe. Replace the slot, then tap Sync. Press the middle knob three times to switch between Auto Mode and Pro Mode.</li>
-  <li><strong>Recipe card.</strong> Tap an NFC card on top of the machine.</li>
+  <li><strong>Auto Mode.</strong> Slots A, B and C each hold a recipe that brews with one press. To set all three, use Auto Mode slots on the recipe page. To change one in the app, go to Settings, Auto Mode, Auto Mode Recipe. Replace the slot, then tap Sync. Press the middle knob three times to turn Auto Mode on or off.</li>
+  <li><strong>Recipe card.</strong> Tap an xBloom recipe card on top of the machine.</li>
   <li><strong>Knobs.</strong> They change the grind size and the ratio only.</li>
 </ul></details>
 <details><summary>The machine will not connect</summary>
 <ul>
   <li>Turn Bluetooth on, wake the machine and stand close to it.</li>
-  <li>Connect one phone or computer at a time. Press the right knob three times to drop the current one.</li>
+  <li>Connect one phone or computer at a time. Press the right knob three times to disconnect the current one.</li>
   <li>Update the xBloom app. Auto Mode needs version 2.0.0 or later.</li>
 </ul></details>
 </section>
@@ -245,7 +245,7 @@ footer li a{display:inline-block;padding:10px 0}
 </div>
 <p class="note" id="status" role="status"></p>
 
-<h3>Saved recipes</h3>
+<h3>Recipes you built by hand</h3>
 <div id="savedList"></div>
 </details>
 
@@ -306,7 +306,6 @@ function drawYours(){
     $('yourList').append(a);
   });
   $('intro').hidden = list.length > 0;
-  document.querySelector('.cta').classList.toggle('ghost', list.length > 0);
 }
 // Also runs when the Back button brings the page back.
 addEventListener('pageshow', drawYours);
