@@ -214,7 +214,7 @@
       if (!navigator.bluetooth)
         throw new Error("This browser cannot reach the machine over Bluetooth, "
           + "so use Chrome or Edge, or Bluefy on an iPhone.");
-      if (hooks.onStatus) hooks.onStatus("Choose your xBloom in the picker");
+      if (hooks.onStatus) hooks.onStatus("Choose your xBloom in the list");
       // wide: for a machine that does not advertise the service, so the filtered list is empty.
       var device = await navigator.bluetooth.requestDevice(opts && opts.wide
         ? { acceptAllDevices: true, optionalServices: [XBLE.SERVICE] }

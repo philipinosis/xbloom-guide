@@ -252,7 +252,7 @@ first:(c,w)=>c.g(c.s,w,()=>c.t(-2,w)),repeat:(c,w)=>c.t(-2,w)||c.g(c.s,w)},
 :"Grind coarser. If still muddy, "+(o||p>=120?"cut agitation.":"raise RPM."),
 first:(c,w)=>c.g(c.s,w,()=>c.calm(w)),repeat:(c,w)=>c.calm(w)||c.g(c.s,w)},
 {key:"thin",chip:"Thin body",advice:(o,r,t,g,p)=>o||p<=60?"Grind "+ST(o)+" steps finer":"Drop RPM toward 60",first:c=>(!c.o&&c.rp(-10,BODY))||c.g(-c.s,BODY),repeat:c=>c.g(-c.s,BODY)},
-{key:"bigger",chip:"Good, make more",advice:null,first:c=>c.big(),repeat:c=>c.big()},
+{key:"bigger",chip:"Good, but a bigger cup",advice:null,first:c=>c.big(),repeat:c=>c.big()},
 {key:"right",chip:"Just right",advice:null,first:c=>c.say(KEPT),repeat:c=>c.say(KEPT)}];
 const KEYS=RULES.map(x=>x.key);
 // a lock-only round is not an older version
@@ -822,13 +822,13 @@ if(f.closed){const w=el("button",again?"primary":null,"Show all devices");on(w,(
 help.append(el("p","quiet",f.closed?(again?"":"Close the xBloom app, then tap Retry. ")+"Still not listed? Press the right knob three times to disconnect any other phone.":"Do not brew yet. Tap Retry."),acts,c,pre);
 st.after(help);});};
 on(btn,()=>go());}
-const PICK="Choose a recipe for each slot first.";
+const PICK="Choose a recipe for each slot first. You can use one more than once.";
 // Why the slots cannot be written, or ""
 const slotsBad=s=>{const i=s.findIndex(x=>x?.orig);
 return i<0?s.every(Boolean)?"":PICK:"Slot "+"ABC"[i]+" holds a recipe made for the Original. Choose another.";};
 function drawSlots(){const s=slotsRead(),l=XSAVED.read(),was=sentRead(),g=$("#slotGo"),bad=slotsBad(s),st=$("#slotSt"),
 none=$("#slotBox").hidden=!l.length&&!s.some(Boolean),on=s.map((x,i)=>!!x&&was[i]?.brew===brewOf(x)),
-opt=(x,name,v,orig)=>{const o=new Option(name+(orig?" (make it again for your Studio first)":" · "+x.dose_g+" g"),v);o.disabled=!!orig;return o;};
+opt=(x,name,v,orig)=>{const o=new Option(name+(orig?" (Original)":" · "+x.dose_g+" g"),v);o.disabled=!!orig;return o;};
 $("#slotNone").hidden=!none;
 g.disabled=sending||!!bad;g.classList.toggle("primary",!bad&&!on.every(Boolean));
 // Retry, if there, owns the button and status
@@ -836,7 +836,7 @@ if(!sending&&!g.nextElementSibling){st.textContent=bad;st.classList.remove("st")
 document.querySelectorAll("#slotRows select").forEach((n,i)=>{const x=s[i],own=x&&!l.some(e=>e.id===x.id);
 n.textContent="";n.append(new Option("Choose a recipe",""),...(own?[opt(x,x.name,"own",x.orig)]:[]),...l.map(e=>opt(e.recipe,e.name,e.id,XSAVED.orig(e))));
 n.value=x?own?"own":x.id:"";n.disabled=!!sending;
-n.nextElementSibling.textContent=x&&!on[i]?"Chosen. Not on the machine yet.":was[i]?"On the machine: "+(x||was[i]).name:"Not set from this page";});}
+n.nextElementSibling.textContent=x?.orig?"Made for the Original. Choose another.":x&&!on[i]?"Chosen. Not on the machine yet.":was[i]?"On the machine: "+(x||was[i]).name:"Not set from this page";});}
 function rowsBox(pairs){
 const d=el("div","rows");
 pairs.forEach(([k,v])=>{const r=el("div");
